@@ -20,6 +20,15 @@ Non-negotiables:
 3. **Only reversible actions.** Deallocate or stop, never delete. No remediation path deletes data.
 4. **Git is the source of truth.** No portal changes and no secrets in the repo.
 
+### 1.1 Placement (ADR 0001). This overrides anything below that conflicts with it.
+
+- **Folder:** write only under `cost-governance/`. Every path in this file (README.md, `docs/`, `terraform/`, `functions/`, `scripts/`) is relative to that folder. Never write to the repo root or to the root `docs/`, which belongs to Chanakya.
+  - Exception: GitHub Actions workflows must sit in the root `.github/workflows/`. Name them `cost-*.yml` and set `working-directory: cost-governance`.
+- **One subscription:** there is a single `Pay-As-You-Go` subscription. "nonprod" and "prod" are resource-group scopes inside it, not separate subscriptions. Scope RBAC to resource groups. Use one `AZURE_SUBSCRIPTION_ID` secret instead of the `_NONPROD` / `_PROD` pair.
+- **Current phase (P0):** build only the budget slice: a monthly subscription budget with Actual 50/80/100% and Forecasted 100/110%, plus one Action Group with an email receiver. No Function and no remediation until phase P5 (epic E11).
+- **Terraform and Python are provisional** until ADRs D4 and D5 are decided. Say so in the README.
+- **Status:** report progress to Chanakya by noting it in your final message. Do not edit `docs/status/` yourself.
+
 ---
 
 ## 2. Baseline (v1, already designed)
