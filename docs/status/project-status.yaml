@@ -84,9 +84,9 @@ epics:
     stories:
       - id: "1.1"
         title: "Repo scaffold and BMAD install"
-        status: in_progress     # not done: nothing committed or merged yet
+        status: review          # PR open; done when merged
         owner: "Shailesh Chaskar"
-        evidence: "_bmad/ v6.12.4 installed 2026-11-29, uncommitted; branch + PR pending (Shailesh handles git)"
+        evidence: "PR #1 https://github.com/Shaileshchaskar81/explore-azure2027/pull/1 (commit 3daa6ac)"
       - id: "1.2"
         title: "P0 budget slice (Kuber, cost-governance/)"
         status: draft           # not yet written as a story file; needs SM draft + Shailesh approval before Dev
