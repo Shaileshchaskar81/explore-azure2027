@@ -1,0 +1,65 @@
+# Session log
+
+## 2026-11-29: Session 1 (kickoff) [Role: Orchestrator]
+- New project, no prior state.
+- Moved the prompt to `prompts/` and created the Atlas agent (renamed to Chanakya later that day) at `.claude/agents/sre-program-orchestrator.md`.
+- Scaffolded `docs/` (adr, stories, qa/gates, prd, architecture, status).
+- Seeded `project-status.yaml` with P0–P6, E1–E14 and D1–D8. Seeded the RAID, decisions and STATUS files.
+- Opened blocker B1: section 10 project context missing.
+- Next: section 10 values, then BMAD install, then `*brief`.
+
+## 2026-11-29: Session 2 (`*brief`) [Role: Analyst]
+- Loaded state and reconciled it with the repo. BMAD v6.12.4 is installed at `_bmad/`, with 29 skills under `.claude/skills/`. The state file still listed "Install BMAD" as a next action, so I fixed that. Git still has only the initial commit, and all scaffold work is uncommitted.
+- Recorded story 1.1 "Repo scaffold and BMAD install" under E1 as `in_progress`, not done, because nothing is committed or merged.
+- Drafted `docs/brief.md` with the BMAD `bmad-product-brief` template, Fast path. `uv` is missing, so I skipped the memlog and customization-resolver steps and did not create a `.memlog.md` or run folder. The brief was written straight to `docs/brief.md`. Every inferred value is tagged `[ASSUMPTION]`, and the section 10 gaps are listed under Open Questions.
+- Raised a build vs. buy vs. extend question (Azure SRE Agent and vendor AIOps tools) for the human to answer before the PRD is approved.
+- Logged decision: BMAD v6, not v4. Added RAID item I2 (`uv` missing).
+- Next: Shailesh reviews the brief and supplies section 10. After that, commit on a branch, then `*prd`.
+
+## 2026-11-29: Session 3 (section 10 context) [Role: Orchestrator]
+- Derived the project context from the signed-in Azure CLI session using read-only commands only (az account, group, resource, provider and model list). Nothing was created or changed.
+- Found: one Pay-As-You-Go subscription; Central India is the main region; every resource group is empty; no budget is set; GPT-4.1, GPT-4o, o1 and o4-mini are available in Central India.
+- Filled in prompt section 10 with [DERIVED] and [ASSUMED] tags, and synced the agent file.
+- B1 is partially resolved. Added R4 (no budget alert), R5 (one subscription for all environments) and I3 (no workload to observe).
+
+## 2026-11-29: Session 4 (Kuber agent reconciled) [Role: Orchestrator]
+- Found the new agent `.claude/agents/kuber-cost-governance.md` (Kuber, FinOps: Terraform, GitHub Actions and Python Functions for budgets, alert routing and safe remediation).
+- Compared it with the section 10 facts. It assumes two subscriptions (there is one), and Terraform and Python (D4 and D5 are still open). It would write README.md and docs/ files here.
+- Added decision D9 (where Kuber lives and how it is adapted) and risk R6.
+
+## 2026-11-29: Session 5 (`*brief` update mode) [Role: Analyst / Orchestrator]
+- Loaded state and reconciled it with the repo. Git still has only the initial commit; all scaffold work is uncommitted. No `cost-governance/` folder exists yet. Section 10 is synced in both the prompt and the agent file, now with [DERIVED] / [CONFIRMED] tags. ADR 0001 (D9) is Accepted, and the Kuber agent file has its "Placement (ADR 0001)" override.
+- Rewrote `docs/brief.md` as revision 2 (still `status: draft`). Replaced every section 10 `[ASSUMPTION]` with the fact: one Pay-As-You-Go subscription with RG-separated environments, Central India, data in India, no DR region, team of one, pilot is a sample app on Container Apps (not AKS) with fault injection, ServiceNow PDI in P3, no PagerDuty in the subscription, runbooks/RCAs written in this repo, consumption-priced services. Added the Kuber P0 budget slice as the first P0 deliverable. Framed build vs. buy vs. extend neutrally and kept it open.
+- `project-status.yaml`: D9 decided (ADR 0001). B1 resolved today. Added story 1.2 "P0 budget slice (Kuber, cost-governance/)" as draft under E1. Story 1.1 stays in_progress (Shailesh handles the branch and PR). Next actions refreshed. Health stays amber: no budget applied yet, A3 open, nothing committed.
+- RAID: I1 and A2 closed. R4 now "mitigation planned: story 1.2". R6 mitigated by ADR 0001. A1 widened to cover in-region model processing. DP1 narrowed to the ServiceNow PDI. Added R7 (team of one: only builder and only approver, so approvals are self-approvals).
+- Decisions log: section 10 confirmed by Shailesh; D9 cross-referenced. Dropping PagerDuty from P3 is left as an `[ASSUMPTION]` in the brief (open question 4), not logged as a decision.
+- No Azure commands, no git writes, no installs.
+
+## 2026-11-29: Session 6 (A3 decided: Build) [Role: Analyst / Orchestrator]
+- Read `docs/adr/0002-build-vs-buy-vs-extend.md` (Accepted). Decision: Build all agents ourselves. The project is Shailesh's AgentOps capstone: AI-103 then AI-500, with capstone levels A/B/C mapped to P1–P2, P3–P4 and P5–P6.
+- `docs/brief.md` revision 3 (still `status: draft`): replaced the neutral build/buy/extend paragraph with the decision and removed its `[ASSUMPTION]` tag. Added a "Learning Goals (capstone)" section covering the exams, the A/B/C to phase mapping, the portfolio folders (`/infra`, `/evals`, `/slo`, `/runbooks`, `/postmortems`) and ADR 0002's lean on D1/D2/D4, and stated that the learning goals are PRD requirements. Added capstone-evidence and certification rows to the success criteria. New open question: how the portfolio folders relate to `docs/runbooks/`, `docs/rca/` and `cost-governance/`.
+- `project-status.yaml`: A3 recorded under `open_decisions` as decided (ADR 0002). Next actions refreshed: "decide A3" removed; commit/PR, `*story 1.2` and the D4/D5 ADRs kept.
+- RAID: A3 closed by ADR 0002. R7 noted as larger because the scope stays large. Decisions log cross-references ADR 0002.
+- Still open for Shailesh: budget amount (story 1.2) and PagerDuty in P3.
+- No Azure commands, no git writes, no installs.
+
+## 2026-11-29: Session 7 (budget and paging) [Role: Orchestrator]
+- Shailesh set the monthly budget at US$25; recorded in the brief, the decisions log and story 1.2.
+- Asked for a free paging tool. Proposed the PagerDuty Free plan, with Azure mobile app push as the fallback. Waiting for confirmation.
+
+## 2026-11-29: Session 8 (paging and ChatOps channels) [Role: Architect / Orchestrator]
+- Reconciled first. Session 7 had set the budget at US$25 and proposed PagerDuty Free. Git now has PR #1 (commit 3daa6ac) with story 1.1 in `review`, plus 2 more commits. The "commit scaffold" next action was stale, so I replaced it with "merge PR #1". The US$25 amount was missing from the story 1.2 notes, so I added it.
+- Wrote `docs/adr/0003-paging-and-chatops-channels.md` (Accepted).
+  - Paging: PagerDuty Free. Main path is Bheem calling Events API v2. Fallback is an Action Group webhook, with an optional Function or Logic App to reformat. Optional P4 ack/resolve callbacks. Mobile app push. Keys only in Key Vault.
+  - ChatOps: one bot on Azure Bot Service / M365 Agents SDK. Slack first, Web Chat as the fallback, Teams-ready. The D7 gate runs on Slack buttons with one approver.
+  - Rejected: Google Chat, Google Meet, Grafana OnCall OSS (archived March 2026) and standalone Opsgenie (folded into JSM).
+- `docs/brief.md` revision 4 (still draft):
+  - Teams ChatOps replaced by "ChatOps bot on Azure Bot Service: Slack first, Teams-ready" in the loop, scope, P2 success criterion and later phases.
+  - PagerDuty question decided and its `[ASSUMPTION]` removed. Channel cost $0 noted. Google Chat and Meet listed as out of scope.
+- `project-status.yaml`:
+  - Added D10 (paging) and D11 (ChatOps), both decided via ADR 0003.
+  - P2 renamed, and its exit criterion reworded as requested. P3 criterion now names Slack and PagerDuty. E5 title updated.
+  - Next actions and health comment refreshed.
+- RAID: DP1 widened (PDI, PagerDuty Free, Slack workspace). Added DP2 (free-plan limits, including Slack's 90-day history) and R8 (Slack and PagerDuty hold data outside India, which conflicts with the residency constraint; decide before P2).
+- Decisions log cross-references ADR 0003.
+- No Azure commands, no git writes, no installs.
