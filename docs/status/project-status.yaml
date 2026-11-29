@@ -1,0 +1,144 @@
+project: azure-sre-multi-agent-platform
+updated: 2026-11-29
+current_phase: P0
+overall_health: amber           # amber: B1, D9 and A3 closed, but no budget alert is applied yet (R4, story 1.2) and nothing is committed
+phases:
+  - id: P0
+    name: Foundations
+    status: in_progress
+    exit_criteria:
+      - text: "PRD approved"
+        met: false
+        evidence: ""
+      - text: "Architecture approved"
+        met: false
+        evidence: ""
+      - text: "ADRs D1-D8 decided"
+        met: false
+        evidence: ""
+      - text: "dev environment deployed from pipeline (RG, VNet, Key Vault, Log Analytics, managed identities via IaC)"
+        met: false
+        evidence: ""
+  - id: P1
+    name: Commander + 1 specialist (read-only)
+    status: not_started
+    exit_criteria:
+      - text: "Ask 'why is service X slow?' via API and get a grounded answer with cited KQL"
+        met: false
+        evidence: ""
+      - text: "Eval set >= 20 questions, >= 80% pass"
+        met: false
+        evidence: ""
+  - id: P2
+    name: Knowledge + Teams
+    status: not_started
+    exit_criteria:
+      - text: "Teams user asks an incident question and gets an answer citing runbook/RCA sources"
+        met: false
+        evidence: ""
+  - id: P3
+    name: Incident loop (read-only)
+    status: not_started
+    exit_criteria:
+      - text: "Monitoring alert automatically produces a correlated RCA draft posted to ServiceNow and Teams"
+        met: false
+        evidence: ""
+  - id: P4
+    name: Guarded automation
+    status: not_started
+    exit_criteria:
+      - text: "End-to-end flow steps 1-7 work in test with approval and full audit trail"
+        met: false
+        evidence: ""
+      - text: "Rollback tested"
+        met: false
+        evidence: ""
+  - id: P5
+    name: Breadth
+    status: not_started
+    exit_criteria:
+      - text: "All 7 agents live in test"
+        met: false
+        evidence: ""
+      - text: "Per-agent eval sets pass"
+        met: false
+        evidence: ""
+      - text: "Threat model reviewed"
+        met: false
+        evidence: ""
+  - id: P6
+    name: Production readiness
+    status: not_started
+    exit_criteria:
+      - text: "Go-live checklist signed off"
+        met: false
+        evidence: ""
+      - text: "Pilot team using it in prod"
+        met: false
+        evidence: ""
+epics:
+  - id: E1
+    title: "Platform foundations and IaC"
+    phase: P0
+    status: in_progress
+    stories:
+      - id: "1.1"
+        title: "Repo scaffold and BMAD install"
+        status: in_progress     # not done: nothing committed or merged yet
+        owner: "Shailesh Chaskar"
+        evidence: "_bmad/ v6.12.4 installed 2026-11-29, uncommitted; branch + PR pending (Shailesh handles git)"
+      - id: "1.2"
+        title: "P0 budget slice (Kuber, cost-governance/)"
+        status: draft           # not yet written as a story file; needs SM draft + Shailesh approval before Dev
+        owner: "Shailesh Chaskar"
+        evidence: ""
+        notes: "ADR 0001: notify-only monthly subscription budget (Actual 50/80/100%, Forecasted 100/110%) + one email Action Group, under cost-governance/ only. Provisional Terraform until D4/D5. Must be applied before any other P0 resource. Applying needs Shailesh's explicit approval. Closes R4 when applied."
+  - { id: E2,  title: "Agent runtime: AI Foundry, Commander orchestration, agent-to-agent protocol", phase: P1, status: not_started, stories: [] }
+  - { id: E3,  title: "Observability Agent", phase: P1, status: not_started, stories: [] }
+  - { id: E4,  title: "Knowledge/RAG Agent and ingestion pipeline", phase: P2, status: not_started, stories: [] }
+  - { id: E5,  title: "Channels: API/CLI, Teams, ServiceNow, Grafana, Copilot M365, Portal", phase: "P1-P5", status: not_started, stories: [] }
+  - { id: E6,  title: "Incident Response Agent and ITSM integration", phase: P3, status: not_started, stories: [] }
+  - { id: E7,  title: "Cloud Platform Agent", phase: P3, status: not_started, stories: [] }
+  - { id: E8,  title: "Remediation engine and approval gate", phase: P4, status: not_started, stories: [] }
+  - { id: E9,  title: "Reliability Agent (SLOs, error budgets, deployment guardrails)", phase: P5, status: not_started, stories: [] }
+  - { id: E10, title: "Security & Compliance Agent", phase: P5, status: not_started, stories: [] }
+  - { id: E11, title: "FinOps Agent", phase: P5, status: not_started, stories: [] }
+  - { id: E12, title: "Agent quality: evals, tracing, guardrails, content safety", phase: "P1-P6", status: not_started, stories: [] }
+  - { id: E13, title: "Security, governance and audit", phase: "P0-P6", status: not_started, stories: [] }
+  - { id: E14, title: "Production readiness and rollout", phase: P6, status: not_started, stories: [] }
+planning_artifacts:
+  - id: brief
+    path: docs/brief.md
+    bmad_role: Analyst
+    status: in_progress
+    doc_status: draft           # revision 3: section 10 facts, Build (ADR 0002) and capstone learning goals applied; awaiting Shailesh's approval
+    created: 2026-11-29
+    updated: 2026-11-29
+    evidence: "docs/brief.md draft revision 3 (Fast path), uncommitted"
+  - { id: prd, path: docs/prd.md, bmad_role: PM, status: not_started }
+  - { id: architecture, path: docs/architecture.md, bmad_role: Architect, status: not_started }
+open_decisions:
+  - { id: D1, question: "Agent framework: AI Foundry Agent Service vs. Semantic Kernel / Microsoft Agent Framework vs. hybrid", status: open, adr: "" }
+  - { id: D2, question: "Tool protocol per data source: MCP vs. native function tools vs. OpenAPI", status: open, adr: "" }
+  - { id: D3, question: "Hosting for custom code: Container Apps vs. AKS vs. Functions", status: open, adr: "" }
+  - { id: D4, question: "IaC language: Bicep vs. Terraform", status: open, adr: "" }
+  - { id: D5, question: "Language/runtime: Python vs. .NET", status: open, adr: "" }
+  - { id: D6, question: "Model choice per agent", status: open, adr: "" }
+  - { id: D7, question: "Approval model: none / single / dual approval per action class", status: open, adr: "" }
+  - { id: D8, question: "Memory/state store: Cosmos DB vs. other", status: open, adr: "" }
+  - { id: D9, question: "Kuber cost-governance agent (.claude/agents/kuber-cost-governance.md): separate repo vs. a subfolder here (e.g. cost-governance/); adapt from separate nonprod/prod subscriptions to one Pay-As-You-Go subscription with RG separation; pull a minimal budget-alert slice into P0 (closes R4)", status: decided, adr: "docs/adr/0001-kuber-cost-governance-placement.md", decided: 2026-11-29 }
+  - { id: A3, question: "Build vs. buy vs. extend (Azure SRE Agent / vendor AIOps); raised as RAID A3 and brief open question 8", status: decided, adr: "docs/adr/0002-build-vs-buy-vs-extend.md", decided: 2026-11-29, outcome: "Build all agents; AgentOps capstone (AI-103, AI-500; capstone A/B/C mapped to P1-P2/P3-P4/P5-P6). Learning goals are PRD requirements. Leans D1/D2/D4 but does not decide them" }
+blockers:
+  - id: B1
+    description: "Project context (prompt section 10) missing"
+    owner: "Shailesh Chaskar"
+    since: 2026-11-29
+    status: resolved
+    resolved: 2026-11-29
+    resolution: "Section 10 filled: [DERIVED] from Azure CLI, [CONFIRMED] by Shailesh 2026-11-29. Brief revision 2 applies it."
+next_actions:
+  - "Shailesh: review and approve docs/brief.md revision 3; confirm PagerDuty Free as the P3 paging tool (budget decided: US$25/month)"
+  - "Shailesh: commit scaffold + _bmad/ + docs/ on a branch and open a PR (evidence for story 1.1)"
+  - "*story 1.2 (SM): draft docs/stories/1.2.story.md for the Kuber P0 budget slice; Shailesh approves; then Dev under cost-governance/; apply only with explicit approval (closes R4)"
+  - "*adr for D4 (IaC; ADR 0002 leans azd-deployable) and D5 (language): they gate the landing zone and decide whether the 1.2 Terraform is kept or ported"
+  - "Once brief is approved: run *prd (PM) to produce docs/prd.md with epics E1-E14 and the capstone learning goals as acceptance criteria; settle the portfolio folder layout"

@@ -1,1 +1,72 @@
-# explore-azure2027
+# explore-azure2027: Azure AI-Powered SRE Multi-Agent Platform
+
+A multi-agent AI platform on Azure. It helps SRE, DevOps, Platform and Security teams observe, understand, automate and keep Azure workloads reliable. An alert or a question in Teams goes to a Commander agent. The Commander hands the investigation to specialist agents, proposes a fix, waits for a human to approve it, checks recovery against SLOs (service level objectives), then closes the incident in ServiceNow.
+
+> **Status:** Phase P0 (Foundations). Planning has started and no platform code exists yet. Live status is in [docs/status/STATUS.md](docs/status/STATUS.md).
+
+## The agents
+
+| Name | Role | What it does |
+|------|------|--------------|
+| **Chanakya** | Program Orchestrator | Runs the project with BMAD and keeps the status files up to date. This is the only agent that exists today. |
+| **Arjun** | SRE Commander | Understands each request, makes a plan, delegates to the specialists and combines their findings |
+| **Vishwakarma** | Cloud Platform | AKS, VMs, networking, capacity and IaC (Resource Graph, ARM, Bicep/Terraform) |
+| **Sanjaya** | Observability | Metrics, logs, traces and SLO/SLI analysis (Azure Monitor, KQL, Prometheus, Grafana) |
+| **Bheem** | Incident Response | Alert triage, root cause analysis (RCA), remediation and notifications (ServiceNow, PagerDuty, Teams) |
+| **Kavach** | Security & Compliance | Security posture, threats, identity and policy (Defender, Sentinel, Entra ID, Azure Policy) |
+| **Kuber** | FinOps | Cost analysis, rightsizing, idle resources (Cost Management, Advisor) |
+| **Dhruv** | Reliability | SLOs, error budgets and deployment guardrails |
+| **Vyasa** | Knowledge / RAG | Searches runbooks, past RCAs and internal docs (Azure AI Search) |
+
+## Delivery plan
+
+The platform is built in thin vertical slices. Each phase ends with a demo and has exit criteria that must be met before the next phase starts.
+
+| Phase | Delivers |
+|-------|----------|
+| P0 | Foundations: PRD, architecture, ADRs, landing zone through IaC, CI/CD |
+| P1 | Arjun and Sanjaya, read-only, behind an API, with evals |
+| P2 | Vyasa and a Teams bot with Entra ID single sign-on |
+| P3 | Read-only incident loop: Bheem and Vishwakarma, with ServiceNow and PagerDuty |
+| P4 | Automated fixes that need human approval in Teams |
+| P5 | Dhruv, Kavach, Kuber, plus Grafana and Copilot M365 channels |
+| P6 | Production readiness and a pilot with one team |
+
+The 14 epics and 8 open architecture decisions (D1–D8) are tracked in [docs/status/project-status.yaml](docs/status/project-status.yaml).
+
+## Working with Chanakya
+
+The project uses the [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD). In Claude Code, invoke the `sre-program-orchestrator` agent and send it a command:
+
+| Command | Purpose |
+|---------|---------|
+| `*status` | Report where the project stands, without changing anything |
+| `*next` | Recommend the next action and carry it out once you approve |
+| `*brief` / `*prd` / `*arch` | Write or revise a planning doc |
+| `*adr <topic>` | Draft an architecture decision record |
+| `*story` / `*dev` / `*review` | Draft a story, implement it, review it |
+| `*risk` / `*phase-gate` / `*weekly` | Update the risk log, check phase exit criteria, write the weekly status |
+
+Chanakya never makes changes in Azure, merges a PR or touches production without explicit approval. It also never marks work done without evidence.
+
+## Repository layout
+
+```
+prompts/sre-platform-orchestrator.prompt.md   Master prompt (the source of truth)
+.claude/agents/sre-program-orchestrator.md    Same prompt packaged as a Claude Code agent
+docs/
+  adr/            Architecture decision records
+  prd/            Sharded PRD
+  architecture/   Sharded architecture
+  stories/        BMAD story files
+  qa/gates/       QA gate results
+  status/         project-status.yaml, STATUS.md, risks.md, decisions-log.md, session-log.md
+```
+
+If you edit the master prompt, rebuild the agent file from it so the two stay the same.
+
+## Getting started
+
+1. Fill in section 10 (project context) of the master prompt.
+2. Install BMAD: `npx bmad-method install`
+3. Ask Chanakya for `*brief`.
