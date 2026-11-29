@@ -63,3 +63,25 @@
 - RAID: DP1 widened (PDI, PagerDuty Free, Slack workspace). Added DP2 (free-plan limits, including Slack's 90-day history) and R8 (Slack and PagerDuty hold data outside India, which conflicts with the residency constraint; decide before P2).
 - Decisions log cross-references ADR 0003.
 - No Azure commands, no git writes, no installs.
+
+## 2026-11-29: Session 9 (IDE chat intake via MCP) [Role: Architect / Orchestrator]
+- Reconciled first. The working tree was clean: Session 8's work, plus a new `docs/status/dashboard.html`, was committed as 6eb793f on `feat/p0-scaffold-bmad-brief` (PR #1). The "commit the post-PR revisions" next action was out of date, so I replaced it. The orchestrator prompt now includes a dashboard refresh in operating-loop step 6.
+- Wrote `docs/adr/0004-ide-chat-intake-via-mcp.md` (Accepted).
+  - Options: no IDE intake, a GitHub Copilot Extension, or direct API calls (the CLI covers these). Rejected in favour of a remote platform MCP server over the P1 API on the same Container Apps.
+  - Tools: `ask_sre`, `get_incident`, `get_slo_status`. Until Dhruv exists in P5, `get_slo_status` returns what Sanjaya can compute.
+  - Guardrails: read-only, with fixes going to the Slack gate; Entra ID OAuth on every call; one OTel GenAI trace.
+  - Placement: an E5 story in P2. M365 Copilot stays in P5.
+  - Also noted: R3 prompt injection applies in both directions, and hosting follows the current direction while D3 still needs its ADR.
+- `docs/brief.md` revision 5 (still draft):
+  - Intake line replaced with the exact wording requested.
+  - MCP server added to P2 scope, to the channel cost line, to the P2 success criteria and to the out-of-scope list (no write tools).
+  - R8 wording widened.
+- `project-status.yaml`:
+  - Added D12, decided via ADR 0004.
+  - E5 title now includes IDE chat via MCP.
+  - P2 has the new MCP exit criterion, so it now has 2 criteria.
+  - Brief evidence, health comment and next actions refreshed.
+- RAID: R8 widened to cover IDE chat through GitHub's and Anthropic's model services. No new risk opened.
+- Decisions log cross-references ADR 0004.
+- `docs/status/dashboard.html`: content only. ADRs 4, documents 16, ADR 0004 and dashboard rows added, decisions 7 made / 8 open, R8 text, next actions.
+- No Azure commands, no git writes, no installs.
