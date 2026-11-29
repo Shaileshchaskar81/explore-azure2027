@@ -1,0 +1,22 @@
+name: Risk / RAID item
+description: A risk, assumption, issue or dependency to track in docs/status/risks.md
+title: "RAID: <short description>"
+labels: ["type:risk"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options: [Risk, Assumption, Issue, Dependency]
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description and impact
+    validations:
+      required: true
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Mitigation or plan

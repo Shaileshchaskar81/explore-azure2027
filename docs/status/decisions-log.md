@@ -14,3 +14,5 @@ Non-architectural decisions, newest first. Architectural decisions go in `docs/a
 | 2026-11-29 | Keep the source prompt at `prompts/sre-platform-orchestrator.prompt.md` | Shailesh Chaskar | Repo layout |
 | 2026-11-29 | Give every agent an Indian name: Chanakya (orchestrator), Arjun (Commander), Vishwakarma, Sanjaya, Bheem, Kavach, Kuber, Dhruv, Vyasa | Shailesh Chaskar | Naming; see prompt section 2.2.1 |
 | 2026-11-29 | Monthly Azure budget is US$25 (story 1.2 thresholds: Actual 50/80/100%, Forecasted 100/110%) | Shailesh Chaskar | P0 budget slice (ADR 0001) |
+| 2026-11-29 | Spec-driven sign-off: every spec document gets a sign-off issue and sign-off fields; ADRs go back to Proposed until signed off (prompt section 3.3) | Shailesh Chaskar | GitHub does not allow approving your own PR (R7), so the issue comment plus the sign-off commit is the approval record |
+| 2026-11-29 | GitHub tracking: labels (type, phase, epic, agent), milestones P0-P6, P0 issues #2-#16, issue templates; CI for docs, secrets, sign-off fields; dashboard on GitHub Pages | Shailesh Chaskar | Traceability from spec to issue to PR |

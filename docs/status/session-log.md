@@ -85,3 +85,20 @@
 - Decisions log cross-references ADR 0004.
 - `docs/status/dashboard.html`: content only. ADRs 4, documents 16, ADR 0004 and dashboard rows added, decisions 7 made / 8 open, R8 text, next actions.
 - No Azure commands, no git writes, no installs.
+
+## 2026-11-29: Session 10 (spec-driven sign-off and GitHub setup) [Role: Orchestrator / PO]
+- PR #1 merged (398d4af), so story 1.1 is done. Work continues on branch `chore/p0-sdd-signoff-github`.
+- Sign-off fields added to ADRs 0001-0004 (Status back to Proposed), the brief frontmatter and both agent prompts. Each document links its sign-off issue.
+- GitHub setup:
+  - 18 labels and 7 milestones (P0-P6).
+  - 15 P0 issues, #2-#16: sign-offs #2-#8 in priority order, R8 #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16.
+  - Issue templates: sign-off, decision, story, risk.
+  - The project board was not created because the gh token lacks the `project` scope.
+- Workflows added:
+  - `docs-ci.yml`: markdownlint, yamllint, offline link check, and a check that each prompt matches its agent file.
+  - `secret-scan.yml`: gitleaks.
+  - `pages.yml`: publishes the dashboard to GitHub Pages.
+  - `signoff-check.yml`: checks the sign-off fields.
+  - Markdown formatting rules are relaxed for now rather than reformatting documents that are still waiting for sign-off.
+- Chanakya's prompt now has section 3.3 (spec sign-off), the `*signoff` and `*issues` commands, a GitHub issue check in its routine, and a guardrail on issue writes.
+- `project-status.yaml` was checked with a real YAML parser (js-yaml) for the first time: it is valid.

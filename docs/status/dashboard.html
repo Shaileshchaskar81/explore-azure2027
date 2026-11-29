@@ -172,6 +172,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     <li><a href="#phases">Phase plan <span class="k">P0–P6</span></a></li>
     <li><a href="#achieved">Achieved today</a></li>
     <li><a href="#exit-criteria">P0 exit criteria <span class="k">0/4</span></a></li>
+    <li><a href="#signoffs">Sign-off queue <span class="k">0/7</span></a></li>
     <li><a href="#documents">Documents <span class="k">16</span></a></li>
     <li><a href="#agents">Agent roster <span class="k">9</span></a></li>
     <li><a href="#decisions">Decisions <span class="k">7 · 8</span></a></li>
@@ -200,10 +201,10 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
   <section class="kpis" id="numbers" aria-label="Key numbers">
     <div class="kpi"><span class="n">0<small>/4</small></span><span class="l">P0 exit criteria met</span></div>
     <div class="kpi"><span class="n">16</span><span class="l">Documents written today</span></div>
-    <div class="kpi"><span class="n">4</span><span class="l">ADRs accepted</span></div>
+    <div class="kpi"><span class="n">0<small>/7</small></span><span class="l">Spec sign-offs done (<a href="#signoffs">queue</a>)</span></div>
     <div class="kpi"><span class="n">8</span><span class="l">Architecture decisions still open (D1–D8)</span></div>
     <div class="kpi"><span class="n">$25</span><span class="l">Monthly Azure budget</span></div>
-    <div class="kpi"><span class="n">1</span><span class="l">Pull request open (<a href="https://github.com/Shaileshchaskar81/explore-azure2027/pull/1">#1</a>)</span></div>
+    <div class="kpi"><span class="n">15</span><span class="l">Open P0 issues on <a href="https://github.com/Shaileshchaskar81/explore-azure2027/milestone/1">GitHub</a></span></div>
   </section>
 
   <section class="track" id="phases" aria-label="Phase plan">
@@ -244,9 +245,23 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
       </ul>
       <h3 class="eyebrow" style="margin-top:6px">Stories</h3>
       <ul class="list">
-        <li><span class="dot acc"></span><span><b>1.1</b> Repo scaffold and BMAD install <span class="pill acc">review · PR #1</span></span></li>
+        <li><span class="dot acc"></span><span><b>1.1</b> Repo scaffold and BMAD install <span class="pill ok">done · PR #1 merged</span></span></li>
         <li><span class="dot"></span><span><b>1.2</b> $25 budget slice (Kuber) <span class="pill dim">draft</span></span></li>
       </ul>
+    </section>
+
+    <section class="panel wide" id="signoffs">
+      <h2>Sign-off queue <span class="count">0 of 7 · spec-driven: sign off before building</span></h2>
+      <ul class="list">
+        <li><span class="dot warn"></span><span><b>1</b> Chanakya prompt (the constitution) <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/2">#2</a></span></li>
+        <li><span class="dot warn"></span><span><b>2</b> ADR 0002: build everything <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/3">#3</a></span></li>
+        <li><span class="dot warn"></span><span><b>3</b> ADR 0001: Kuber placement and the $25 budget <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/4">#4</a></span></li>
+        <li><span class="dot warn"></span><span><b>4</b> Project brief, revision 5 <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/5">#5</a></span></li>
+        <li><span class="dot warn"></span><span><b>5</b> Kuber v2 prompt <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/6">#6</a></span></li>
+        <li><span class="dot warn"></span><span><b>6</b> ADR 0003: PagerDuty Free and Slack <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/7">#7</a></span></li>
+        <li><span class="dot warn"></span><span><b>7</b> ADR 0004: IDE chat through MCP <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/8">#8</a></span></li>
+      </ul>
+      <p class="muted" style="margin:0;font-size:0.84rem">Comment <b>approved</b> on an issue. Chanakya then sets the status, your name and the date, and closes the issue. CI checks the fields.</p>
     </section>
 
     <section class="panel wide" id="documents">
@@ -322,11 +337,11 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     <section class="panel wide" id="next-actions">
       <h2>Next actions</h2>
       <ol class="next">
-        <li>Review and merge <a href="https://github.com/Shaileshchaskar81/explore-azure2027/pull/1">PR #1</a>, which completes story 1.1.</li>
-        <li>Approve the brief (revision 5). Before P2, decide R8: send only summaries and links to Slack, PagerDuty and IDE chat, or record a residency exception.</li>
-        <li><code>*story 1.2</code>: Kuber builds the $25 budget and email alert. Applying it to Azure needs explicit approval. This closes R4.</li>
-        <li><code>*adr</code> D4 (IaC, leaning toward azd) and D5 (language). These two gate the dev environment.</li>
-        <li><code>*prd</code>, with the capstone learning goals as acceptance criteria and the P2 MCP server story in E5.</li>
+        <li>Work through the <a href="#signoffs">sign-off queue</a> in order, #2 to #8.</li>
+        <li>Merge the setup PR: sign-off fields, issue templates, CI and the Pages workflow.</li>
+        <li><a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/10">#10</a> Story 1.2: Kuber builds the $25 budget and email alert, once #4 and #6 are approved. Applying it to Azure needs explicit approval. This closes R4.</li>
+        <li><a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/11">#11</a> D4 (IaC, leaning toward azd) and <a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/12">#12</a> D5 (language). Then <a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/14">#14</a> PRD, after the brief is approved.</li>
+        <li><a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/9">#9</a> Decide R8 (data residency) before P2.</li>
       </ol>
     </section>
 

@@ -1,0 +1,58 @@
+name: Docs CI
+
+on:
+  pull_request:
+    paths: ["**/*.md", "docs/**", "prompts/**", ".claude/agents/**", ".markdownlint-cli2.yaml", ".yamllint.yaml", ".github/workflows/docs-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["**/*.md", "docs/**", "prompts/**", ".claude/agents/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  markdown:
+    name: Markdown lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DavidAnson/markdownlint-cli2-action@v20
+        # Globs and rules come from .markdownlint-cli2.yaml (BMAD-generated files are excluded)
+
+  yaml:
+    name: YAML lint (status file and issue templates)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx install yamllint
+      - run: yamllint -c .yamllint.yaml docs/status/project-status.yaml .github/ISSUE_TEMPLATE/
+
+  links:
+    name: Repo-relative links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # Offline: checks only links between files in this repo, so external sites cannot make CI flaky.
+          args: --offline --no-progress --include-fragments=false "README.md" "docs/**/*.md" "prompts/**/*.md"
+          fail: true
+
+  agents-in-sync:
+    name: Prompts and agent files in sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare prompt body with agent body
+        run: |
+          set -e
+          check() {
+            diff <(sed -n "/^## 1\. Identity/,\$p" "$1") <(sed -n "/^## 1\. Identity/,\$p" "$2") \
+              && echo "in sync: $1 = $2"
+          }
+          check prompts/sre-platform-orchestrator.prompt.md .claude/agents/sre-program-orchestrator.md
+          check prompts/kuber-cost-governance-v2.prompt.md .claude/agents/kuber-cost-governance.md

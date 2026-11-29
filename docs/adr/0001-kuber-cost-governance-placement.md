@@ -1,9 +1,11 @@
 # ADR 0001: Where the Kuber cost-governance work lives, and a P0 budget slice
 
-- **Status:** Accepted
+- **Status:** Proposed (decision made by Shailesh on 2026-11-29; this document still needs his sign-off)
 - **Date:** 2026-11-29
 - **Decision:** D9
 - **Deciders:** Shailesh Chaskar (product owner), Chanakya (orchestrator)
+- **Sign-off:** pending, issue [#4](https://github.com/Shaileshchaskar81/explore-azure2027/issues/4)
+- **Signed off by / on:** not yet signed off
 
 ## Context
 

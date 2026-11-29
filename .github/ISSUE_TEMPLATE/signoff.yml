@@ -1,0 +1,41 @@
+name: Sign-off
+description: Ask Shailesh to review and sign off a spec document (brief, PRD, architecture, ADR or agent prompt)
+title: "Sign-off: <document>"
+labels: ["type:signoff", "phase:P0"]
+body:
+  - type: input
+    id: document
+    attributes:
+      label: Document
+      description: Path in the repo
+      placeholder: docs/adr/0002-build-vs-buy-vs-extend.md
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it needs sign-off now
+      description: What this document unblocks
+    validations:
+      required: true
+  - type: textarea
+    id: checklist
+    attributes:
+      label: Review checklist
+      value: |
+        - [ ] I read the whole document
+        - [ ] The context and facts are correct
+        - [ ] The decision or scope is what I want
+        - [ ] The consequences and risks are acceptable
+        - [ ] Nothing in it is secret or must not be public (this repo is public)
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: Approve, approve with changes (list them), or reject
+  - type: markdown
+    attributes:
+      value: |
+        **How sign-off is recorded:** a commit that sets the document's status to Accepted or approved, with your name and the date, closes this issue (`Closes #<n>`). Chanakya makes that commit only after you write "approved" here.

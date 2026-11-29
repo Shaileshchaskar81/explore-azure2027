@@ -1,0 +1,30 @@
+name: Decision / ADR
+description: A decision that must be made and recorded as an Architecture Decision Record (ADR)
+title: "Decision D<n>: <question>"
+labels: ["type:decision", "phase:P0"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options to compare
+      placeholder: "- Option A\n- Option B"
+  - type: textarea
+    id: criteria
+    attributes:
+      label: What matters for this choice
+      description: For example cost (US$25/month budget), learning value (AI-103/AI-500), security, effort
+  - type: input
+    id: needed_by
+    attributes:
+      label: Needed by
+      placeholder: Before the P0 dev environment is deployed
+  - type: markdown
+    attributes:
+      value: |
+        Chanakya drafts the ADR with `*adr <topic>` as **Proposed**. It becomes **Accepted** only through a sign-off issue.

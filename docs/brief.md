@@ -6,6 +6,9 @@ updated: 2026-11-29
 revision: 5
 author: "Chanakya (Program Orchestrator), acting as BMAD Analyst"
 reviewer: "Shailesh Chaskar (pending)"
+approved_by: ""          # set to "Shailesh Chaskar" at sign-off; status becomes approved
+approved_on: ""
+signoff_issue: "https://github.com/Shaileshchaskar81/explore-azure2027/issues/5"
 bmad_version: 6.12.4
 mode: fast-path
 sources:

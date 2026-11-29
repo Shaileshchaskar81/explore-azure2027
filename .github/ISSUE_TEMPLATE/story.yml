@@ -1,0 +1,38 @@
+name: Story
+description: A BMAD story, a small piece of work traced back to the spec
+title: "Story <epic>.<n>: <title>"
+labels: ["type:story"]
+body:
+  - type: input
+    id: spec
+    attributes:
+      label: Spec reference
+      description: The section of the brief, PRD, architecture or ADR this story implements
+      placeholder: docs/adr/0001-kuber-cost-governance-placement.md#decision
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      placeholder: As <who>, I want <what>, so that <why>.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Testable statements. Each one needs evidence (a test, a PR, a screenshot) before the story is done.
+      value: |
+        - [ ] AC1:
+        - [ ] AC2:
+    validations:
+      required: true
+  - type: textarea
+    id: guardrails
+    attributes:
+      label: Guardrails
+      value: |
+        - [ ] No Azure changes without Shailesh's explicit approval
+        - [ ] No secrets or IDs in the repo
+        - [ ] Story file approved before coding starts (BMAD gate)
