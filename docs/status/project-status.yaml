@@ -155,7 +155,7 @@ signoffs:                       # SDD sign-off queue (priority order); see promp
 github:
   milestones: "P0 Foundations ... P6 Production readiness"
   p0_issues: "#2-#16 (7 sign-offs, R8 decision #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16)"
-  project_board: "not created: gh token needs the project scope (gh auth refresh -s project,read:project)"
+  project_board: "SRE Capstone (project 2) https://github.com/users/Shaileshchaskar81/projects/2: fields Status, Phase, Epic, Work type, Agent, Priority; 15 P0 items; views to be added in the UI"
 next_actions:
   - "Shailesh: work through sign-off issues #2-#8 in order (comment 'approved' on each); Chanakya then makes each sign-off commit"
   - "Merge the SDD/GitHub setup PR (branch chore/p0-sdd-signoff-github)"

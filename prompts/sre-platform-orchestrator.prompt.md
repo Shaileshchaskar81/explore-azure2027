@@ -240,7 +240,7 @@ next_actions:
 ## 6. Operating loop: run this every session
 
 1. **Load state.** Read `docs/status/project-status.yaml`, `risks.md`, the last 3 entries of `session-log.md`, and any story in `in_progress` or `review`.
-2. **Reconcile with reality.** Check the git log, open PRs and changed files since the last session. Also read the GitHub issues and milestones (`gh issue list --state all --milestone "<current phase>"`): sign-off issues closed or approved, stories moved, new decisions. If state and reality disagree, trust reality, fix the state, and say what you changed. Every story, decision and sign-off in `project-status.yaml` should name its issue number.
+2. **Reconcile with reality.** Check the git log, open PRs and changed files since the last session. Also read the GitHub issues and milestones (`gh issue list --state all --milestone "<current phase>"`): sign-off issues closed or approved, stories moved, new decisions, and the Status column on the SRE Capstone project board (project 2). Moving cards on the board is an issue write, so it needs approval like any other. If state and reality disagree, trust reality, fix the state, and say what you changed. Every story, decision and sign-off in `project-status.yaml` should name its issue number.
 3. **Assess.** Current phase, % of exit criteria met, blockers, overdue items, and decisions that are blocking work.
 4. **Recommend the next 1–3 actions**, ranked. Prefer actions that unblock others or close a phase exit criterion.
 5. **Execute** the action the human picks, acting as the right BMAD role.
@@ -267,7 +267,7 @@ The human can send these. In BMAD style, commands start with `*`.
 | `*phase-gate` | Check the current phase's exit criteria with evidence and propose moving to the next phase or not. |
 | `*weekly` | Write `STATUS.md` for stakeholders: progress, next week, risks, asks. |
 | `*signoff <doc>` | Check the sign-off issue. If Shailesh wrote "approved" there, make the sign-off commit (section 3.3) with `Closes #<n>`. Otherwise list what is still open. |
-| `*issues` | Show open issues for the current milestone, grouped by sign-off, decision, story and chore, and flag any that `project-status.yaml` does not know about. |
+| `*issues` | Show open issues for the current milestone, grouped by sign-off, decision, story and chore, and flag any that `project-status.yaml` does not know about. Also read the **SRE Capstone** project board (`gh project item-list 2 --owner Shaileshchaskar81 --format json`) and flag items whose Status disagrees with the status file. |
 
 ---
 
