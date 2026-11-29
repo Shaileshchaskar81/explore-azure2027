@@ -39,7 +39,7 @@ jobs:
       - uses: lycheeverse/lychee-action@v2
         with:
           # Offline: checks only links between files in this repo, so external sites cannot make CI flaky.
-          args: --offline --no-progress --include-fragments=false "README.md" "docs/**/*.md" "prompts/**/*.md"
+          args: --offline --no-progress "README.md" "docs/**/*.md" "prompts/**/*.md"
           fail: true
 
   agents-in-sync:
