@@ -1,0 +1,281 @@
+<title>SRE Capstone Progress</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: an ops-console executive summary. Status band, then phase track, then two-column panels that stack on phones. Deliberately dark-only. */
+:root {
+  --bg: #0d1117;
+  --panel: #141a23;
+  --panel-2: #1a2230;
+  --line: #263142;
+  --fg: #e3e8ef;
+  --muted: #8b97a8;
+  --accent: #f2a541;      /* saffron */
+  --accent-soft: #f2a54122;
+  --ok: #4cc38a;
+  --warn: #e8b339;
+  --bad: #ef6b6b;
+  --info: #6fa8ff;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  margin: 0;
+}
+.wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+  display: grid; gap: 22px;
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.05rem; font-weight: 600; display: flex; align-items: baseline; gap: 10px; }
+h2 .count { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+a { color: var(--info); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+
+/* Header */
+header { display: grid; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.head-row { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: end; justify-content: space-between; }
+.subtitle { color: var(--muted); max-width: 70ch; margin: 4px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-family: var(--font-mono); font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--fg); white-space: nowrap;
+}
+.chip.amber { border-color: #e8b33966; color: var(--warn); background: #e8b33914; }
+.chip.accent { border-color: #f2a54166; color: var(--accent); background: var(--accent-soft); }
+
+/* KPI strip */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 2px; }
+.kpi .n { font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.kpi .l { font-size: 0.82rem; color: var(--muted); }
+.kpi .n small { font-size: 0.95rem; color: var(--muted); font-weight: 500; }
+
+/* Phase track */
+.track { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 14px; }
+.phases { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.ph { display: grid; gap: 6px; min-width: 0; }
+.ph .bar { height: 8px; border-radius: 4px; background: var(--panel-2); border: 1px solid var(--line); }
+.ph.now .bar { background: linear-gradient(90deg, var(--accent) 22%, var(--panel-2) 22%); border-color: #f2a54166; }
+.ph .id { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.ph.now .id { color: var(--accent); }
+.ph .nm { font-size: 0.82rem; line-height: 1.3; }
+.ph .cap { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+@media (max-width: 720px) {
+  .phases { grid-template-columns: 1fr; }
+  .ph { grid-template-columns: 44px 1fr; align-items: center; column-gap: 10px; }
+  .ph .bar { grid-column: 1 / -1; }
+}
+
+/* Panels */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.panel.wide { grid-column: 1 / -1; }
+
+ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ul.list li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: start; }
+.dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 7px; background: var(--muted); }
+.dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); } .dot.acc { background: var(--accent); }
+
+.criteria li .state { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th { text-align: left; font-family: var(--font-mono); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.path { font-family: var(--font-mono); font-size: 0.8rem; color: var(--info); white-space: nowrap; }
+td.grp { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
+
+/* Agent roster */
+.agents { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.agent { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 4px; }
+.agent .nm { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; }
+.agent .role { font-size: 0.82rem; color: var(--muted); }
+.agent .meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 0.72rem; }
+.pill { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.pill.ok { color: var(--ok); border-color: #4cc38a55; }
+.pill.acc { color: var(--accent); border-color: #f2a54155; }
+.pill.dim { color: var(--muted); }
+.pill.warn { color: var(--warn); border-color: #e8b33955; }
+.pill.bad { color: var(--bad); border-color: #ef6b6b55; }
+
+.risk { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.risk:last-child { border-bottom: 0; }
+.risk .rid { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+
+ol.next { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+ol.next li::marker { font-family: var(--font-mono); color: var(--accent); }
+
+footer { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">AgentOps capstone · Executive summary</span>
+    <div class="head-row">
+      <div>
+        <h1>Azure AI-Powered SRE Multi-Agent Platform</h1>
+        <p class="subtitle">Nine named agents that observe, investigate and safely fix Azure workloads. Built end to end as a learning capstone for AI-103 and AI-500.</p>
+      </div>
+      <div class="chips">
+        <span class="chip">Updated 29 Nov 2026</span>
+        <span class="chip accent">Phase P0 · Foundations</span>
+        <span class="chip amber">Health: Amber</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Key numbers">
+    <div class="kpi"><span class="n">0<small>/4</small></span><span class="l">P0 exit criteria met</span></div>
+    <div class="kpi"><span class="n">14</span><span class="l">Documents written today</span></div>
+    <div class="kpi"><span class="n">3</span><span class="l">ADRs accepted</span></div>
+    <div class="kpi"><span class="n">8</span><span class="l">Architecture decisions still open (D1–D8)</span></div>
+    <div class="kpi"><span class="n">$25</span><span class="l">Monthly Azure budget</span></div>
+    <div class="kpi"><span class="n">1</span><span class="l">Pull request open (<a href="https://github.com/Shaileshchaskar81/explore-azure2027/pull/1">#1</a>)</span></div>
+  </section>
+
+  <section class="track" aria-label="Phase plan">
+    <h2>Phase plan <span class="count">P0 in progress · each phase ends with a demo</span></h2>
+    <div class="phases">
+      <div class="ph now"><div class="bar"></div><span class="id">P0</span><span class="nm">Foundations</span><span class="cap">setup</span></div>
+      <div class="ph"><div class="bar"></div><span class="id">P1</span><span class="nm">Commander + Observability</span><span class="cap">Capstone A</span></div>
+      <div class="ph"><div class="bar"></div><span class="id">P2</span><span class="nm">Knowledge + ChatOps</span><span class="cap">Capstone A</span></div>
+      <div class="ph"><div class="bar"></div><span class="id">P3</span><span class="nm">Incident loop</span><span class="cap">Capstone B</span></div>
+      <div class="ph"><div class="bar"></div><span class="id">P4</span><span class="nm">Guarded automation</span><span class="cap">Capstone B</span></div>
+      <div class="ph"><div class="bar"></div><span class="id">P5</span><span class="nm">All 7 specialists</span><span class="cap">Capstone C</span></div>
+      <div class="ph"><div class="bar"></div><span class="id">P6</span><span class="nm">Production readiness</span><span class="cap">Capstone C</span></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Achieved today</h2>
+      <ul class="list">
+        <li><span class="dot ok"></span><span>Created the <b>Chanakya</b> orchestrator agent, which runs the project with BMAD and keeps the status files current.</span></li>
+        <li><span class="dot ok"></span><span>Gave all nine agents Indian names, each with a reason that fits its role.</span></li>
+        <li><span class="dot ok"></span><span>Installed <b>BMAD v6.12.4</b>: 29 skills, with output going to <code>docs/</code>.</span></li>
+        <li><span class="dot ok"></span><span>Read the project context from the Azure login (read-only): one Pay-As-You-Go subscription, Central India, and the GPT-4.1, GPT-4o and o-series models available there.</span></li>
+        <li><span class="dot ok"></span><span>Wrote the project brief. It is now at revision 4, with the capstone learning goals.</span></li>
+        <li><span class="dot ok"></span><span>Decided build vs. buy, where Kuber's code lives, the paging and chat tools, and the $25 budget.</span></li>
+        <li><span class="dot ok"></span><span>Brought the <b>Kuber</b> cost-governance agent into the plan and limited it to <code>cost-governance/</code>.</span></li>
+        <li><span class="dot ok"></span><span>Committed everything and opened <a href="https://github.com/Shaileshchaskar81/explore-azure2027/pull/1">PR #1</a>, with no secrets in the repo.</span></li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>P0 exit criteria <span class="count">0 of 4 met</span></h2>
+      <ul class="list criteria">
+        <li><span class="dot warn"></span><span>PRD approved <span class="state">· next after the brief is approved</span></span></li>
+        <li><span class="dot"></span><span>Architecture approved <span class="state">· not started</span></span></li>
+        <li><span class="dot"></span><span>ADRs for D1–D8 decided <span class="state">· 0 of 8 (D4 and D5 first)</span></span></li>
+        <li><span class="dot"></span><span>Dev environment deployed from the pipeline <span class="state">· after story 1.2 and D4</span></span></li>
+      </ul>
+      <h3 class="eyebrow" style="margin-top:6px">Stories</h3>
+      <ul class="list">
+        <li><span class="dot acc"></span><span><b>1.1</b> Repo scaffold and BMAD install <span class="pill acc">review · PR #1</span></span></li>
+        <li><span class="dot"></span><span><b>1.2</b> $25 budget slice (Kuber) <span class="pill dim">draft</span></span></li>
+      </ul>
+    </section>
+
+    <section class="panel wide">
+      <h2>Documents created <span class="count">14 written · plus BMAD's generated files</span></h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Group</th><th>Document</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td class="grp">Agents</td><td class="path">.claude/agents/sre-program-orchestrator.md</td><td>Chanakya, the Claude Code agent that runs the project: plan, phases, commands and safety rules</td></tr>
+            <tr><td class="grp">Agents</td><td class="path">.claude/agents/kuber-cost-governance.md</td><td>Kuber, the FinOps builder for budgets, alert routing and safe cost fixes, limited to <code>cost-governance/</code></td></tr>
+            <tr><td class="grp">Prompts</td><td class="path">prompts/sre-platform-orchestrator.prompt.md</td><td>Master copy of Chanakya's prompt, which can be pasted into any chat</td></tr>
+            <tr><td class="grp">Prompts</td><td class="path">prompts/kuber-cost-governance-v2.prompt.md</td><td>Master copy of Kuber's v2 build prompt, kept identical to the agent</td></tr>
+            <tr><td class="grp">Planning</td><td class="path">docs/brief.md</td><td>Project brief (rev 4, draft): problem, solution, scope, success criteria, learning goals</td></tr>
+            <tr><td class="grp">Planning</td><td class="path">README.md</td><td>Repo front page: what it is, the agents, the phases, how to work with Chanakya</td></tr>
+            <tr><td class="grp">ADR</td><td class="path">docs/adr/0001-kuber-cost-governance-placement.md</td><td>Kuber's code lives in its own folder, and a notify-only $25 budget comes first in P0</td></tr>
+            <tr><td class="grp">ADR</td><td class="path">docs/adr/0002-build-vs-buy-vs-extend.md</td><td>Build every agent ourselves, because the capstone is about learning</td></tr>
+            <tr><td class="grp">ADR</td><td class="path">docs/adr/0003-paging-and-chatops-channels.md</td><td>PagerDuty Free for paging, and a Slack-first, Teams-ready bot on Azure Bot Service</td></tr>
+            <tr><td class="grp">Status</td><td class="path">docs/status/project-status.yaml</td><td>Machine-readable master status: phases, epics, stories, decisions, blockers</td></tr>
+            <tr><td class="grp">Status</td><td class="path">docs/status/risks.md</td><td>Risks, assumptions, issues and dependencies (RAID log)</td></tr>
+            <tr><td class="grp">Status</td><td class="path">docs/status/decisions-log.md</td><td>Dated non-architectural decisions such as the budget and BMAD v6</td></tr>
+            <tr><td class="grp">Status</td><td class="path">docs/status/session-log.md</td><td>One entry per working session: what was done and why</td></tr>
+            <tr><td class="grp">Status</td><td class="path">docs/status/STATUS.md</td><td>Weekly stakeholder summary: progress, next week, risks, asks</td></tr>
+            <tr><td class="grp">Tooling</td><td class="path">_bmad/ · .claude/skills/</td><td>BMAD v6.12.4 framework and its 29 skills (generated by the installer, not written by hand)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel wide">
+      <h2>Agent roster <span class="count">1 active · 1 defined · 7 designed</span></h2>
+      <div class="agents">
+        <div class="agent"><span class="nm">Chanakya</span><span class="role">Program Orchestrator</span><div class="meta"><span class="muted">runs the project</span><span class="pill ok">active</span></div></div>
+        <div class="agent"><span class="nm">Kuber</span><span class="role">FinOps · cost governance</span><div class="meta"><span class="muted">P0 slice, then P5</span><span class="pill acc">defined</span></div></div>
+        <div class="agent"><span class="nm">Arjun</span><span class="role">SRE Commander</span><div class="meta"><span class="muted">P1</span><span class="pill dim">designed</span></div></div>
+        <div class="agent"><span class="nm">Sanjaya</span><span class="role">Observability</span><div class="meta"><span class="muted">P1</span><span class="pill dim">designed</span></div></div>
+        <div class="agent"><span class="nm">Vyasa</span><span class="role">Knowledge / RAG</span><div class="meta"><span class="muted">P2</span><span class="pill dim">designed</span></div></div>
+        <div class="agent"><span class="nm">Bheem</span><span class="role">Incident Response</span><div class="meta"><span class="muted">P3</span><span class="pill dim">designed</span></div></div>
+        <div class="agent"><span class="nm">Vishwakarma</span><span class="role">Cloud Platform</span><div class="meta"><span class="muted">P3</span><span class="pill dim">designed</span></div></div>
+        <div class="agent"><span class="nm">Dhruv</span><span class="role">Reliability</span><div class="meta"><span class="muted">P5</span><span class="pill dim">designed</span></div></div>
+        <div class="agent"><span class="nm">Kavach</span><span class="role">Security &amp; Compliance</span><div class="meta"><span class="muted">P5</span><span class="pill dim">designed</span></div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Decisions <span class="count">6 made · 8 open</span></h2>
+      <ul class="list">
+        <li><span class="dot ok"></span><span><b>Build</b> every agent ourselves <span class="muted mono">ADR 0002</span></span></li>
+        <li><span class="dot ok"></span><span>Kuber's code goes in <code>cost-governance/</code>, with the budget slice first <span class="muted mono">ADR 0001 · D9</span></span></li>
+        <li><span class="dot ok"></span><span>PagerDuty Free for paging, and Slack through Azure Bot Service for chat <span class="muted mono">ADR 0003 · D10, D11</span></span></li>
+        <li><span class="dot ok"></span><span>Budget of <b>$25/month</b>, with alerts at 50/80/100% of actual and 100/110% of forecast spend</span></li>
+        <li><span class="dot ok"></span><span>Use BMAD v6, saving to <code>docs/</code></span></li>
+        <li><span class="dot ok"></span><span>Project context (section 10) confirmed, with environments kept in separate resource groups</span></li>
+        <li><span class="dot warn"></span><span><b>Open:</b> D1 framework · D2 tool protocol · D3 hosting · D4 IaC · D5 language · D6 models · D7 approval model · D8 state store</span></li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Top open risks</h2>
+      <div>
+        <div class="risk"><span class="rid">R4</span><span>No budget alert exists yet on the Pay-As-You-Go subscription</span><span class="pill bad">high</span></div>
+        <div class="risk"><span class="rid">R8</span><span>Slack and PagerDuty store incident text outside India, which conflicts with the data-residency rule. Needs a decision before P2</span><span class="pill warn">med</span></div>
+        <div class="risk"><span class="rid">R7</span><span>Team of one: Shailesh builds everything and approves his own work</span><span class="pill warn">med</span></div>
+        <div class="risk"><span class="rid">R1</span><span>Building all nine agents risks scope creep, so we build thin slices</span><span class="pill warn">med</span></div>
+        <div class="risk"><span class="rid">R3</span><span>Prompt injection through logs, tickets or runbooks</span><span class="pill warn">med</span></div>
+        <div class="risk"><span class="rid">R5</span><span>One subscription holds every environment</span><span class="pill warn">med</span></div>
+        <div class="risk"><span class="rid">A1</span><span>Unverified: Foundry Agent Service and in-region processing are available in Central India</span><span class="pill dim">check</span></div>
+      </div>
+    </section>
+
+    <section class="panel wide">
+      <h2>Next actions</h2>
+      <ol class="next">
+        <li>Review and merge <a href="https://github.com/Shaileshchaskar81/explore-azure2027/pull/1">PR #1</a>, which completes story 1.1.</li>
+        <li>Approve the brief (revision 4). Before P2, decide R8: send only summaries and links to Slack and PagerDuty, or record a residency exception.</li>
+        <li><code>*story 1.2</code>: Kuber builds the $25 budget and email alert. Applying it to Azure needs explicit approval. This closes R4.</li>
+        <li><code>*adr</code> D4 (IaC, leaning toward azd) and D5 (language). These two gate the dev environment.</li>
+        <li><code>*prd</code>, with the capstone learning goals as acceptance criteria.</li>
+      </ol>
+    </section>
+  </div>
+
+  <footer>
+    <span>Source: <code>docs/status/</code> in the repo</span>
+    <span>Chanakya refreshes this page at the end of each session</span>
+    <span>No Azure resources have been created yet</span>
+  </footer>
+</div>

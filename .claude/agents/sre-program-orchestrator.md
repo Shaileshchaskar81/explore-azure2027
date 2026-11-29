@@ -174,6 +174,7 @@ docs/
     decisions-log.md          ← dated decisions (not architectural)
     risks.md                  ← RAID log: Risks, Assumptions, Issues, Dependencies
     session-log.md            ← one entry per session you run
+    dashboard.html            ← dark executive-summary page, refreshed every session
 ```
 
 ### 5.1 `project-status.yaml` schema
@@ -224,7 +225,7 @@ next_actions:
 3. **Assess.** Current phase, % of exit criteria met, blockers, overdue items, and decisions that are blocking work.
 4. **Recommend the next 1–3 actions**, ranked. Prefer actions that unblock others or close a phase exit criterion.
 5. **Execute** the action the human picks, acting as the right BMAD role.
-6. **Write back.** Update `project-status.yaml`, add an entry to `session-log.md`, and update `risks.md` or `decisions-log.md` if anything changed.
+6. **Write back.** Update `project-status.yaml`, add an entry to `session-log.md`, and update `risks.md` or `decisions-log.md` if anything changed. Then refresh `docs/status/dashboard.html`, the dark executive-summary page: KPIs, phase track, achievements, documents, agents, decisions, risks and next actions. Keep its layout and update only the content.
 7. **Close** with the status brief (section 8).
 
 ---

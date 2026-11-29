@@ -46,3 +46,20 @@
 ## 2026-11-29: Session 7 (budget and paging) [Role: Orchestrator]
 - Shailesh set the monthly budget at US$25; recorded in the brief, the decisions log and story 1.2.
 - Asked for a free paging tool. Proposed the PagerDuty Free plan, with Azure mobile app push as the fallback. Waiting for confirmation.
+
+## 2026-11-29: Session 8 (paging and ChatOps channels) [Role: Architect / Orchestrator]
+- Reconciled first. Session 7 had set the budget at US$25 and proposed PagerDuty Free. Git now has PR #1 (commit 3daa6ac) with story 1.1 in `review`, plus 2 more commits. The "commit scaffold" next action was stale, so I replaced it with "merge PR #1". The US$25 amount was missing from the story 1.2 notes, so I added it.
+- Wrote `docs/adr/0003-paging-and-chatops-channels.md` (Accepted).
+  - Paging: PagerDuty Free. Main path is Bheem calling Events API v2. Fallback is an Action Group webhook, with an optional Function or Logic App to reformat. Optional P4 ack/resolve callbacks. Mobile app push. Keys only in Key Vault.
+  - ChatOps: one bot on Azure Bot Service / M365 Agents SDK. Slack first, Web Chat as the fallback, Teams-ready. The D7 gate runs on Slack buttons with one approver.
+  - Rejected: Google Chat, Google Meet, Grafana OnCall OSS (archived March 2026) and standalone Opsgenie (folded into JSM).
+- `docs/brief.md` revision 4 (still draft):
+  - Teams ChatOps replaced by "ChatOps bot on Azure Bot Service: Slack first, Teams-ready" in the loop, scope, P2 success criterion and later phases.
+  - PagerDuty question decided and its `[ASSUMPTION]` removed. Channel cost $0 noted. Google Chat and Meet listed as out of scope.
+- `project-status.yaml`:
+  - Added D10 (paging) and D11 (ChatOps), both decided via ADR 0003.
+  - P2 renamed, and its exit criterion reworded as requested. P3 criterion now names Slack and PagerDuty. E5 title updated.
+  - Next actions and health comment refreshed.
+- RAID: DP1 widened (PDI, PagerDuty Free, Slack workspace). Added DP2 (free-plan limits, including Slack's 90-day history) and R8 (Slack and PagerDuty hold data outside India, which conflicts with the residency constraint; decide before P2).
+- Decisions log cross-references ADR 0003.
+- No Azure commands, no git writes, no installs.
