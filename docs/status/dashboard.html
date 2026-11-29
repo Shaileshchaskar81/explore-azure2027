@@ -28,12 +28,39 @@ body {
   font-family: var(--font-body); font-size: 15px; line-height: 1.55;
   margin: 0;
 }
-.wrap {
-  max-width: 1180px; margin: 0 auto;
+/* Shell: sticky left navigation pane + content column. On narrow screens the pane becomes a scrollable link row on top. */
+.shell {
+  max-width: 1420px; margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 28px 56px;
-  display: grid; gap: 22px;
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px;
+}
+.wrap { padding-block: 28px 56px; display: grid; gap: 22px; min-width: 0; }
+.wrap section, .wrap header { scroll-margin-top: 16px; }
+.toc {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); align-self: start;
+  margin-top: 28px; max-height: calc(100vh - 32px); overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px;
+  display: grid; gap: 10px;
+}
+.toc .toc-title { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 0 8px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.toc a {
+  display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
+  padding: 6px 8px; border-radius: 7px; border-left: 2px solid transparent;
+  color: var(--fg); text-decoration: none; font-size: 0.88rem;
+}
+.toc a .k { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+.toc a:hover { background: var(--panel-2); }
+.toc a.active { background: var(--accent-soft); border-left-color: var(--accent); color: var(--accent); }
+.toc .toc-foot { font-size: 0.75rem; color: var(--muted); padding: 6px 8px 0; border-top: 1px solid var(--line); }
+@media (max-width: 1000px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { position: static; max-height: none; margin-top: 16px; padding: 8px; overflow-x: auto; }
+  .toc .toc-title, .toc .toc-foot { display: none; }
+  .toc ol { display: flex; gap: 6px; }
+  .toc a { white-space: nowrap; border-left: 0; border: 1px solid var(--line); }
+  .toc a .k { display: none; }
 }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; letter-spacing: -0.01em; }
@@ -136,8 +163,26 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
+<div class="shell">
+<nav class="toc" aria-label="Sections">
+  <span class="toc-title">On this page</span>
+  <ol>
+    <li><a href="#overview">Overview <span class="k">P0</span></a></li>
+    <li><a href="#numbers">Key numbers <span class="k">6</span></a></li>
+    <li><a href="#phases">Phase plan <span class="k">P0–P6</span></a></li>
+    <li><a href="#achieved">Achieved today</a></li>
+    <li><a href="#exit-criteria">P0 exit criteria <span class="k">0/4</span></a></li>
+    <li><a href="#documents">Documents <span class="k">16</span></a></li>
+    <li><a href="#agents">Agent roster <span class="k">9</span></a></li>
+    <li><a href="#decisions">Decisions <span class="k">7 · 8</span></a></li>
+    <li><a href="#risks">Top risks</a></li>
+    <li><a href="#next-actions">Next actions <span class="k">5</span></a></li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ol>
+  <span class="toc-foot">Updated 29 Nov 2026</span>
+</nav>
 <div class="wrap">
-  <header>
+  <header id="overview">
     <span class="eyebrow">AgentOps capstone · Executive summary</span>
     <div class="head-row">
       <div>
@@ -152,7 +197,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     </div>
   </header>
 
-  <section class="kpis" aria-label="Key numbers">
+  <section class="kpis" id="numbers" aria-label="Key numbers">
     <div class="kpi"><span class="n">0<small>/4</small></span><span class="l">P0 exit criteria met</span></div>
     <div class="kpi"><span class="n">16</span><span class="l">Documents written today</span></div>
     <div class="kpi"><span class="n">4</span><span class="l">ADRs accepted</span></div>
@@ -161,7 +206,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     <div class="kpi"><span class="n">1</span><span class="l">Pull request open (<a href="https://github.com/Shaileshchaskar81/explore-azure2027/pull/1">#1</a>)</span></div>
   </section>
 
-  <section class="track" aria-label="Phase plan">
+  <section class="track" id="phases" aria-label="Phase plan">
     <h2>Phase plan <span class="count">P0 in progress · each phase ends with a demo</span></h2>
     <div class="phases">
       <div class="ph now"><div class="bar"></div><span class="id">P0</span><span class="nm">Foundations</span><span class="cap">setup</span></div>
@@ -175,7 +220,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
   </section>
 
   <div class="grid">
-    <section class="panel">
+    <section class="panel" id="achieved">
       <h2>Achieved today</h2>
       <ul class="list">
         <li><span class="dot ok"></span><span>Created the <b>Chanakya</b> orchestrator agent, which runs the project with BMAD and keeps the status files current.</span></li>
@@ -189,7 +234,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
       </ul>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="exit-criteria">
       <h2>P0 exit criteria <span class="count">0 of 4 met</span></h2>
       <ul class="list criteria">
         <li><span class="dot warn"></span><span>PRD approved <span class="state">· next after the brief is approved</span></span></li>
@@ -204,7 +249,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
       </ul>
     </section>
 
-    <section class="panel wide">
+    <section class="panel wide" id="documents">
       <h2>Documents created <span class="count">16 written · plus BMAD's generated files</span></h2>
       <div class="tbl-wrap">
         <table>
@@ -232,7 +277,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
       </div>
     </section>
 
-    <section class="panel wide">
+    <section class="panel wide" id="agents">
       <h2>Agent roster <span class="count">1 active · 1 defined · 7 designed</span></h2>
       <div class="agents">
         <div class="agent"><span class="nm">Chanakya</span><span class="role">Program Orchestrator</span><div class="meta"><span class="muted">runs the project</span><span class="pill ok">active</span></div></div>
@@ -247,7 +292,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="decisions">
       <h2>Decisions <span class="count">7 made · 8 open</span></h2>
       <ul class="list">
         <li><span class="dot ok"></span><span><b>Build</b> every agent ourselves <span class="muted mono">ADR 0002</span></span></li>
@@ -261,7 +306,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
       </ul>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="risks">
       <h2>Top open risks</h2>
       <div>
         <div class="risk"><span class="rid">R4</span><span>No budget alert exists yet on the Pay-As-You-Go subscription</span><span class="pill bad">high</span></div>
@@ -274,7 +319,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
       </div>
     </section>
 
-    <section class="panel wide">
+    <section class="panel wide" id="next-actions">
       <h2>Next actions</h2>
       <ol class="next">
         <li>Review and merge <a href="https://github.com/Shaileshchaskar81/explore-azure2027/pull/1">PR #1</a>, which completes story 1.1.</li>
@@ -357,6 +402,32 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     <span>Terms: see the <a href="#glossary">glossary</a></span>
   </footer>
 </div>
+</div>
+
+<script>
+// Highlight the section being read in the left pane.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var setActive = function (id) {
+    links.forEach(function (a) { a.classList.toggle('active', a === byId[id]); });
+  };
+  if (!('IntersectionObserver' in window)) return;
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting ? e.boundingClientRect.top : undefined; });
+    var best = null, bestTop = Infinity;
+    Object.keys(visible).forEach(function (id) {
+      var t = visible[id];
+      if (t !== undefined && Math.abs(t) < bestTop) { best = id; bestTop = Math.abs(t); }
+    });
+    if (best) setActive(best);
+  }, { rootMargin: '0px 0px -55% 0px', threshold: 0 });
+  Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  setActive(location.hash ? location.hash.slice(1) : 'overview');
+})();
+</script>
 
 <script>
 // Add a hover tooltip (full form) to each glossary term wherever it appears outside the glossary.
