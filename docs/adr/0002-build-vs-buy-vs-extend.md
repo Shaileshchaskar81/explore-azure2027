@@ -1,11 +1,11 @@
 # ADR 0002: Build all agents ourselves (no buy, no extend)
 
-- **Status:** Proposed (decision made by Shailesh on 2026-11-29; this document still needs his sign-off)
+- **Status:** Accepted
 - **Date:** 2026-11-29
 - **Decision:** A3 (brief open question 8)
 - **Deciders:** Shailesh Chaskar (product owner)
-- **Sign-off:** pending, issue [#3](https://github.com/Shaileshchaskar81/explore-azure2027/issues/3)
-- **Signed off by / on:** not yet signed off
+- **Sign-off:** signed off, issue [#3](https://github.com/Shaileshchaskar81/explore-azure2027/issues/3)
+- **Signed off by / on:** Shailesh Chaskar, 2026-12-02
 
 ## Context
 

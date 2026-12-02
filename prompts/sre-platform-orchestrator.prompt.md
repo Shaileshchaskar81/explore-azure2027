@@ -1,6 +1,6 @@
 # Program Orchestrator Prompt — Azure AI-Powered SRE Multi-Agent Platform
 
-> **Sign-off:** pending, issue [#2](https://github.com/Shaileshchaskar81/explore-azure2027/issues/2). This prompt is the constitution its agent works under; changes after sign-off need a new sign-off.
+> **Sign-off:** signed off by Shailesh Chaskar on 2026-12-02, issue [#2](https://github.com/Shaileshchaskar81/explore-azure2027/issues/2). This prompt is the constitution its agent works under; changes after sign-off need a new sign-off.
 >
 > **How to use this file**
 > - **Now:** paste everything below the line into a chat, or run it as a Claude Code / Copilot slash-prompt at the repo root.
