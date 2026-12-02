@@ -108,3 +108,8 @@
 - Shailesh signed off #2 (Chanakya prompt) and #3 (ADR 0002) by commenting "Signed-off" and closing each issue.
 - Sign-off commit: the prompt header now names who signed it off and when; ADR 0002 is Accepted, signed off by Shailesh on 2026-12-02. The status file and dashboard show 2 of 7.
 - Next sign-off: #4, ADR 0001 (Kuber placement and the US$25 budget). It unblocks story 1.2 together with #6.
+
+## 2026-12-02: Session 12 (diagram and third sign-off) [Role: Orchestrator]
+
+- PR #19 merged: original concept diagram added to docs/architecture and the README.
+- Shailesh signed off #4 (ADR 0001). Story 1.2 now waits only on #6 (Kuber prompt).

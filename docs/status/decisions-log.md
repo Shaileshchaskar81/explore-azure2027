@@ -17,3 +17,4 @@ Non-architectural decisions, newest first. Architectural decisions go in `docs/a
 | 2026-11-29 | Spec-driven sign-off: every spec document gets a sign-off issue and sign-off fields; ADRs go back to Proposed until signed off (prompt section 3.3) | Shailesh Chaskar | GitHub does not allow approving your own PR (R7), so the issue comment plus the sign-off commit is the approval record |
 | 2026-11-29 | GitHub tracking: labels (type, phase, epic, agent), milestones P0-P6, P0 issues #2-#16, issue templates; CI for docs, secrets, sign-off fields; dashboard on GitHub Pages | Shailesh Chaskar | Traceability from spec to issue to PR |
 | 2026-12-02 | Signed off: Chanakya orchestrator prompt (issue #2) and ADR 0002 Build (issue #3; status now Accepted) | Shailesh Chaskar | Spec sign-off queue items 1 and 2 of 7 |
+| 2026-12-02 | Signed off: ADR 0001 Kuber placement and US$25 budget slice (issue #4; status now Accepted) | Shailesh Chaskar | Spec sign-off queue item 3 of 7 |
