@@ -18,3 +18,4 @@ Non-architectural decisions, newest first. Architectural decisions go in `docs/a
 | 2026-11-29 | GitHub tracking: labels (type, phase, epic, agent), milestones P0-P6, P0 issues #2-#16, issue templates; CI for docs, secrets, sign-off fields; dashboard on GitHub Pages | Shailesh Chaskar | Traceability from spec to issue to PR |
 | 2026-12-02 | Signed off: Chanakya orchestrator prompt (issue #2) and ADR 0002 Build (issue #3; status now Accepted) | Shailesh Chaskar | Spec sign-off queue items 1 and 2 of 7 |
 | 2026-12-02 | Signed off: ADR 0001 Kuber placement and US$25 budget slice (issue #4; status now Accepted) | Shailesh Chaskar | Spec sign-off queue item 3 of 7 |
+| 2026-12-02 | Signed off: project brief revision 5 (issue #5; status approved) and Kuber v2 prompt (issue #6) | Shailesh Chaskar | Spec sign-off queue items 4 and 5 of 7 |

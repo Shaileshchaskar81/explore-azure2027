@@ -172,7 +172,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     <li><a href="#phases">Phase plan <span class="k">P0–P6</span></a></li>
     <li><a href="#achieved">Achieved today</a></li>
     <li><a href="#exit-criteria">P0 exit criteria <span class="k">0/4</span></a></li>
-    <li><a href="#signoffs">Sign-off queue <span class="k">3/7</span></a></li>
+    <li><a href="#signoffs">Sign-off queue <span class="k">5/7</span></a></li>
     <li><a href="#documents">Documents <span class="k">16</span></a></li>
     <li><a href="#agents">Agent roster <span class="k">9</span></a></li>
     <li><a href="#decisions">Decisions <span class="k">7 · 8</span></a></li>
@@ -201,7 +201,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
   <section class="kpis" id="numbers" aria-label="Key numbers">
     <div class="kpi"><span class="n">0<small>/4</small></span><span class="l">P0 exit criteria met</span></div>
     <div class="kpi"><span class="n">16</span><span class="l">Documents written today</span></div>
-    <div class="kpi"><span class="n">3<small>/7</small></span><span class="l">Spec sign-offs done (<a href="#signoffs">queue</a>)</span></div>
+    <div class="kpi"><span class="n">5<small>/7</small></span><span class="l">Spec sign-offs done (<a href="#signoffs">queue</a>)</span></div>
     <div class="kpi"><span class="n">8</span><span class="l">Architecture decisions still open (D1–D8)</span></div>
     <div class="kpi"><span class="n">$25</span><span class="l">Monthly Azure budget</span></div>
     <div class="kpi"><span class="n">15</span><span class="l">Open P0 issues: <a href="https://github.com/Shaileshchaskar81/explore-azure2027/milestone/1">milestone</a> · <a href="https://github.com/users/Shaileshchaskar81/projects/2">board</a></span></div>
@@ -238,7 +238,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     <section class="panel" id="exit-criteria">
       <h2>P0 exit criteria <span class="count">0 of 4 met</span></h2>
       <ul class="list criteria">
-        <li><span class="dot warn"></span><span>PRD approved <span class="state">· next after the brief is approved</span></span></li>
+        <li><span class="dot warn"></span><span>PRD approved <span class="state">· brief approved, PRD is next</span></span></li>
         <li><span class="dot"></span><span>Architecture approved <span class="state">· not started</span></span></li>
         <li><span class="dot"></span><span>ADRs for D1–D8 decided <span class="state">· 0 of 8 (D4 and D5 first)</span></span></li>
         <li><span class="dot"></span><span>Dev environment deployed from the pipeline <span class="state">· after story 1.2 and D4</span></span></li>
@@ -251,13 +251,13 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     </section>
 
     <section class="panel wide" id="signoffs">
-      <h2>Sign-off queue <span class="count">3 of 7 · spec-driven: sign off before building</span></h2>
+      <h2>Sign-off queue <span class="count">5 of 7 · spec-driven: sign off before building</span></h2>
       <ul class="list">
         <li><span class="dot ok"></span><span><b>1</b> Chanakya prompt (the constitution) <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/2">#2</a></span></li>
         <li><span class="dot ok"></span><span><b>2</b> ADR 0002: build everything <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/3">#3</a></span></li>
         <li><span class="dot ok"></span><span><b>3</b> ADR 0001: Kuber placement and the $25 budget <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/4">#4</a></span></li>
-        <li><span class="dot warn"></span><span><b>4</b> Project brief, revision 5 <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/5">#5</a></span></li>
-        <li><span class="dot warn"></span><span><b>5</b> Kuber v2 prompt <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/6">#6</a></span></li>
+        <li><span class="dot ok"></span><span><b>4</b> Project brief, revision 5 <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/5">#5</a></span></li>
+        <li><span class="dot ok"></span><span><b>5</b> Kuber v2 prompt <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/6">#6</a></span></li>
         <li><span class="dot warn"></span><span><b>6</b> ADR 0003: PagerDuty Free and Slack <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/7">#7</a></span></li>
         <li><span class="dot warn"></span><span><b>7</b> ADR 0004: IDE chat through MCP <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/8">#8</a></span></li>
       </ul>
@@ -274,7 +274,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
             <tr><td class="grp">Agents</td><td class="path">.claude/agents/kuber-cost-governance.md</td><td>Kuber, the FinOps builder for budgets, alert routing and safe cost fixes, limited to <code>cost-governance/</code></td></tr>
             <tr><td class="grp">Prompts</td><td class="path">prompts/sre-platform-orchestrator.prompt.md</td><td>Master copy of Chanakya's prompt, which can be pasted into any chat</td></tr>
             <tr><td class="grp">Prompts</td><td class="path">prompts/kuber-cost-governance-v2.prompt.md</td><td>Master copy of Kuber's v2 build prompt, kept identical to the agent</td></tr>
-            <tr><td class="grp">Planning</td><td class="path">docs/brief.md</td><td>Project brief (rev 5, draft): problem, solution, scope, success criteria, learning goals</td></tr>
+            <tr><td class="grp">Planning</td><td class="path">docs/brief.md</td><td>Project brief (rev 5, approved): problem, solution, scope, success criteria, learning goals</td></tr>
             <tr><td class="grp">Planning</td><td class="path">README.md</td><td>Repo front page: what it is, the agents, the phases, how to work with Chanakya</td></tr>
             <tr><td class="grp">ADR</td><td class="path">docs/adr/0001-kuber-cost-governance-placement.md</td><td>Kuber's code lives in its own folder, and a notify-only $25 budget comes first in P0</td></tr>
             <tr><td class="grp">ADR</td><td class="path">docs/adr/0002-build-vs-buy-vs-extend.md</td><td>Build every agent ourselves, because the capstone is about learning</td></tr>
@@ -337,9 +337,9 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     <section class="panel wide" id="next-actions">
       <h2>Next actions</h2>
       <ol class="next">
-        <li>Continue the <a href="#signoffs">sign-off queue</a>: #6 (Kuber prompt) is next and unblocks the budget story, then #5, #7 and #8.</li>
-                <li><a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/10">#10</a> Story 1.2: Kuber builds the $25 budget and email alert, once #4 and #6 are approved. Applying it to Azure needs explicit approval. This closes R4.</li>
-        <li><a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/11">#11</a> D4 (IaC, leaning toward azd) and <a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/12">#12</a> D5 (language). Then <a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/14">#14</a> PRD, after the brief is approved.</li>
+        <li>Finish the <a href="#signoffs">sign-off queue</a>: #7 and #8, needed before P2.</li>
+                <li><a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/10">#10</a> Story 1.2: Kuber builds the $25 budget and email alert, now unblocked. Applying it to Azure needs explicit approval. This closes R4.</li>
+        <li><a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/11">#11</a> D4 (IaC, leaning toward azd) and <a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/12">#12</a> D5 (language). Then <a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/14">#14</a> PRD, now that the brief is approved.</li>
         <li><a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/9">#9</a> Decide R8 (data residency) before P2.</li>
       </ol>
     </section>

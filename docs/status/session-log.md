@@ -113,3 +113,8 @@
 
 - PR #19 merged: original concept diagram added to docs/architecture and the README.
 - Shailesh signed off #4 (ADR 0001). Story 1.2 now waits only on #6 (Kuber prompt).
+
+## 2026-12-02: Session 13 (brief and Kuber sign-offs) [Role: Orchestrator]
+
+- Shailesh signed off #5 (brief, now approved) and #6 (Kuber prompt).
+- Story 1.2 (#10) and the PRD (#14) are unblocked. Sign-offs #7 and #8 remain, needed before P2.

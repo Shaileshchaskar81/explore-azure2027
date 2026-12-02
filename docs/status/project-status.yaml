@@ -114,9 +114,9 @@ planning_artifacts:
   - id: brief
     path: docs/brief.md
     bmad_role: Analyst
-    status: in_progress
+    status: done
     signoff_issue: 5
-    doc_status: draft           # revision 5: + US$25 budget, channels per ADR 0003, IDE chat via MCP per ADR 0004; awaiting Shailesh's approval
+    doc_status: approved        # revision 5, signed off 2026-12-02
     created: 2026-11-29
     updated: 2026-11-29
     evidence: "docs/brief.md revision 4 on branch feat/p0-scaffold-bmad-brief (PR #1, commit 6eb793f); revision 5 uncommitted"
@@ -148,8 +148,8 @@ signoffs:                       # SDD sign-off queue (priority order); see promp
   - { order: 1, doc: prompts/sre-platform-orchestrator.prompt.md, issue: 2, status: signed_off, on: 2026-12-02 }
   - { order: 2, doc: docs/adr/0002-build-vs-buy-vs-extend.md, issue: 3, status: signed_off, on: 2026-12-02 }
   - { order: 3, doc: docs/adr/0001-kuber-cost-governance-placement.md, issue: 4, status: signed_off, on: 2026-12-02 }
-  - { order: 4, doc: docs/brief.md, issue: 5, status: pending }
-  - { order: 5, doc: prompts/kuber-cost-governance-v2.prompt.md, issue: 6, status: pending }
+  - { order: 4, doc: docs/brief.md, issue: 5, status: signed_off, on: 2026-12-02 }
+  - { order: 5, doc: prompts/kuber-cost-governance-v2.prompt.md, issue: 6, status: signed_off, on: 2026-12-02 }
   - { order: 6, doc: docs/adr/0003-paging-and-chatops-channels.md, issue: 7, status: pending }
   - { order: 7, doc: docs/adr/0004-ide-chat-intake-via-mcp.md, issue: 8, status: pending }
 github:
