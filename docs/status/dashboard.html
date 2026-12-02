@@ -28,12 +28,39 @@ body {
   font-family: var(--font-body); font-size: 15px; line-height: 1.55;
   margin: 0;
 }
-.wrap {
-  max-width: 1180px; margin: 0 auto;
+/* Shell: sticky left navigation pane + content column. On narrow screens the pane becomes a scrollable link row on top. */
+.shell {
+  max-width: 1420px; margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 28px 56px;
-  display: grid; gap: 22px;
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px;
+}
+.wrap { padding-block: 28px 56px; display: grid; gap: 22px; min-width: 0; }
+.wrap section, .wrap header { scroll-margin-top: 16px; }
+.toc {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); align-self: start;
+  margin-top: 28px; max-height: calc(100vh - 32px); overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px;
+  display: grid; gap: 10px;
+}
+.toc .toc-title { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 0 8px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.toc a {
+  display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
+  padding: 6px 8px; border-radius: 7px; border-left: 2px solid transparent;
+  color: var(--fg); text-decoration: none; font-size: 0.88rem;
+}
+.toc a .k { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+.toc a:hover { background: var(--panel-2); }
+.toc a.active { background: var(--accent-soft); border-left-color: var(--accent); color: var(--accent); }
+.toc .toc-foot { font-size: 0.75rem; color: var(--muted); padding: 6px 8px 0; border-top: 1px solid var(--line); }
+@media (max-width: 1000px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { position: static; max-height: none; margin-top: 16px; padding: 8px; overflow-x: auto; }
+  .toc .toc-title, .toc .toc-foot { display: none; }
+  .toc ol { display: flex; gap: 6px; }
+  .toc a { white-space: nowrap; border-left: 0; border: 1px solid var(--line); }
+  .toc a .k { display: none; }
 }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; letter-spacing: -0.01em; }
@@ -123,11 +150,40 @@ ol.next { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
 ol.next li::marker { font-family: var(--font-mono); color: var(--accent); }
 
 footer { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+/* Glossary */
+.gloss { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+@media (max-width: 900px) { .gloss { grid-template-columns: 1fr; } }
+.gcol { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.gcol dl { margin: 0; display: grid; gap: 6px; }
+.gcol dl > div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.gcol dl > div:last-child { border-bottom: 0; }
+.gcol dt { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); }
+.gcol dd { margin: 0; font-size: 0.86rem; color: var(--fg); }
+abbr[title] { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; cursor: help; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
+<div class="shell">
+<nav class="toc" aria-label="Sections">
+  <span class="toc-title">On this page</span>
+  <ol>
+    <li><a href="#overview">Overview <span class="k">P0</span></a></li>
+    <li><a href="#numbers">Key numbers <span class="k">6</span></a></li>
+    <li><a href="#phases">Phase plan <span class="k">P0–P6</span></a></li>
+    <li><a href="#achieved">Achieved today</a></li>
+    <li><a href="#exit-criteria">P0 exit criteria <span class="k">0/4</span></a></li>
+    <li><a href="#signoffs">Sign-off queue <span class="k">0/7</span></a></li>
+    <li><a href="#documents">Documents <span class="k">16</span></a></li>
+    <li><a href="#agents">Agent roster <span class="k">9</span></a></li>
+    <li><a href="#decisions">Decisions <span class="k">7 · 8</span></a></li>
+    <li><a href="#risks">Top risks</a></li>
+    <li><a href="#next-actions">Next actions <span class="k">5</span></a></li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ol>
+  <span class="toc-foot">Updated 29 Nov 2026</span>
+</nav>
 <div class="wrap">
-  <header>
+  <header id="overview">
     <span class="eyebrow">AgentOps capstone · Executive summary</span>
     <div class="head-row">
       <div>
@@ -142,16 +198,16 @@ footer { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--lin
     </div>
   </header>
 
-  <section class="kpis" aria-label="Key numbers">
+  <section class="kpis" id="numbers" aria-label="Key numbers">
     <div class="kpi"><span class="n">0<small>/4</small></span><span class="l">P0 exit criteria met</span></div>
-    <div class="kpi"><span class="n">14</span><span class="l">Documents written today</span></div>
-    <div class="kpi"><span class="n">3</span><span class="l">ADRs accepted</span></div>
+    <div class="kpi"><span class="n">16</span><span class="l">Documents written today</span></div>
+    <div class="kpi"><span class="n">0<small>/7</small></span><span class="l">Spec sign-offs done (<a href="#signoffs">queue</a>)</span></div>
     <div class="kpi"><span class="n">8</span><span class="l">Architecture decisions still open (D1–D8)</span></div>
     <div class="kpi"><span class="n">$25</span><span class="l">Monthly Azure budget</span></div>
-    <div class="kpi"><span class="n">1</span><span class="l">Pull request open (<a href="https://github.com/Shaileshchaskar81/explore-azure2027/pull/1">#1</a>)</span></div>
+    <div class="kpi"><span class="n">15</span><span class="l">Open P0 issues: <a href="https://github.com/Shaileshchaskar81/explore-azure2027/milestone/1">milestone</a> · <a href="https://github.com/users/Shaileshchaskar81/projects/2">board</a></span></div>
   </section>
 
-  <section class="track" aria-label="Phase plan">
+  <section class="track" id="phases" aria-label="Phase plan">
     <h2>Phase plan <span class="count">P0 in progress · each phase ends with a demo</span></h2>
     <div class="phases">
       <div class="ph now"><div class="bar"></div><span class="id">P0</span><span class="nm">Foundations</span><span class="cap">setup</span></div>
@@ -165,21 +221,21 @@ footer { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--lin
   </section>
 
   <div class="grid">
-    <section class="panel">
+    <section class="panel" id="achieved">
       <h2>Achieved today</h2>
       <ul class="list">
         <li><span class="dot ok"></span><span>Created the <b>Chanakya</b> orchestrator agent, which runs the project with BMAD and keeps the status files current.</span></li>
         <li><span class="dot ok"></span><span>Gave all nine agents Indian names, each with a reason that fits its role.</span></li>
         <li><span class="dot ok"></span><span>Installed <b>BMAD v6.12.4</b>: 29 skills, with output going to <code>docs/</code>.</span></li>
         <li><span class="dot ok"></span><span>Read the project context from the Azure login (read-only): one Pay-As-You-Go subscription, Central India, and the GPT-4.1, GPT-4o and o-series models available there.</span></li>
-        <li><span class="dot ok"></span><span>Wrote the project brief. It is now at revision 4, with the capstone learning goals.</span></li>
-        <li><span class="dot ok"></span><span>Decided build vs. buy, where Kuber's code lives, the paging and chat tools, and the $25 budget.</span></li>
+        <li><span class="dot ok"></span><span>Wrote the project brief. It is now at revision 5, with the capstone learning goals and every channel decided.</span></li>
+        <li><span class="dot ok"></span><span>Decided build vs. buy, where Kuber's code lives, the paging and chat tools, IDE chat through an MCP server, and the $25 budget.</span></li>
         <li><span class="dot ok"></span><span>Brought the <b>Kuber</b> cost-governance agent into the plan and limited it to <code>cost-governance/</code>.</span></li>
         <li><span class="dot ok"></span><span>Committed everything and opened <a href="https://github.com/Shaileshchaskar81/explore-azure2027/pull/1">PR #1</a>, with no secrets in the repo.</span></li>
       </ul>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="exit-criteria">
       <h2>P0 exit criteria <span class="count">0 of 4 met</span></h2>
       <ul class="list criteria">
         <li><span class="dot warn"></span><span>PRD approved <span class="state">· next after the brief is approved</span></span></li>
@@ -189,13 +245,27 @@ footer { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--lin
       </ul>
       <h3 class="eyebrow" style="margin-top:6px">Stories</h3>
       <ul class="list">
-        <li><span class="dot acc"></span><span><b>1.1</b> Repo scaffold and BMAD install <span class="pill acc">review · PR #1</span></span></li>
+        <li><span class="dot acc"></span><span><b>1.1</b> Repo scaffold and BMAD install <span class="pill ok">done · PR #1 merged</span></span></li>
         <li><span class="dot"></span><span><b>1.2</b> $25 budget slice (Kuber) <span class="pill dim">draft</span></span></li>
       </ul>
     </section>
 
-    <section class="panel wide">
-      <h2>Documents created <span class="count">14 written · plus BMAD's generated files</span></h2>
+    <section class="panel wide" id="signoffs">
+      <h2>Sign-off queue <span class="count">0 of 7 · spec-driven: sign off before building</span></h2>
+      <ul class="list">
+        <li><span class="dot warn"></span><span><b>1</b> Chanakya prompt (the constitution) <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/2">#2</a></span></li>
+        <li><span class="dot warn"></span><span><b>2</b> ADR 0002: build everything <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/3">#3</a></span></li>
+        <li><span class="dot warn"></span><span><b>3</b> ADR 0001: Kuber placement and the $25 budget <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/4">#4</a></span></li>
+        <li><span class="dot warn"></span><span><b>4</b> Project brief, revision 5 <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/5">#5</a></span></li>
+        <li><span class="dot warn"></span><span><b>5</b> Kuber v2 prompt <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/6">#6</a></span></li>
+        <li><span class="dot warn"></span><span><b>6</b> ADR 0003: PagerDuty Free and Slack <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/7">#7</a></span></li>
+        <li><span class="dot warn"></span><span><b>7</b> ADR 0004: IDE chat through MCP <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/8">#8</a></span></li>
+      </ul>
+      <p class="muted" style="margin:0;font-size:0.84rem">Comment <b>approved</b> on an issue. Chanakya then sets the status, your name and the date, and closes the issue. CI checks the fields.</p>
+    </section>
+
+    <section class="panel wide" id="documents">
+      <h2>Documents created <span class="count">16 written · plus BMAD's generated files</span></h2>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th>Group</th><th>Document</th><th>Purpose</th></tr></thead>
@@ -204,23 +274,25 @@ footer { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--lin
             <tr><td class="grp">Agents</td><td class="path">.claude/agents/kuber-cost-governance.md</td><td>Kuber, the FinOps builder for budgets, alert routing and safe cost fixes, limited to <code>cost-governance/</code></td></tr>
             <tr><td class="grp">Prompts</td><td class="path">prompts/sre-platform-orchestrator.prompt.md</td><td>Master copy of Chanakya's prompt, which can be pasted into any chat</td></tr>
             <tr><td class="grp">Prompts</td><td class="path">prompts/kuber-cost-governance-v2.prompt.md</td><td>Master copy of Kuber's v2 build prompt, kept identical to the agent</td></tr>
-            <tr><td class="grp">Planning</td><td class="path">docs/brief.md</td><td>Project brief (rev 4, draft): problem, solution, scope, success criteria, learning goals</td></tr>
+            <tr><td class="grp">Planning</td><td class="path">docs/brief.md</td><td>Project brief (rev 5, draft): problem, solution, scope, success criteria, learning goals</td></tr>
             <tr><td class="grp">Planning</td><td class="path">README.md</td><td>Repo front page: what it is, the agents, the phases, how to work with Chanakya</td></tr>
             <tr><td class="grp">ADR</td><td class="path">docs/adr/0001-kuber-cost-governance-placement.md</td><td>Kuber's code lives in its own folder, and a notify-only $25 budget comes first in P0</td></tr>
             <tr><td class="grp">ADR</td><td class="path">docs/adr/0002-build-vs-buy-vs-extend.md</td><td>Build every agent ourselves, because the capstone is about learning</td></tr>
             <tr><td class="grp">ADR</td><td class="path">docs/adr/0003-paging-and-chatops-channels.md</td><td>PagerDuty Free for paging, and a Slack-first, Teams-ready bot on Azure Bot Service</td></tr>
+            <tr><td class="grp">ADR</td><td class="path">docs/adr/0004-ide-chat-intake-via-mcp.md</td><td>Copilot Chat and Claude Code ask Arjun through a read-only, Entra ID-protected MCP server</td></tr>
             <tr><td class="grp">Status</td><td class="path">docs/status/project-status.yaml</td><td>Machine-readable master status: phases, epics, stories, decisions, blockers</td></tr>
             <tr><td class="grp">Status</td><td class="path">docs/status/risks.md</td><td>Risks, assumptions, issues and dependencies (RAID log)</td></tr>
             <tr><td class="grp">Status</td><td class="path">docs/status/decisions-log.md</td><td>Dated non-architectural decisions such as the budget and BMAD v6</td></tr>
             <tr><td class="grp">Status</td><td class="path">docs/status/session-log.md</td><td>One entry per working session: what was done and why</td></tr>
             <tr><td class="grp">Status</td><td class="path">docs/status/STATUS.md</td><td>Weekly stakeholder summary: progress, next week, risks, asks</td></tr>
+            <tr><td class="grp">Status</td><td class="path">docs/status/dashboard.html</td><td>This page: the dark executive summary that Chanakya refreshes every session</td></tr>
             <tr><td class="grp">Tooling</td><td class="path">_bmad/ · .claude/skills/</td><td>BMAD v6.12.4 framework and its 29 skills (generated by the installer, not written by hand)</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="panel wide">
+    <section class="panel wide" id="agents">
       <h2>Agent roster <span class="count">1 active · 1 defined · 7 designed</span></h2>
       <div class="agents">
         <div class="agent"><span class="nm">Chanakya</span><span class="role">Program Orchestrator</span><div class="meta"><span class="muted">runs the project</span><span class="pill ok">active</span></div></div>
@@ -235,12 +307,13 @@ footer { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--lin
       </div>
     </section>
 
-    <section class="panel">
-      <h2>Decisions <span class="count">6 made · 8 open</span></h2>
+    <section class="panel" id="decisions">
+      <h2>Decisions <span class="count">7 made · 8 open</span></h2>
       <ul class="list">
         <li><span class="dot ok"></span><span><b>Build</b> every agent ourselves <span class="muted mono">ADR 0002</span></span></li>
         <li><span class="dot ok"></span><span>Kuber's code goes in <code>cost-governance/</code>, with the budget slice first <span class="muted mono">ADR 0001 · D9</span></span></li>
         <li><span class="dot ok"></span><span>PagerDuty Free for paging, and Slack through Azure Bot Service for chat <span class="muted mono">ADR 0003 · D10, D11</span></span></li>
+        <li><span class="dot ok"></span><span>IDE chat (Copilot Chat, Claude Code) asks Arjun through a read-only MCP server <span class="muted mono">ADR 0004 · D12</span></span></li>
         <li><span class="dot ok"></span><span>Budget of <b>$25/month</b>, with alerts at 50/80/100% of actual and 100/110% of forecast spend</span></li>
         <li><span class="dot ok"></span><span>Use BMAD v6, saving to <code>docs/</code></span></li>
         <li><span class="dot ok"></span><span>Project context (section 10) confirmed, with environments kept in separate resource groups</span></li>
@@ -248,11 +321,11 @@ footer { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--lin
       </ul>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="risks">
       <h2>Top open risks</h2>
       <div>
         <div class="risk"><span class="rid">R4</span><span>No budget alert exists yet on the Pay-As-You-Go subscription</span><span class="pill bad">high</span></div>
-        <div class="risk"><span class="rid">R8</span><span>Slack and PagerDuty store incident text outside India, which conflicts with the data-residency rule. Needs a decision before P2</span><span class="pill warn">med</span></div>
+        <div class="risk"><span class="rid">R8</span><span>Slack, PagerDuty and IDE chat (through GitHub's and Anthropic's model services) carry incident text outside India, which conflicts with the data-residency rule. Needs a decision before P2</span><span class="pill warn">med</span></div>
         <div class="risk"><span class="rid">R7</span><span>Team of one: Shailesh builds everything and approves his own work</span><span class="pill warn">med</span></div>
         <div class="risk"><span class="rid">R1</span><span>Building all nine agents risks scope creep, so we build thin slices</span><span class="pill warn">med</span></div>
         <div class="risk"><span class="rid">R3</span><span>Prompt injection through logs, tickets or runbooks</span><span class="pill warn">med</span></div>
@@ -261,15 +334,79 @@ footer { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--lin
       </div>
     </section>
 
-    <section class="panel wide">
+    <section class="panel wide" id="next-actions">
       <h2>Next actions</h2>
       <ol class="next">
-        <li>Review and merge <a href="https://github.com/Shaileshchaskar81/explore-azure2027/pull/1">PR #1</a>, which completes story 1.1.</li>
-        <li>Approve the brief (revision 4). Before P2, decide R8: send only summaries and links to Slack and PagerDuty, or record a residency exception.</li>
-        <li><code>*story 1.2</code>: Kuber builds the $25 budget and email alert. Applying it to Azure needs explicit approval. This closes R4.</li>
-        <li><code>*adr</code> D4 (IaC, leaning toward azd) and D5 (language). These two gate the dev environment.</li>
-        <li><code>*prd</code>, with the capstone learning goals as acceptance criteria.</li>
+        <li>Work through the <a href="#signoffs">sign-off queue</a> in order, #2 to #8.</li>
+        <li>Merge the setup PR: sign-off fields, issue templates, CI and the Pages workflow.</li>
+        <li><a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/10">#10</a> Story 1.2: Kuber builds the $25 budget and email alert, once #4 and #6 are approved. Applying it to Azure needs explicit approval. This closes R4.</li>
+        <li><a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/11">#11</a> D4 (IaC, leaning toward azd) and <a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/12">#12</a> D5 (language). Then <a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/14">#14</a> PRD, after the brief is approved.</li>
+        <li><a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/9">#9</a> Decide R8 (data residency) before P2.</li>
       </ol>
+    </section>
+
+    <section class="panel wide" id="glossary" aria-label="Glossary">
+      <h2>Glossary <span class="count">full forms · hover any dotted term on this page</span></h2>
+      <div class="gloss">
+        <div class="gcol">
+          <h3 class="eyebrow">Project &amp; method</h3>
+          <dl>
+            <div data-term="ADR"><dt>ADR</dt><dd>Architecture Decision Record: one numbered file per technical decision, covering context, options, the choice and its consequences</dd></div>
+            <div data-term="BMAD"><dt>BMAD</dt><dd>Breakthrough Method for Agile AI-Driven Development, a document-first delivery method with AI roles</dd></div>
+            <div data-term="PRD"><dt>PRD</dt><dd>Product Requirements Document</dd></div>
+            <div data-term="RAID"><dt>RAID</dt><dd>Risks, Assumptions, Issues, Dependencies (the risk log)</dd></div>
+            <div data-term="KPI"><dt>KPI</dt><dd>Key Performance Indicator</dd></div>
+            <div data-term="PR"><dt>PR</dt><dd>Pull Request on GitHub</dd></div>
+            <div data-term="PO"><dt>PO / SM / QA</dt><dd>Product Owner / Scrum Master / Quality Assurance (BMAD roles)</dd></div>
+            <div><dt>P0–P6</dt><dd>Phase 0 to Phase 6 of the delivery plan</dd></div>
+            <div><dt>E1–E14</dt><dd>Epics: large bodies of work, broken into stories such as 1.1 and 1.2</dd></div>
+            <div><dt>D1–D12</dt><dd>Decisions: D1–D8 are still open; D9–D12 are decided through ADRs</dd></div>
+            <div><dt>R · A · I · DP</dt><dd>Risk, Assumption, Issue and Dependency IDs in the RAID log</dd></div>
+            <div data-term="AI-103"><dt>AI-103</dt><dd>Microsoft exam: Azure AI Apps and Agents Developer Associate</dd></div>
+            <div data-term="AI-500"><dt>AI-500</dt><dd>Microsoft exam: Multi-Agent AI Solutions Expert</dd></div>
+          </dl>
+        </div>
+        <div class="gcol">
+          <h3 class="eyebrow">SRE &amp; operations</h3>
+          <dl>
+            <div data-term="SRE"><dt>SRE</dt><dd>Site Reliability Engineering</dd></div>
+            <div data-term="RCA"><dt>RCA</dt><dd>Root Cause Analysis</dd></div>
+            <div data-term="SLO"><dt>SLO</dt><dd>Service Level Objective: the reliability target, such as 99.9% of requests under 300 ms</dd></div>
+            <div data-term="SLI"><dt>SLI</dt><dd>Service Level Indicator: the measurement an SLO is judged on</dd></div>
+            <div data-term="MTTR"><dt>MTTR</dt><dd>Mean Time To Resolve (or Recover) an incident</dd></div>
+            <div data-term="ITSM"><dt>ITSM</dt><dd>IT Service Management, for example ServiceNow tickets</dd></div>
+            <div data-term="PDI"><dt>PDI</dt><dd>Personal Developer Instance: ServiceNow's free sandbox</dd></div>
+            <div data-term="ChatOps"><dt>ChatOps</dt><dd>Running operations from a chat tool such as Slack or Teams</dd></div>
+            <div data-term="FinOps"><dt>FinOps</dt><dd>Financial Operations: managing and optimising cloud cost</dd></div>
+            <div data-term="DR"><dt>DR</dt><dd>Disaster Recovery</dd></div>
+            <div data-term="OTel"><dt>OTel</dt><dd>OpenTelemetry, the open standard for traces, metrics and logs</dd></div>
+            <div data-term="KQL"><dt>KQL</dt><dd>Kusto Query Language, used to query Log Analytics and App Insights</dd></div>
+          </dl>
+        </div>
+        <div class="gcol">
+          <h3 class="eyebrow">AI &amp; agents</h3>
+          <dl>
+            <div data-term="MCP"><dt>MCP</dt><dd>Model Context Protocol: how an agent or IDE chat calls tools and data</dd></div>
+            <div data-term="A2A"><dt>A2A</dt><dd>Agent2Agent protocol: how one agent calls another</dd></div>
+            <div data-term="RAG"><dt>RAG</dt><dd>Retrieval-Augmented Generation: answering from searched documents, such as runbooks</dd></div>
+            <div data-term="IDE"><dt>IDE</dt><dd>Integrated Development Environment, such as VS Code</dd></div>
+            <div data-term="LLM"><dt>LLM</dt><dd>Large Language Model, such as GPT-4.1</dd></div>
+          </dl>
+          <h3 class="eyebrow">Azure &amp; engineering</h3>
+          <dl>
+            <div data-term="IaC"><dt>IaC</dt><dd>Infrastructure as Code (Bicep or Terraform)</dd></div>
+            <div data-term="azd"><dt>azd</dt><dd>Azure Developer CLI: one command to deploy or remove the whole app</dd></div>
+            <div data-term="RBAC"><dt>RBAC</dt><dd>Role-Based Access Control</dd></div>
+            <div data-term="OIDC"><dt>OIDC</dt><dd>OpenID Connect: keyless sign-in from GitHub Actions to Azure</dd></div>
+            <div data-term="OAuth"><dt>OAuth</dt><dd>Open Authorization: the sign-in flow the MCP server uses with Entra ID</dd></div>
+            <div data-term="CI/CD"><dt>CI/CD</dt><dd>Continuous Integration / Continuous Delivery pipelines</dd></div>
+            <div data-term="API"><dt>API / CLI</dt><dd>Application Programming Interface / Command-Line Interface</dd></div>
+            <div data-term="AKS"><dt>AKS</dt><dd>Azure Kubernetes Service</dd></div>
+            <div data-term="APIM"><dt>APIM</dt><dd>Azure API Management, used as the AI gateway in Capstone C</dd></div>
+            <div><dt>RG · MI</dt><dd>Resource Group · Managed Identity</dd></div>
+          </dl>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -277,5 +414,70 @@ footer { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--lin
     <span>Source: <code>docs/status/</code> in the repo</span>
     <span>Chanakya refreshes this page at the end of each session</span>
     <span>No Azure resources have been created yet</span>
+    <span>Terms: see the <a href="#glossary">glossary</a></span>
+    <span>Work board: <a href="https://github.com/users/Shaileshchaskar81/projects/2">SRE Capstone project</a></span>
   </footer>
 </div>
+</div>
+
+<script>
+// Highlight the section being read in the left pane.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var setActive = function (id) {
+    links.forEach(function (a) { a.classList.toggle('active', a === byId[id]); });
+  };
+  if (!('IntersectionObserver' in window)) return;
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting ? e.boundingClientRect.top : undefined; });
+    var best = null, bestTop = Infinity;
+    Object.keys(visible).forEach(function (id) {
+      var t = visible[id];
+      if (t !== undefined && Math.abs(t) < bestTop) { best = id; bestTop = Math.abs(t); }
+    });
+    if (best) setActive(best);
+  }, { rootMargin: '0px 0px -55% 0px', threshold: 0 });
+  Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  setActive(location.hash ? location.hash.slice(1) : 'overview');
+})();
+</script>
+
+<script>
+// Add a hover tooltip (full form) to each glossary term wherever it appears outside the glossary.
+(function () {
+  var map = {};
+  document.querySelectorAll('#glossary [data-term]').forEach(function (row) {
+    var dd = row.querySelector('dd');
+    if (dd) map[row.getAttribute('data-term')] = dd.textContent.split(':')[0].trim();
+  });
+  var terms = Object.keys(map).sort(function (a, b) { return b.length - a.length; });
+  if (!terms.length) return;
+  var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'); };
+  var re = new RegExp('(^|[^A-Za-z0-9-])(' + terms.map(esc).join('|') + ')(?![A-Za-z0-9])', 'g');
+  var skip = { SCRIPT: 1, STYLE: 1, CODE: 1, ABBR: 1, A: 1, DT: 1, DD: 1 };
+  var walker = document.createTreeWalker(document.querySelector('.wrap'), NodeFilter.SHOW_TEXT, {
+    acceptNode: function (n) {
+      for (var p = n.parentNode; p && p !== document.body; p = p.parentNode) {
+        if (skip[p.nodeName] || p.id === 'glossary' || (p.classList && p.classList.contains('path'))) return NodeFilter.FILTER_REJECT;
+      }
+      return re.test(n.nodeValue) ? (re.lastIndex = 0, NodeFilter.FILTER_ACCEPT) : NodeFilter.FILTER_REJECT;
+    }
+  });
+  var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function (n) {
+    var text = n.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(text))) {
+      var start = m.index + m[1].length;
+      frag.appendChild(document.createTextNode(text.slice(last, start)));
+      var ab = document.createElement('abbr'); ab.title = map[m[2]]; ab.textContent = m[2];
+      frag.appendChild(ab); last = start + m[2].length;
+    }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    n.parentNode.replaceChild(frag, n);
+  });
+})();
+</script>

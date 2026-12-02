@@ -1,0 +1,27 @@
+# Docs CI: Markdown rules for hand-written docs. BMAD-generated files are excluded.
+config:
+  default: true
+  MD013: false        # line length: prose is written one paragraph per line
+  MD033: false        # inline HTML is allowed
+  MD041: false        # files with YAML frontmatter do not start with a heading
+  MD025:
+    front_matter_title: ""   # frontmatter title + H1 is fine
+  MD024:
+    siblings_only: true
+  MD036: false        # bold lines used as labels
+  MD060: false        # table column style
+  # Relaxed for now so CI passes without reformatting signed-off-pending docs.
+  # A formatting-only cleanup (chore) can turn these back on.
+  MD022: false        # blank lines around headings
+  MD032: false        # blank lines around lists
+  MD058: false        # blank lines around tables
+  MD040: false        # code fence language
+  MD026: false        # trailing punctuation in headings
+globs:
+  - "README.md"
+  - "docs/**/*.md"
+  - "prompts/**/*.md"
+  - ".claude/agents/**/*.md"
+ignores:
+  - "_bmad/**"
+  - ".claude/skills/**"

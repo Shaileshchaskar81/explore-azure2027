@@ -1,5 +1,7 @@
 # Implementation Prompt — Azure Cost Governance Platform v2 (Kuber, FinOps Agent)
 
+> **Sign-off:** pending, issue [#6](https://github.com/Shaileshchaskar81/explore-azure2027/issues/6). This prompt is the constitution its agent works under; changes after sign-off need a new sign-off.
+>
 > **How to use this file**
 > - **As a prompt:** paste everything below the line into any chat (Claude, Copilot, ChatGPT) at the repo root. It is self-contained.
 > - **As a Claude Code agent:** already installed as `.claude/agents/kuber-cost-governance.md`. Invoke with "use the kuber-cost-governance agent (or just "ask Kuber") to run *v2" (or `*status`, `*rbac`, etc.).

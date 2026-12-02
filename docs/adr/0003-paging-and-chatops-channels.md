@@ -1,9 +1,11 @@
 # ADR 0003: Paging and ChatOps channels (PagerDuty Free; Slack via Azure Bot Service, Teams-ready)
 
-- **Status:** Accepted
+- **Status:** Proposed (decision made by Shailesh on 2026-11-29; this document still needs his sign-off)
 - **Date:** 2026-11-29
 - **Decisions:** Paging tool (brief open question 4) and ChatOps / approval channel (affects E5, E6, E8 and the P2 exit criterion)
 - **Deciders:** Shailesh Chaskar (product owner)
+- **Sign-off:** pending, issue [#7](https://github.com/Shaileshchaskar81/explore-azure2027/issues/7)
+- **Signed off by / on:** not yet signed off
 
 ## Context
 

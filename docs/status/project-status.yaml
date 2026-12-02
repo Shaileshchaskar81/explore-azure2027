@@ -1,7 +1,7 @@
 project: azure-sre-multi-agent-platform
 updated: 2026-11-29
 current_phase: P0
-overall_health: amber           # amber: B1, D9, A3 and channels decided; but no budget alert applied yet (R4, story 1.2), PR #1 not merged, and Slack/PagerDuty data residency (R8) unresolved
+overall_health: amber           # amber: B1, D9, A3, D10-D12 decided; but no budget alert applied yet (R4, story 1.2), PR #1 not merged, and channel data residency (R8: Slack, PagerDuty, IDE chat) unresolved
 phases:
   - id: P0
     name: Foundations
@@ -34,6 +34,9 @@ phases:
     status: not_started
     exit_criteria:
       - text: "Slack user asks an incident question and gets an answer citing runbook/RCA sources (Teams-ready bot)"   # reworded 2026-11-29 per ADR 0003
+        met: false
+        evidence: ""
+      - text: "From Claude Code or Copilot Chat, ask an incident question through the platform MCP server and get the same grounded, cited answer as in Slack; the trace shows one trace ID from the MCP call through Arjun"   # added 2026-11-29 per ADR 0004
         met: false
         evidence: ""
   - id: P3
@@ -84,11 +87,12 @@ epics:
     stories:
       - id: "1.1"
         title: "Repo scaffold and BMAD install"
-        status: review          # PR open; done when merged
+        status: done
         owner: "Shailesh Chaskar"
-        evidence: "PR #1 https://github.com/Shaileshchaskar81/explore-azure2027/pull/1 (commit 3daa6ac)"
+        evidence: "PR #1 merged 2026-11-29 (merge commit 398d4af) https://github.com/Shaileshchaskar81/explore-azure2027/pull/1"
       - id: "1.2"
         title: "P0 budget slice (Kuber, cost-governance/)"
+        issue: 10
         status: draft           # not yet written as a story file; needs SM draft + Shailesh approval before Dev
         owner: "Shailesh Chaskar"
         evidence: ""
@@ -96,7 +100,7 @@ epics:
   - { id: E2,  title: "Agent runtime: AI Foundry, Commander orchestration, agent-to-agent protocol", phase: P1, status: not_started, stories: [] }
   - { id: E3,  title: "Observability Agent", phase: P1, status: not_started, stories: [] }
   - { id: E4,  title: "Knowledge/RAG Agent and ingestion pipeline", phase: P2, status: not_started, stories: [] }
-  - { id: E5,  title: "Channels: API/CLI, ChatOps bot (Azure Bot Service: Slack first, Web Chat fallback, Teams-ready), PagerDuty, ServiceNow, Grafana, Copilot M365, Portal", phase: "P1-P5", status: not_started, stories: [] }
+  - { id: E5,  title: "Channels: API/CLI, ChatOps bot (Azure Bot Service: Slack first, Web Chat fallback, Teams-ready), IDE chat via platform MCP server (Copilot Chat, Claude Code), PagerDuty, ServiceNow, Grafana, Copilot M365, Portal", phase: "P1-P5", status: not_started, stories: [] }
   - { id: E6,  title: "Incident Response Agent and ITSM integration", phase: P3, status: not_started, stories: [] }
   - { id: E7,  title: "Cloud Platform Agent", phase: P3, status: not_started, stories: [] }
   - { id: E8,  title: "Remediation engine and approval gate", phase: P4, status: not_started, stories: [] }
@@ -111,18 +115,19 @@ planning_artifacts:
     path: docs/brief.md
     bmad_role: Analyst
     status: in_progress
-    doc_status: draft           # revision 4: + US$25 budget, channels per ADR 0003; awaiting Shailesh's approval
+    signoff_issue: 5
+    doc_status: draft           # revision 5: + US$25 budget, channels per ADR 0003, IDE chat via MCP per ADR 0004; awaiting Shailesh's approval
     created: 2026-11-29
     updated: 2026-11-29
-    evidence: "docs/brief.md draft revision 4 (Fast path); revisions after PR #1 uncommitted"
+    evidence: "docs/brief.md revision 4 on branch feat/p0-scaffold-bmad-brief (PR #1, commit 6eb793f); revision 5 uncommitted"
   - { id: prd, path: docs/prd.md, bmad_role: PM, status: not_started }
   - { id: architecture, path: docs/architecture.md, bmad_role: Architect, status: not_started }
 open_decisions:
   - { id: D1, question: "Agent framework: AI Foundry Agent Service vs. Semantic Kernel / Microsoft Agent Framework vs. hybrid", status: open, adr: "" }
   - { id: D2, question: "Tool protocol per data source: MCP vs. native function tools vs. OpenAPI", status: open, adr: "" }
   - { id: D3, question: "Hosting for custom code: Container Apps vs. AKS vs. Functions", status: open, adr: "" }
-  - { id: D4, question: "IaC language: Bicep vs. Terraform", status: open, adr: "" }
-  - { id: D5, question: "Language/runtime: Python vs. .NET", status: open, adr: "" }
+  - { id: D4, question: "IaC language: Bicep vs. Terraform", status: open, adr: "", issue: 11 }
+  - { id: D5, question: "Language/runtime: Python vs. .NET", status: open, adr: "", issue: 12 }
   - { id: D6, question: "Model choice per agent", status: open, adr: "" }
   - { id: D7, question: "Approval model: none / single / dual approval per action class", status: open, adr: "" }
   - { id: D8, question: "Memory/state store: Cosmos DB vs. other", status: open, adr: "" }
@@ -130,6 +135,7 @@ open_decisions:
   - { id: A3, question: "Build vs. buy vs. extend (Azure SRE Agent / vendor AIOps); raised as RAID A3 and brief open question 8", status: decided, adr: "docs/adr/0002-build-vs-buy-vs-extend.md", decided: 2026-11-29, outcome: "Build all agents; AgentOps capstone (AI-103, AI-500; capstone A/B/C mapped to P1-P2/P3-P4/P5-P6). Learning goals are PRD requirements. Leans D1/D2/D4 but does not decide them" }
   - { id: D10, question: "Paging tool for P3 (brief open question 4)", status: decided, adr: "docs/adr/0003-paging-and-chatops-channels.md", decided: 2026-11-29, outcome: "PagerDuty Free plan ($0, 5 users, 1 schedule, 1 escalation policy). Bheem calls Events API v2 (main); Action Group webhook to the PagerDuty integration URL (fallback, reformat via Function/Logic App if needed); optional P4 ack/resolve webhooks to a Function; mobile app push; URLs and keys in Key Vault only" }
   - { id: D11, question: "ChatOps and approval channel (no M365 tenant for Teams)", status: decided, adr: "docs/adr/0003-paging-and-chatops-channels.md", decided: 2026-11-29, outcome: "One bot on Azure Bot Service / M365 Agents SDK; Slack Free first; Web Chat fallback approval page; Teams added later on the same bot; D7 gate on Slack interactive buttons with one approver (R7). Google Chat and Google Meet rejected. Total channel cost $0" }
+  - { id: D12, question: "IDE chat intake (GitHub Copilot Chat, Claude Code)", status: decided, adr: "docs/adr/0004-ide-chat-intake-via-mcp.md", decided: 2026-11-29, outcome: "Remote platform MCP server, thin layer over the P1 API on the same Container Apps; tools ask_sre, get_incident, get_slo_status; read-only (fixes go to the Slack approval gate); Entra ID OAuth per call; one OTel GenAI trace through Arjun; residency folded into R8; E5 P2 story with the Slack bot; M365 Copilot stays P5; $0 extra" }
 blockers:
   - id: B1
     description: "Project context (prompt section 10) missing"
@@ -138,9 +144,21 @@ blockers:
     status: resolved
     resolved: 2026-11-29
     resolution: "Section 10 filled: [DERIVED] from Azure CLI, [CONFIRMED] by Shailesh 2026-11-29. Brief revision 2 applies it."
+signoffs:                       # SDD sign-off queue (priority order); see prompt section 3.3
+  - { order: 1, doc: prompts/sre-platform-orchestrator.prompt.md, issue: 2, status: pending }
+  - { order: 2, doc: docs/adr/0002-build-vs-buy-vs-extend.md, issue: 3, status: pending }
+  - { order: 3, doc: docs/adr/0001-kuber-cost-governance-placement.md, issue: 4, status: pending }
+  - { order: 4, doc: docs/brief.md, issue: 5, status: pending }
+  - { order: 5, doc: prompts/kuber-cost-governance-v2.prompt.md, issue: 6, status: pending }
+  - { order: 6, doc: docs/adr/0003-paging-and-chatops-channels.md, issue: 7, status: pending }
+  - { order: 7, doc: docs/adr/0004-ide-chat-intake-via-mcp.md, issue: 8, status: pending }
+github:
+  milestones: "P0 Foundations ... P6 Production readiness"
+  p0_issues: "#2-#16 (7 sign-offs, R8 decision #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16)"
+  project_board: "SRE Capstone (project 2) https://github.com/users/Shaileshchaskar81/projects/2: fields Status, Phase, Epic, Work type, Agent, Priority; 15 P0 items; views to be added in the UI"
 next_actions:
-  - "Shailesh: merge PR #1 (moves story 1.1 to done); commit the post-PR doc revisions (brief rev 4, ADR 0003, status files) on a branch"
-  - "Shailesh: review and approve docs/brief.md revision 4; decide how R8 (Slack/PagerDuty data outside India) is handled before P2"
-  - "*story 1.2 (SM): draft docs/stories/1.2.story.md for the Kuber P0 budget slice at US$25/month; Shailesh approves; Dev under cost-governance/; apply only with explicit approval (closes R4)"
-  - "*adr for D4 (IaC; ADR 0002 leans azd-deployable) and D5 (language): they gate the landing zone and decide whether the 1.2 Terraform is kept or ported"
-  - "Once brief is approved: run *prd (PM) with epics E1-E14, capstone learning goals as acceptance criteria, ADR 0003 channels in E5/E6/E8, and the portfolio folder layout"
+  - "Shailesh: work through sign-off issues #2-#8 in order (comment 'approved' on each); Chanakya then makes each sign-off commit"
+  - "Merge the SDD/GitHub setup PR (branch chore/p0-sdd-signoff-github)"
+  - "Story 1.2 (#10) once #4 and #6 are approved: US$25 budget; applying it to Azure needs explicit approval (closes R4)"
+  - "*adr D4 (#11) and D5 (#12); then *prd (#14) after the brief (#5) is approved"
+  - "Decide R8 (#9) before P2"

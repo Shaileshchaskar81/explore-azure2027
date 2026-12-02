@@ -1,0 +1,49 @@
+name: Publish dashboard to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/status/dashboard.html", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wrap the dashboard in a full HTML document
+        # dashboard.html is page content only (the Claude artifact adds the skeleton),
+        # so add doctype, charset and viewport here for a standalone page.
+        run: |
+          mkdir -p _site
+          {
+            printf '%s\n' '<!doctype html>' '<html lang="en">' '<head>' \
+              '<meta charset="utf-8">' \
+              '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' \
+              '</head>' '<body>'
+            cat docs/status/dashboard.html
+            printf '%s\n' '</body>' '</html>'
+          } > _site/index.html
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,42 @@
+name: Sign-off check
+
+# SDD gate: a spec document marked Accepted/approved must name who signed it off,
+# when, and the sign-off issue. Proposed/draft documents must link their sign-off issue.
+
+on:
+  pull_request:
+    paths: ["docs/adr/**", "docs/brief.md", "docs/prd.md", "docs/architecture.md"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check sign-off fields
+        run: |
+          fail=0
+          for f in docs/adr/[0-9]*.md; do
+            [ -f "$f" ] || continue
+            if ! grep -q '^- \*\*Sign-off:\*\*.*issues/[0-9]' "$f"; then
+              echo "::error file=$f::ADR has no '- **Sign-off:**' line linking its sign-off issue"; fail=1
+            fi
+            if grep -q '^- \*\*Status:\*\* Accepted' "$f"; then
+              if grep -q '^- \*\*Signed off by / on:\*\* not yet' "$f" || ! grep -q '^- \*\*Signed off by / on:\*\* .*[0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}' "$f"; then
+                echo "::error file=$f::ADR is Accepted but 'Signed off by / on' has no name and date"; fail=1
+              fi
+            fi
+          done
+          for f in docs/brief.md docs/prd.md docs/architecture.md; do
+            [ -f "$f" ] || continue
+            fm=$(awk 'NR==1&&/^---$/{f=1;next} f&&/^---$/{exit} f' "$f")
+            if echo "$fm" | grep -q '^status: approved'; then
+              echo "$fm" | grep -q '^approved_by: "[^"]\+"' || { echo "::error file=$f::status is approved but approved_by is empty"; fail=1; }
+              echo "$fm" | grep -q '^approved_on: "\?[0-9]\{4\}-' || { echo "::error file=$f::status is approved but approved_on is empty"; fail=1; }
+            fi
+            echo "$fm" | grep -q '^signoff_issue: ".*issues/[0-9]' || { echo "::error file=$f::frontmatter has no signoff_issue link"; fail=1; }
+          done
+          [ $fail -eq 0 ] && echo "All spec documents have valid sign-off fields"
+          exit $fail

@@ -63,3 +63,42 @@
 - RAID: DP1 widened (PDI, PagerDuty Free, Slack workspace). Added DP2 (free-plan limits, including Slack's 90-day history) and R8 (Slack and PagerDuty hold data outside India, which conflicts with the residency constraint; decide before P2).
 - Decisions log cross-references ADR 0003.
 - No Azure commands, no git writes, no installs.
+
+## 2026-11-29: Session 9 (IDE chat intake via MCP) [Role: Architect / Orchestrator]
+- Reconciled first. The working tree was clean: Session 8's work, plus a new `docs/status/dashboard.html`, was committed as 6eb793f on `feat/p0-scaffold-bmad-brief` (PR #1). The "commit the post-PR revisions" next action was out of date, so I replaced it. The orchestrator prompt now includes a dashboard refresh in operating-loop step 6.
+- Wrote `docs/adr/0004-ide-chat-intake-via-mcp.md` (Accepted).
+  - Options: no IDE intake, a GitHub Copilot Extension, or direct API calls (the CLI covers these). Rejected in favour of a remote platform MCP server over the P1 API on the same Container Apps.
+  - Tools: `ask_sre`, `get_incident`, `get_slo_status`. Until Dhruv exists in P5, `get_slo_status` returns what Sanjaya can compute.
+  - Guardrails: read-only, with fixes going to the Slack gate; Entra ID OAuth on every call; one OTel GenAI trace.
+  - Placement: an E5 story in P2. M365 Copilot stays in P5.
+  - Also noted: R3 prompt injection applies in both directions, and hosting follows the current direction while D3 still needs its ADR.
+- `docs/brief.md` revision 5 (still draft):
+  - Intake line replaced with the exact wording requested.
+  - MCP server added to P2 scope, to the channel cost line, to the P2 success criteria and to the out-of-scope list (no write tools).
+  - R8 wording widened.
+- `project-status.yaml`:
+  - Added D12, decided via ADR 0004.
+  - E5 title now includes IDE chat via MCP.
+  - P2 has the new MCP exit criterion, so it now has 2 criteria.
+  - Brief evidence, health comment and next actions refreshed.
+- RAID: R8 widened to cover IDE chat through GitHub's and Anthropic's model services. No new risk opened.
+- Decisions log cross-references ADR 0004.
+- `docs/status/dashboard.html`: content only. ADRs 4, documents 16, ADR 0004 and dashboard rows added, decisions 7 made / 8 open, R8 text, next actions.
+- No Azure commands, no git writes, no installs.
+
+## 2026-11-29: Session 10 (spec-driven sign-off and GitHub setup) [Role: Orchestrator / PO]
+- PR #1 merged (398d4af), so story 1.1 is done. Work continues on branch `chore/p0-sdd-signoff-github`.
+- Sign-off fields added to ADRs 0001-0004 (Status back to Proposed), the brief frontmatter and both agent prompts. Each document links its sign-off issue.
+- GitHub setup:
+  - 18 labels and 7 milestones (P0-P6).
+  - 15 P0 issues, #2-#16: sign-offs #2-#8 in priority order, R8 #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16.
+  - Issue templates: sign-off, decision, story, risk.
+  - The project board was not created because the gh token lacks the `project` scope.
+- Workflows added:
+  - `docs-ci.yml`: markdownlint, yamllint, offline link check, and a check that each prompt matches its agent file.
+  - `secret-scan.yml`: gitleaks.
+  - `pages.yml`: publishes the dashboard to GitHub Pages.
+  - `signoff-check.yml`: checks the sign-off fields.
+  - Markdown formatting rules are relaxed for now rather than reformatting documents that are still waiting for sign-off.
+- Chanakya's prompt now has section 3.3 (spec sign-off), the `*signoff` and `*issues` commands, a GitHub issue check in its routine, and a guardrail on issue writes.
+- `project-status.yaml` was checked with a real YAML parser (js-yaml) for the first time: it is valid.
