@@ -145,8 +145,8 @@ blockers:
     resolved: 2026-11-29
     resolution: "Section 10 filled: [DERIVED] from Azure CLI, [CONFIRMED] by Shailesh 2026-11-29. Brief revision 2 applies it."
 signoffs:                       # SDD sign-off queue (priority order); see prompt section 3.3
-  - { order: 1, doc: prompts/sre-platform-orchestrator.prompt.md, issue: 2, status: pending }
-  - { order: 2, doc: docs/adr/0002-build-vs-buy-vs-extend.md, issue: 3, status: pending }
+  - { order: 1, doc: prompts/sre-platform-orchestrator.prompt.md, issue: 2, status: signed_off, on: 2026-12-02 }
+  - { order: 2, doc: docs/adr/0002-build-vs-buy-vs-extend.md, issue: 3, status: signed_off, on: 2026-12-02 }
   - { order: 3, doc: docs/adr/0001-kuber-cost-governance-placement.md, issue: 4, status: pending }
   - { order: 4, doc: docs/brief.md, issue: 5, status: pending }
   - { order: 5, doc: prompts/kuber-cost-governance-v2.prompt.md, issue: 6, status: pending }

@@ -102,3 +102,9 @@
   - Markdown formatting rules are relaxed for now rather than reformatting documents that are still waiting for sign-off.
 - Chanakya's prompt now has section 3.3 (spec sign-off), the `*signoff` and `*issues` commands, a GitHub issue check in its routine, and a guardrail on issue writes.
 - `project-status.yaml` was checked with a real YAML parser (js-yaml) for the first time: it is valid.
+
+## 2026-12-02: Session 11 (first sign-offs) [Role: Orchestrator]
+- PR #17 merged (5bf9eec). GitHub Pages published the dashboard.
+- Shailesh signed off #2 (Chanakya prompt) and #3 (ADR 0002) by commenting "Signed-off" and closing each issue.
+- Sign-off commit: the prompt header now names who signed it off and when; ADR 0002 is Accepted, signed off by Shailesh on 2026-12-02. The status file and dashboard show 2 of 7.
+- Next sign-off: #4, ADR 0001 (Kuber placement and the US$25 budget). It unblocks story 1.2 together with #6.
