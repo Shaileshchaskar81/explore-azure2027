@@ -2,7 +2,21 @@
 
 A multi-agent AI platform on Azure. It helps SRE, DevOps, Platform and Security teams observe, understand, automate and keep Azure workloads reliable. An alert or a question in Teams goes to a Commander agent. The Commander hands the investigation to specialist agents, proposes a fix, waits for a human to approve it, checks recovery against SLOs (service level objectives), then closes the incident in ServiceNow.
 
-> **Status:** Phase P0 (Foundations). Planning has started and no platform code exists yet. Live status is in [docs/status/STATUS.md](docs/status/STATUS.md).
+> **Status:** Phase P0 (Foundations). Planning has started and no platform code exists yet. Live status is in [docs/status/STATUS.md](docs/status/STATUS.md) and on the [dashboard](https://shaileshchaskar81.github.io/explore-azure2027/).
+
+## Architecture (original concept)
+
+![Azure AI-Powered SRE Multi-Agent Platform: user channels, Azure AI Foundry, the SRE Commander agent, seven specialist agents, tools and automation, data and integration, and automation and remediation layers, with the seven-step end-to-end flow](docs/architecture/platform-concept-v0.png)
+
+This is the starting concept. These decisions have changed it since:
+
+- **Agent names:** the Commander is **Arjun**, and the specialists have names too (see [The agents](#the-agents)).
+- **Chat and approvals:** Slack first through Azure Bot Service, ready for Teams later ([ADR 0003](docs/adr/0003-paging-and-chatops-channels.md)). Teams and Microsoft 365 Copilot need an M365 tenant, so they come later.
+- **IDE chat:** GitHub Copilot Chat and Claude Code can ask questions through a read-only MCP server ([ADR 0004](docs/adr/0004-ide-chat-intake-via-mcp.md)).
+- **Paging:** PagerDuty Free ([ADR 0003](docs/adr/0003-paging-and-chatops-channels.md)).
+- **Pilot workload:** a sample app on Container Apps rather than AKS, in one Pay-As-You-Go subscription with environments separated by resource group.
+
+The full architecture document (`docs/architecture.md`) comes later in P0.
 
 ## The agents
 
