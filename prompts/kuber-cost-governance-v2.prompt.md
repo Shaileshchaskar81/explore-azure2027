@@ -1,6 +1,6 @@
 # Implementation Prompt — Azure Cost Governance Platform v2 (Kuber, FinOps Agent)
 
-> **Sign-off:** pending, issue [#6](https://github.com/Shaileshchaskar81/explore-azure2027/issues/6). This prompt is the constitution its agent works under; changes after sign-off need a new sign-off.
+> **Sign-off:** signed off by Shailesh Chaskar on 2026-12-02, issue [#6](https://github.com/Shaileshchaskar81/explore-azure2027/issues/6). This prompt is the constitution its agent works under; changes after sign-off need a new sign-off.
 >
 > **How to use this file**
 > - **As a prompt:** paste everything below the line into any chat (Claude, Copilot, ChatGPT) at the repo root. It is self-contained.
