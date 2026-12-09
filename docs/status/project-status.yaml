@@ -152,14 +152,13 @@ signoffs:                       # SDD sign-off queue (priority order); see promp
   - { order: 5, doc: prompts/kuber-cost-governance-v2.prompt.md, issue: 6, status: signed_off, on: 2026-12-02 }
   - { order: 6, doc: docs/adr/0003-paging-and-chatops-channels.md, issue: 7, status: pending }
   - { order: 7, doc: docs/adr/0004-ide-chat-intake-via-mcp.md, issue: 8, status: pending }
-  - { order: 8, doc: docs/adr/0005-iac-terraform.md, issue: 23, status: pending }
-  - { order: 9, doc: docs/adr/0006-language-python.md, issue: 24, status: pending }
+  - { order: 8, doc: docs/adr/0005-iac-terraform.md, issue: 23, status: signed_off, on: 2026-12-10 }
+  - { order: 9, doc: docs/adr/0006-language-python.md, issue: 24, status: signed_off, on: 2026-12-10 }
 github:
   milestones: "P0 Foundations ... P6 Production readiness"
   p0_issues: "#2-#16 (7 sign-offs, R8 decision #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16)"
   project_board: "SRE Capstone (project 2) https://github.com/users/Shaileshchaskar81/projects/2: fields Status, Phase, Epic, Work type, Agent, Priority; 15 P0 items; views to be added in the UI"
 next_actions:
-  - "Shailesh: sign off ADR 0005 (#23) and ADR 0006 (#24); they gate the dev environment (#15)"
+  - "*prd (#14); then the dev environment (#15)"
   - "Shailesh: sign off ADR 0003 (#7) and ADR 0004 (#8) before P2"
-  - "*prd (#14)"
   - "Decide R8 (#9) before P2"

@@ -1,11 +1,11 @@
 # ADR 0006: Python for agents, tools and Functions
 
-- **Status:** Proposed (decision made by Shailesh on 2026-12-10; this document still needs his sign-off)
+- **Status:** Accepted
 - **Date:** 2026-12-10
 - **Decision:** D5 ([#12](https://github.com/Shaileshchaskar81/explore-azure2027/issues/12))
 - **Deciders:** Shailesh Chaskar (product owner)
-- **Sign-off:** pending, issue [#24](https://github.com/Shaileshchaskar81/explore-azure2027/issues/24)
-- **Signed off by / on:** not yet signed off
+- **Sign-off:** signed off, issue [#24](https://github.com/Shaileshchaskar81/explore-azure2027/issues/24)
+- **Signed off by / on:** Shailesh Chaskar, 2026-12-10
 
 ## Context
 

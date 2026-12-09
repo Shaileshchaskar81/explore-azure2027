@@ -1,11 +1,11 @@
 # ADR 0005: Terraform for infrastructure as code
 
-- **Status:** Proposed (decision made by Shailesh on 2026-12-10; this document still needs his sign-off)
+- **Status:** Accepted
 - **Date:** 2026-12-10
 - **Decision:** D4 ([#11](https://github.com/Shaileshchaskar81/explore-azure2027/issues/11))
 - **Deciders:** Shailesh Chaskar (product owner)
-- **Sign-off:** pending, issue [#23](https://github.com/Shaileshchaskar81/explore-azure2027/issues/23)
-- **Signed off by / on:** not yet signed off
+- **Sign-off:** signed off, issue [#23](https://github.com/Shaileshchaskar81/explore-azure2027/issues/23)
+- **Signed off by / on:** Shailesh Chaskar, 2026-12-10
 
 ## Context
 

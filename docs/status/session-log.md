@@ -131,3 +131,4 @@
 ## 2026-12-10: Session 15 (D4 and D5) [Role: Architect]
 
 - Shailesh chose Terraform (D4) and Python (D5). Wrote ADR 0005 and 0006 as Proposed, with sign-off issues #23 and #24.
+- Shailesh commented "Signed-off" on #23 and #24; ADR 0005 and 0006 set to Accepted.
