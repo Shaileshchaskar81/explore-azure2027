@@ -126,8 +126,8 @@ open_decisions:
   - { id: D1, question: "Agent framework: AI Foundry Agent Service vs. Semantic Kernel / Microsoft Agent Framework vs. hybrid", status: open, adr: "" }
   - { id: D2, question: "Tool protocol per data source: MCP vs. native function tools vs. OpenAPI", status: open, adr: "" }
   - { id: D3, question: "Hosting for custom code: Container Apps vs. AKS vs. Functions", status: open, adr: "" }
-  - { id: D4, question: "IaC language: Bicep vs. Terraform", status: open, adr: "", issue: 11 }
-  - { id: D5, question: "Language/runtime: Python vs. .NET", status: open, adr: "", issue: 12 }
+  - { id: D4, question: "IaC language: Bicep vs. Terraform", status: decided, outcome: "Terraform", adr: "docs/adr/0005-iac-terraform.md", issue: 11 }
+  - { id: D5, question: "Language/runtime: Python vs. .NET", status: decided, outcome: "Python 3.12", adr: "docs/adr/0006-language-python.md", issue: 12 }
   - { id: D6, question: "Model choice per agent", status: open, adr: "" }
   - { id: D7, question: "Approval model: none / single / dual approval per action class", status: open, adr: "" }
   - { id: D8, question: "Memory/state store: Cosmos DB vs. other", status: open, adr: "" }
@@ -152,13 +152,14 @@ signoffs:                       # SDD sign-off queue (priority order); see promp
   - { order: 5, doc: prompts/kuber-cost-governance-v2.prompt.md, issue: 6, status: signed_off, on: 2026-12-02 }
   - { order: 6, doc: docs/adr/0003-paging-and-chatops-channels.md, issue: 7, status: pending }
   - { order: 7, doc: docs/adr/0004-ide-chat-intake-via-mcp.md, issue: 8, status: pending }
+  - { order: 8, doc: docs/adr/0005-iac-terraform.md, issue: 23, status: pending }
+  - { order: 9, doc: docs/adr/0006-language-python.md, issue: 24, status: pending }
 github:
   milestones: "P0 Foundations ... P6 Production readiness"
   p0_issues: "#2-#16 (7 sign-offs, R8 decision #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16)"
   project_board: "SRE Capstone (project 2) https://github.com/users/Shaileshchaskar81/projects/2: fields Status, Phase, Epic, Work type, Agent, Priority; 15 P0 items; views to be added in the UI"
 next_actions:
-  - "Shailesh: work through sign-off issues #2-#8 in order (comment 'approved' on each); Chanakya then makes each sign-off commit"
-  - "Merge the SDD/GitHub setup PR (branch chore/p0-sdd-signoff-github)"
-  - "Story 1.2 (#10) once #4 and #6 are approved: US$25 budget; applying it to Azure needs explicit approval (closes R4)"
-  - "*adr D4 (#11) and D5 (#12); then *prd (#14) after the brief (#5) is approved"
+  - "Shailesh: sign off ADR 0005 (#23) and ADR 0006 (#24); they gate the dev environment (#15)"
+  - "Shailesh: sign off ADR 0003 (#7) and ADR 0004 (#8) before P2"
+  - "*prd (#14)"
   - "Decide R8 (#9) before P2"
