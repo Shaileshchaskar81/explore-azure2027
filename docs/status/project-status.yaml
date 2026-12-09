@@ -93,7 +93,7 @@ epics:
       - id: "1.2"
         title: "P0 budget slice (Kuber, cost-governance/)"
         issue: 10
-        status: draft           # not yet written as a story file; needs SM draft + Shailesh approval before Dev
+        status: in_progress     # code and plan ready; apply waits for approval
         owner: "Shailesh Chaskar"
         evidence: ""
         notes: "ADR 0001: notify-only monthly subscription budget (Actual 50/80/100%, Forecasted 100/110%) + one email Action Group, under cost-governance/ only. Budget amount US$25/month (Shailesh, Session 7). Provisional Terraform until D4/D5. Must be applied before any other P0 resource. Applying needs Shailesh's explicit approval. Closes R4 when applied."

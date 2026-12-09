@@ -118,3 +118,9 @@
 
 - Shailesh signed off #5 (brief, now approved) and #6 (Kuber prompt).
 - Story 1.2 (#10) and the PRD (#14) are unblocked. Sign-offs #7 and #8 remain, needed before P2.
+
+## 2026-12-10: Session 14 (story 1.2 build) [Role: SM / Dev]
+
+- Story 1.2 drafted and approved with a budget of INR 2200 (the subscription bills in INR; October 2026 spend was about INR 13,700).
+- Terraform written in cost-governance/, plus cost-ci.yml. fmt and validate pass; plan shows 3 to add, 0 to change, 0 to destroy.
+- Nothing applied to Azure yet.
