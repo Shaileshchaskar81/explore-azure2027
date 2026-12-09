@@ -172,12 +172,12 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     <li><a href="#phases">Phase plan <span class="k">P0–P6</span></a></li>
     <li><a href="#achieved">Achieved today</a></li>
     <li><a href="#exit-criteria">P0 exit criteria <span class="k">0/4</span></a></li>
-    <li><a href="#signoffs">Sign-off queue <span class="k">7/9</span></a></li>
+    <li><a href="#signoffs">Sign-off queue <span class="k">7/10</span></a></li>
     <li><a href="#documents">Documents <span class="k">16</span></a></li>
     <li><a href="#agents">Agent roster <span class="k">9</span></a></li>
     <li><a href="#decisions">Decisions <span class="k">9 · 6</span></a></li>
     <li><a href="#risks">Top risks</a></li>
-    <li><a href="#next-actions">Next actions <span class="k">3</span></a></li>
+    <li><a href="#next-actions">Next actions <span class="k">2</span></a></li>
     <li><a href="#glossary">Glossary</a></li>
   </ol>
   <span class="toc-foot">Updated 10 Dec 2026</span>
@@ -201,7 +201,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
   <section class="kpis" id="numbers" aria-label="Key numbers">
     <div class="kpi"><span class="n">0<small>/4</small></span><span class="l">P0 exit criteria met</span></div>
     <div class="kpi"><span class="n">16</span><span class="l">Documents written today</span></div>
-    <div class="kpi"><span class="n">7<small>/9</small></span><span class="l">Spec sign-offs done (<a href="#signoffs">queue</a>)</span></div>
+    <div class="kpi"><span class="n">7<small>/10</small></span><span class="l">Spec sign-offs done (<a href="#signoffs">queue</a>)</span></div>
     <div class="kpi"><span class="n">6</span><span class="l">Architecture decisions still open (of D1–D8)</span></div>
     <div class="kpi"><span class="n">$25</span><span class="l">Monthly Azure budget</span></div>
     <div class="kpi"><span class="n">15</span><span class="l">Open P0 issues: <a href="https://github.com/Shaileshchaskar81/explore-azure2027/milestone/1">milestone</a> · <a href="https://github.com/users/Shaileshchaskar81/projects/2">board</a></span></div>
@@ -238,7 +238,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     <section class="panel" id="exit-criteria">
       <h2>P0 exit criteria <span class="count">0 of 4 met</span></h2>
       <ul class="list criteria">
-        <li><span class="dot warn"></span><span>PRD approved <span class="state">· brief approved, PRD is next</span></span></li>
+        <li><span class="dot warn"></span><span>PRD approved <span class="state">· PRD drafted, awaiting sign-off</span></span></li>
         <li><span class="dot"></span><span>Architecture approved <span class="state">· not started</span></span></li>
         <li><span class="dot"></span><span>ADRs for D1–D8 decided <span class="state">· 2 of 8 (D4, D5)</span></span></li>
         <li><span class="dot"></span><span>Dev environment deployed from the pipeline <span class="state">· story 1.2 done, D4 chosen</span></span></li>
@@ -251,7 +251,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     </section>
 
     <section class="panel wide" id="signoffs">
-      <h2>Sign-off queue <span class="count">7 of 9 · spec-driven: sign off before building</span></h2>
+      <h2>Sign-off queue <span class="count">7 of 10 · spec-driven: sign off before building</span></h2>
       <ul class="list">
         <li><span class="dot ok"></span><span><b>1</b> Chanakya prompt (the constitution) <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/2">#2</a></span></li>
         <li><span class="dot ok"></span><span><b>2</b> ADR 0002: build everything <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/3">#3</a></span></li>
@@ -262,6 +262,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
         <li><span class="dot warn"></span><span><b>7</b> ADR 0004: IDE chat through MCP <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/8">#8</a></span></li>
         <li><span class="dot ok"></span><span><b>8</b> ADR 0005: Terraform <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/23">#23</a></span></li>
         <li><span class="dot ok"></span><span><b>9</b> ADR 0006: Python <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/24">#24</a></span></li>
+        <li><span class="dot warn"></span><span><b>10</b> PRD (draft) <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/27">#27</a></span></li>
       </ul>
       <p class="muted" style="margin:0;font-size:0.84rem">Comment <b>approved</b> on an issue. Chanakya then sets the status, your name and the date, and closes the issue. CI checks the fields.</p>
     </section>
@@ -328,7 +329,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
       <h2>Top open risks</h2>
       <div>
         <div class="risk"><span class="rid">R8</span><span>Slack, PagerDuty and IDE chat (through GitHub's and Anthropic's model services) carry incident text outside India, which conflicts with the data-residency rule. Needs a decision before P2</span><span class="pill warn">med</span></div>
-        <div class="risk"><span class="rid">R7</span><span>Team of one: Shailesh builds everything and approves his own work</span><span class="pill warn">med</span></div>
+        <div class="risk"><span class="rid">R7</span><span>Team of one: Shailesh builds everything and approves their own work</span><span class="pill warn">med</span></div>
         <div class="risk"><span class="rid">R1</span><span>Building all nine agents risks scope creep, so we build thin slices</span><span class="pill warn">med</span></div>
         <div class="risk"><span class="rid">R3</span><span>Prompt injection through logs, tickets or runbooks</span><span class="pill warn">med</span></div>
         <div class="risk"><span class="rid">R5</span><span>One subscription holds every environment</span><span class="pill warn">med</span></div>
@@ -340,8 +341,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
       <h2>Next actions</h2>
       <ol class="next">
         <li>Finish the <a href="#signoffs">sign-off queue</a>: #7 and #8, needed before P2.</li>
-        <li><a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/14">#14</a> Write the PRD, then <a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/15">#15</a> the dev environment.</li>
-        <li><a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/9">#9</a> Decide R8 (data residency) before P2.</li>
+        <li>Review and sign off the <a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/27">PRD (#27)</a>, then the architecture.</li>
       </ol>
     </section>
 
