@@ -138,3 +138,4 @@
 - Closed #11 and #12. Drafted `docs/prd.md` (BMAD fast path) and opened sign-off #27.
 - Shailesh signed off the PRD on #27. Started the architecture.
 - Checked Azure (read-only): Central India cannot host the models. Shailesh chose D1, D3, D6, D8 (D2 follows ADR 0002). Drafted architecture and ADRs 0007-0011; opened #29.
+- Shailesh signed off #29. Drafted story 1.3 (dev environment).

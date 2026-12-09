@@ -1,12 +1,12 @@
 ---
 title: "Architecture: Azure AI-Powered SRE Multi-Agent Platform"
-status: draft
+status: approved
 created: 2026-12-10
 updated: 2026-12-10
 revision: 1
 author: "Chanakya (Program Orchestrator), acting as BMAD Architect"
-approved_by: ""
-approved_on: ""
+approved_by: "Shailesh Chaskar"
+approved_on: "2026-12-10"
 signoff_issue: "https://github.com/Shaileshchaskar81/explore-azure2027/issues/29"
 sources:
   - "docs/prd.md (revision 2)"

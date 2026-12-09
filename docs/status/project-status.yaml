@@ -8,11 +8,11 @@ phases:
     status: in_progress
     exit_criteria:
       - text: "PRD approved"
-        met: false
-        evidence: "revision 1 signed off on #27; revision 2 awaits #29"
+        met: true
+        evidence: "docs/prd.md revision 2 signed off on #29, 2026-12-10"
       - text: "Architecture approved"
-        met: false
-        evidence: ""
+        met: true
+        evidence: "docs/architecture.md signed off on #29, 2026-12-10"
       - text: "ADRs D1-D8 decided"
         met: false
         evidence: ""
@@ -97,6 +97,7 @@ epics:
         owner: "Shailesh Chaskar"
         evidence: "PR #21 merged; terraform apply 3 added; test email confirmed 2026-12-10"
         notes: "ADR 0001: notify-only monthly subscription budget (Actual 50/80/100%, Forecasted 100/110%) + one email Action Group, under cost-governance/ only. Budget amount US$25/month (Shailesh, Session 7). Provisional Terraform until D4/D5. Must be applied before any other P0 resource. Applying needs Shailesh's explicit approval. Closes R4 when applied."
+      - { id: "1.3", title: "dev environment deployed from the pipeline", issue: 15, status: draft, owner: "Shailesh Chaskar", evidence: "" }
   - { id: E2,  title: "Agent runtime: AI Foundry, Commander orchestration, agent-to-agent protocol", phase: P1, status: not_started, stories: [] }
   - { id: E3,  title: "Observability Agent", phase: P1, status: not_started, stories: [] }
   - { id: E4,  title: "Knowledge/RAG Agent and ingestion pipeline", phase: P2, status: not_started, stories: [] }
@@ -121,7 +122,7 @@ planning_artifacts:
     updated: 2026-11-29
     evidence: "docs/brief.md revision 4 on branch feat/p0-scaffold-bmad-brief (PR #1, commit 6eb793f); revision 5 uncommitted"
   - { id: prd, path: docs/prd.md, bmad_role: PM, status: in_progress, doc_status: draft, signoff_issue: 29, created: 2026-12-10 }
-  - { id: architecture, path: docs/architecture.md, bmad_role: Architect, status: in_progress, doc_status: draft, signoff_issue: 29 }
+  - { id: architecture, path: docs/architecture.md, bmad_role: Architect, status: done, doc_status: approved, signoff_issue: 29 }
 open_decisions:
   - { id: D1, question: "Agent framework: AI Foundry Agent Service vs. Semantic Kernel / Microsoft Agent Framework vs. hybrid", status: decided, outcome: "Microsoft Agent Framework + Foundry Agent Service", adr: "docs/adr/0007-agent-framework.md" }
   - { id: D2, question: "Tool protocol per data source: MCP vs. native function tools vs. OpenAPI", status: decided, outcome: "MCP for tools; A2A between agents from P3", adr: "docs/adr/0008-tool-and-agent-protocols.md" }
@@ -155,12 +156,12 @@ signoffs:                       # SDD sign-off queue (priority order); see promp
   - { order: 8, doc: docs/adr/0005-iac-terraform.md, issue: 23, status: signed_off, on: 2026-12-10 }
   - { order: 9, doc: docs/adr/0006-language-python.md, issue: 24, status: signed_off, on: 2026-12-10 }
   - { order: 10, doc: docs/prd.md, issue: 27, status: signed_off, on: 2026-12-10 }
-  - { order: 11, doc: "docs/architecture.md, ADRs 0007-0011, PRD revision 2", issue: 29, status: pending }
+  - { order: 11, doc: "docs/architecture.md, ADRs 0007-0011, PRD revision 2", issue: 29, status: signed_off, on: 2026-12-10 }
 github:
   milestones: "P0 Foundations ... P6 Production readiness"
   p0_issues: "#2-#16 (7 sign-offs, R8 decision #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16)"
   project_board: "SRE Capstone (project 2) https://github.com/users/Shaileshchaskar81/projects/2: fields Status, Phase, Epic, Work type, Agent, Priority; 15 P0 items; views to be added in the UI"
 next_actions:
-  - "Shailesh: sign off the architecture package (#29); then the dev environment (#15)"
+  - "Shailesh: approve story 1.3, the dev environment (#15)"
   - "Shailesh: sign off ADR 0003 (#7) and ADR 0004 (#8) before P2"
   - "Close #9 once the PRD (NFR-6: synthetic data, summaries only) is signed off"
