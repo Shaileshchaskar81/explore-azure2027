@@ -1,0 +1,29 @@
+name: Cost governance CI
+
+# Format and validate only. No Azure credentials and no deployment.
+
+on:
+  pull_request:
+    paths: ["cost-governance/**", ".github/workflows/cost-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["cost-governance/**", ".github/workflows/cost-ci.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform fmt and validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cost-governance/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.3.6
+      - run: terraform fmt -check -recursive
+      - run: terraform -chdir=envs/prod init -backend=false -input=false
+      - run: terraform -chdir=envs/prod validate

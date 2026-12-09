@@ -1,0 +1,8 @@
+
+# Terraform (cost-governance): state holds the subscription ID and alert email
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+cost-governance/**/*.tfvars
+crash.log
