@@ -29,7 +29,7 @@ terraform apply cost.tfplan
 
 ## Test the alert
 
-In the Azure portal, open **Monitor > Alerts > Action groups > ag-sre-cost > Test**, choose the **Budget** sample and the email receiver, and check the inbox.
+In the Azure portal, open **Monitor > Alerts > Action groups > ag-sre-cost > Test**, choose a sample alert type and the email receiver, and check the inbox.
 
 ## State
 
