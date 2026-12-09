@@ -9,7 +9,7 @@ phases:
     exit_criteria:
       - text: "PRD approved"
         met: false
-        evidence: ""
+        evidence: "revision 1 signed off on #27; revision 2 awaits #29"
       - text: "Architecture approved"
         met: false
         evidence: ""
@@ -120,17 +120,17 @@ planning_artifacts:
     created: 2026-11-29
     updated: 2026-11-29
     evidence: "docs/brief.md revision 4 on branch feat/p0-scaffold-bmad-brief (PR #1, commit 6eb793f); revision 5 uncommitted"
-  - { id: prd, path: docs/prd.md, bmad_role: PM, status: in_progress, doc_status: draft, signoff_issue: 27, created: 2026-12-10 }
-  - { id: architecture, path: docs/architecture.md, bmad_role: Architect, status: not_started }
+  - { id: prd, path: docs/prd.md, bmad_role: PM, status: in_progress, doc_status: draft, signoff_issue: 29, created: 2026-12-10 }
+  - { id: architecture, path: docs/architecture.md, bmad_role: Architect, status: in_progress, doc_status: draft, signoff_issue: 29 }
 open_decisions:
-  - { id: D1, question: "Agent framework: AI Foundry Agent Service vs. Semantic Kernel / Microsoft Agent Framework vs. hybrid", status: open, adr: "" }
-  - { id: D2, question: "Tool protocol per data source: MCP vs. native function tools vs. OpenAPI", status: open, adr: "" }
-  - { id: D3, question: "Hosting for custom code: Container Apps vs. AKS vs. Functions", status: open, adr: "" }
+  - { id: D1, question: "Agent framework: AI Foundry Agent Service vs. Semantic Kernel / Microsoft Agent Framework vs. hybrid", status: decided, outcome: "Microsoft Agent Framework + Foundry Agent Service", adr: "docs/adr/0007-agent-framework.md" }
+  - { id: D2, question: "Tool protocol per data source: MCP vs. native function tools vs. OpenAPI", status: decided, outcome: "MCP for tools; A2A between agents from P3", adr: "docs/adr/0008-tool-and-agent-protocols.md" }
+  - { id: D3, question: "Hosting for custom code: Container Apps vs. AKS vs. Functions", status: decided, outcome: "Container Apps (consumption)", adr: "docs/adr/0009-hosting-container-apps.md" }
   - { id: D4, question: "IaC language: Bicep vs. Terraform", status: decided, outcome: "Terraform", adr: "docs/adr/0005-iac-terraform.md", issue: 11 }
   - { id: D5, question: "Language/runtime: Python vs. .NET", status: decided, outcome: "Python 3.12", adr: "docs/adr/0006-language-python.md", issue: 12 }
-  - { id: D6, question: "Model choice per agent", status: open, adr: "" }
+  - { id: D6, question: "Model choice per agent", status: decided, outcome: "South India; gpt-5.4-mini, gpt-5.4-nano, text-embedding-3-small (Global Standard)", adr: "docs/adr/0010-region-and-models.md" }
   - { id: D7, question: "Approval model: none / single / dual approval per action class", status: open, adr: "" }
-  - { id: D8, question: "Memory/state store: Cosmos DB vs. other", status: open, adr: "" }
+  - { id: D8, question: "Memory/state store: Cosmos DB vs. other", status: decided, outcome: "Cosmos DB serverless", adr: "docs/adr/0011-state-store-cosmos-db.md" }
   - { id: D9, question: "Kuber cost-governance agent (.claude/agents/kuber-cost-governance.md): separate repo vs. a subfolder here (e.g. cost-governance/); adapt from separate nonprod/prod subscriptions to one Pay-As-You-Go subscription with RG separation; pull a minimal budget-alert slice into P0 (closes R4)", status: decided, adr: "docs/adr/0001-kuber-cost-governance-placement.md", decided: 2026-11-29 }
   - { id: A3, question: "Build vs. buy vs. extend (Azure SRE Agent / vendor AIOps); raised as RAID A3 and brief open question 8", status: decided, adr: "docs/adr/0002-build-vs-buy-vs-extend.md", decided: 2026-11-29, outcome: "Build all agents; AgentOps capstone (AI-103, AI-500; capstone A/B/C mapped to P1-P2/P3-P4/P5-P6). Learning goals are PRD requirements. Leans D1/D2/D4 but does not decide them" }
   - { id: D10, question: "Paging tool for P3 (brief open question 4)", status: decided, adr: "docs/adr/0003-paging-and-chatops-channels.md", decided: 2026-11-29, outcome: "PagerDuty Free plan ($0, 5 users, 1 schedule, 1 escalation policy). Bheem calls Events API v2 (main); Action Group webhook to the PagerDuty integration URL (fallback, reformat via Function/Logic App if needed); optional P4 ack/resolve webhooks to a Function; mobile app push; URLs and keys in Key Vault only" }
@@ -154,12 +154,13 @@ signoffs:                       # SDD sign-off queue (priority order); see promp
   - { order: 7, doc: docs/adr/0004-ide-chat-intake-via-mcp.md, issue: 8, status: pending }
   - { order: 8, doc: docs/adr/0005-iac-terraform.md, issue: 23, status: signed_off, on: 2026-12-10 }
   - { order: 9, doc: docs/adr/0006-language-python.md, issue: 24, status: signed_off, on: 2026-12-10 }
-  - { order: 10, doc: docs/prd.md, issue: 27, status: pending }
+  - { order: 10, doc: docs/prd.md, issue: 27, status: signed_off, on: 2026-12-10 }
+  - { order: 11, doc: "docs/architecture.md, ADRs 0007-0011, PRD revision 2", issue: 29, status: pending }
 github:
   milestones: "P0 Foundations ... P6 Production readiness"
   p0_issues: "#2-#16 (7 sign-offs, R8 decision #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16)"
   project_board: "SRE Capstone (project 2) https://github.com/users/Shaileshchaskar81/projects/2: fields Status, Phase, Epic, Work type, Agent, Priority; 15 P0 items; views to be added in the UI"
 next_actions:
-  - "Shailesh: review and sign off the PRD (#27); then architecture and the dev environment (#15)"
+  - "Shailesh: sign off the architecture package (#29); then the dev environment (#15)"
   - "Shailesh: sign off ADR 0003 (#7) and ADR 0004 (#8) before P2"
   - "Close #9 once the PRD (NFR-6: synthetic data, summaries only) is signed off"

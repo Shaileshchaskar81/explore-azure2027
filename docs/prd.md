@@ -3,12 +3,12 @@ title: "PRD: Azure AI-Powered SRE Multi-Agent Platform"
 status: draft
 created: 2026-12-10
 updated: 2026-12-10
-revision: 1
+revision: 2
 author: "Chanakya (Program Orchestrator), acting as BMAD PM"
 reviewer: "Shailesh Chaskar"
 approved_by: ""
 approved_on: ""
-signoff_issue: "https://github.com/Shaileshchaskar81/explore-azure2027/issues/27"
+signoff_issue: "https://github.com/Shaileshchaskar81/explore-azure2027/issues/29"
 mode: fast-path
 sources:
   - "docs/brief.md (revision 5, approved)"
@@ -157,7 +157,7 @@ Everything is created from code so it can be rebuilt and removed.
 | NFR-2 | **Speed:** `[ASSUMPTION]` a question gets an answer in under 2 minutes, 9 times out of 10 |
 | NFR-3 | **Security:** Entra ID sign-in, managed identities, least privilege, secrets only in Key Vault, no IDs or secrets in this public repo |
 | NFR-4 | **Network:** private endpoints where the cost allows. `[ASSUMPTION]` Any exception caused by cost is written into the architecture |
-| NFR-5 | **Region:** platform data and model processing stay in Central India |
+| NFR-5 | **Region:** the platform runs and stores its data in South India. Models may process requests outside India, which is acceptable only because all data is synthetic. Real data needs a new decision first ([ADR 0010](adr/0010-region-and-models.md)) |
 | NFR-6 | **External tools:** the pilot uses only synthetic data. Slack, PagerDuty and editor chat receive only short summaries and links, never raw logs or ticket text. A test checks this |
 | NFR-7 | **Traceability:** OpenTelemetry GenAI conventions for all agent traces |
 | NFR-8 | **Failure:** if a specialist or data source fails, the answer says what is missing |
@@ -240,9 +240,9 @@ The full list is in the [RAID log](status/risks.md).
 
 | # | Question | Needed by |
 |---|---|---|
-| 1 | Are Foundry Agent Service and suitable models available in Central India with in-region processing? | Before P1 (D1, D6) |
-| 2 | Agent framework, tool protocol, hosting, models, approval model and state store (D1, D2, D3, D6, D7, D8) | D1, D2, D3, D6, D8 before P1; D7 before P4 |
-| 3 | Can AI Search and private networking fit the budget, or do they run only during work sessions? | Architecture |
+| 1 | Which actions need approval, and what does approval mean with one person (D7)? | Before P4 |
+| 2 | Is the AI Search Free tier enough for the pilot? | Before P2 |
+| 3 | Can private networking for `prod` fit the budget? | Before P6 |
 | 4 | Sign-off of the channel decisions ([ADR 0003](adr/0003-paging-and-chatops-channels.md), [ADR 0004](adr/0004-ide-chat-intake-via-mcp.md)) | Before P2 |
 
 ## 12. Assumptions to confirm
