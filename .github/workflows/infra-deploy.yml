@@ -1,0 +1,48 @@
+name: Infrastructure deploy (dev)
+
+# Creates or updates the dev environment. Manual start, from main only.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infra-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy dev
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: dev # needs approval; the only subject Azure trusts
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ARM_USE_OIDC: "true"
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      TFSTATE_STORAGE_ACCOUNT: ${{ secrets.TFSTATE_STORAGE_ACCOUNT }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: infra/envs/dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - name: Init
+        run: |
+          terraform init -input=false -no-color             -backend-config=resource_group_name=rg-sre-tfstate             -backend-config=storage_account_name="$TFSTATE_STORAGE_ACCOUNT"             -backend-config=container_name=tfstate             -backend-config=key=dev.tfstate 2>&1 | ../../redact.sh
+      - name: Plan
+        run: terraform plan -input=false -no-color -out=dev.tfplan 2>&1 | ../../redact.sh
+      - name: Apply
+        run: terraform apply -input=false -no-color dev.tfplan 2>&1 | ../../redact.sh
+      - name: Check that a second plan shows no changes
+        run: terraform plan -input=false -no-color -detailed-exitcode 2>&1 | ../../redact.sh
