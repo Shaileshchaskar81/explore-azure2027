@@ -136,3 +136,4 @@
 ## 2026-12-10: Session 16 (PRD draft) [Role: PM]
 
 - Closed #11 and #12. Drafted `docs/prd.md` (BMAD fast path) and opened sign-off #27.
+- Shailesh signed off the PRD on #27. Started the architecture.

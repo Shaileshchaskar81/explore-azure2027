@@ -1,13 +1,13 @@
 ---
 title: "PRD: Azure AI-Powered SRE Multi-Agent Platform"
-status: draft
+status: approved
 created: 2026-12-10
 updated: 2026-12-10
 revision: 1
 author: "Chanakya (Program Orchestrator), acting as BMAD PM"
 reviewer: "Shailesh Chaskar"
-approved_by: ""
-approved_on: ""
+approved_by: "Shailesh Chaskar"
+approved_on: "2026-12-10"
 signoff_issue: "https://github.com/Shaileshchaskar81/explore-azure2027/issues/27"
 mode: fast-path
 sources:

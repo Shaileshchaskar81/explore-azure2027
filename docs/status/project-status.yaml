@@ -8,8 +8,8 @@ phases:
     status: in_progress
     exit_criteria:
       - text: "PRD approved"
-        met: false
-        evidence: ""
+        met: true
+        evidence: "docs/prd.md signed off on #27, 2026-12-10"
       - text: "Architecture approved"
         met: false
         evidence: ""
@@ -120,7 +120,7 @@ planning_artifacts:
     created: 2026-11-29
     updated: 2026-11-29
     evidence: "docs/brief.md revision 4 on branch feat/p0-scaffold-bmad-brief (PR #1, commit 6eb793f); revision 5 uncommitted"
-  - { id: prd, path: docs/prd.md, bmad_role: PM, status: in_progress, doc_status: draft, signoff_issue: 27, created: 2026-12-10 }
+  - { id: prd, path: docs/prd.md, bmad_role: PM, status: done, doc_status: approved, signoff_issue: 27, created: 2026-12-10 }
   - { id: architecture, path: docs/architecture.md, bmad_role: Architect, status: not_started }
 open_decisions:
   - { id: D1, question: "Agent framework: AI Foundry Agent Service vs. Semantic Kernel / Microsoft Agent Framework vs. hybrid", status: open, adr: "" }
@@ -154,12 +154,12 @@ signoffs:                       # SDD sign-off queue (priority order); see promp
   - { order: 7, doc: docs/adr/0004-ide-chat-intake-via-mcp.md, issue: 8, status: pending }
   - { order: 8, doc: docs/adr/0005-iac-terraform.md, issue: 23, status: signed_off, on: 2026-12-10 }
   - { order: 9, doc: docs/adr/0006-language-python.md, issue: 24, status: signed_off, on: 2026-12-10 }
-  - { order: 10, doc: docs/prd.md, issue: 27, status: pending }
+  - { order: 10, doc: docs/prd.md, issue: 27, status: signed_off, on: 2026-12-10 }
 github:
   milestones: "P0 Foundations ... P6 Production readiness"
   p0_issues: "#2-#16 (7 sign-offs, R8 decision #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16)"
   project_board: "SRE Capstone (project 2) https://github.com/users/Shaileshchaskar81/projects/2: fields Status, Phase, Epic, Work type, Agent, Priority; 15 P0 items; views to be added in the UI"
 next_actions:
-  - "Shailesh: review and sign off the PRD (#27); then architecture and the dev environment (#15)"
+  - "Architecture: decide D1, D2, D3, D6, D8; then the architecture document and the dev environment (#15)"
   - "Shailesh: sign off ADR 0003 (#7) and ADR 0004 (#8) before P2"
   - "Close #9 once the PRD (NFR-6: synthetic data, summaries only) is signed off"
