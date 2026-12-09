@@ -1,11 +1,11 @@
 # ADR 0009: Azure Container Apps for hosting
 
-- **Status:** Proposed (decision made by Shailesh on 2026-12-10; this document still needs sign-off)
+- **Status:** Accepted
 - **Date:** 2026-12-10
 - **Decision:** D3
 - **Deciders:** Shailesh Chaskar (product owner)
-- **Sign-off:** pending, issue [#29](https://github.com/Shaileshchaskar81/explore-azure2027/issues/29)
-- **Signed off by / on:** not yet signed off
+- **Sign-off:** signed off, issue [#29](https://github.com/Shaileshchaskar81/explore-azure2027/issues/29)
+- **Signed off by / on:** Shailesh Chaskar, 2026-12-10
 
 ## Context
 
