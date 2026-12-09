@@ -126,3 +126,4 @@
 - Nothing applied to Azure yet.
 - Shailesh approved apply. Terraform created rg-sre-cost, ag-sre-cost and budget-sre-monthly; the second plan shows no changes.
 - Test notification sent (service health sample); receipt to be confirmed.
+- Shailesh confirmed the test email. Story 1.2 is done and R4 is closed. Next: D4 (#11) and D5 (#12).
