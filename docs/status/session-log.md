@@ -127,3 +127,7 @@
 - Shailesh approved apply. Terraform created rg-sre-cost, ag-sre-cost and budget-sre-monthly; the second plan shows no changes.
 - Test notification sent (service health sample); receipt to be confirmed.
 - Shailesh confirmed the test email. Story 1.2 is done and R4 is closed. Next: D4 (#11) and D5 (#12).
+
+## 2026-12-10: Session 15 (D4 and D5) [Role: Architect]
+
+- Shailesh chose Terraform (D4) and Python (D5). Wrote ADR 0005 and 0006 as Proposed, with sign-off issues #23 and #24.
