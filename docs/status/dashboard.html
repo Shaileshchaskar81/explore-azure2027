@@ -171,11 +171,11 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     <li><a href="#numbers">Key numbers <span class="k">6</span></a></li>
     <li><a href="#phases">Phase plan <span class="k">P0–P6</span></a></li>
     <li><a href="#achieved">Achieved today</a></li>
-    <li><a href="#exit-criteria">P0 exit criteria <span class="k">1/4</span></a></li>
-    <li><a href="#signoffs">Sign-off queue <span class="k">8/10</span></a></li>
+    <li><a href="#exit-criteria">P0 exit criteria <span class="k">0/4</span></a></li>
+    <li><a href="#signoffs">Sign-off queue <span class="k">8/11</span></a></li>
     <li><a href="#documents">Documents <span class="k">16</span></a></li>
     <li><a href="#agents">Agent roster <span class="k">9</span></a></li>
-    <li><a href="#decisions">Decisions <span class="k">9 · 6</span></a></li>
+    <li><a href="#decisions">Decisions <span class="k">14 · 1</span></a></li>
     <li><a href="#risks">Top risks</a></li>
     <li><a href="#next-actions">Next actions <span class="k">2</span></a></li>
     <li><a href="#glossary">Glossary</a></li>
@@ -199,10 +199,10 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
   </header>
 
   <section class="kpis" id="numbers" aria-label="Key numbers">
-    <div class="kpi"><span class="n">1<small>/4</small></span><span class="l">P0 exit criteria met</span></div>
+    <div class="kpi"><span class="n">0<small>/4</small></span><span class="l">P0 exit criteria met</span></div>
     <div class="kpi"><span class="n">16</span><span class="l">Documents written today</span></div>
-    <div class="kpi"><span class="n">8<small>/10</small></span><span class="l">Spec sign-offs done (<a href="#signoffs">queue</a>)</span></div>
-    <div class="kpi"><span class="n">6</span><span class="l">Architecture decisions still open (of D1–D8)</span></div>
+    <div class="kpi"><span class="n">8<small>/11</small></span><span class="l">Spec sign-offs done (<a href="#signoffs">queue</a>)</span></div>
+    <div class="kpi"><span class="n">1</span><span class="l">Architecture decisions still open (of D1–D8)</span></div>
     <div class="kpi"><span class="n">$25</span><span class="l">Monthly Azure budget</span></div>
     <div class="kpi"><span class="n">15</span><span class="l">Open P0 issues: <a href="https://github.com/Shaileshchaskar81/explore-azure2027/milestone/1">milestone</a> · <a href="https://github.com/users/Shaileshchaskar81/projects/2">board</a></span></div>
   </section>
@@ -238,9 +238,9 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     <section class="panel" id="exit-criteria">
       <h2>P0 exit criteria <span class="count">0 of 4 met</span></h2>
       <ul class="list criteria">
-        <li><span class="dot ok"></span><span>PRD approved <span class="state">· signed off 10 Dec</span></span></li>
-        <li><span class="dot"></span><span>Architecture approved <span class="state">· not started</span></span></li>
-        <li><span class="dot"></span><span>ADRs for D1–D8 decided <span class="state">· 2 of 8 (D4, D5)</span></span></li>
+        <li><span class="dot warn"></span><span>PRD approved <span class="state">· revision 2 awaits sign-off</span></span></li>
+        <li><span class="dot"></span><span>Architecture approved <span class="state">· drafted, awaiting sign-off</span></span></li>
+        <li><span class="dot"></span><span>ADRs for D1–D8 decided <span class="state">· 7 of 8 chosen (D7 later)</span></span></li>
         <li><span class="dot"></span><span>Dev environment deployed from the pipeline <span class="state">· story 1.2 done, D4 chosen</span></span></li>
       </ul>
       <h3 class="eyebrow" style="margin-top:6px">Stories</h3>
@@ -251,7 +251,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     </section>
 
     <section class="panel wide" id="signoffs">
-      <h2>Sign-off queue <span class="count">8 of 10 · spec-driven: sign off before building</span></h2>
+      <h2>Sign-off queue <span class="count">8 of 11 · spec-driven: sign off before building</span></h2>
       <ul class="list">
         <li><span class="dot ok"></span><span><b>1</b> Chanakya prompt (the constitution) <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/2">#2</a></span></li>
         <li><span class="dot ok"></span><span><b>2</b> ADR 0002: build everything <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/3">#3</a></span></li>
@@ -263,6 +263,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
         <li><span class="dot ok"></span><span><b>8</b> ADR 0005: Terraform <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/23">#23</a></span></li>
         <li><span class="dot ok"></span><span><b>9</b> ADR 0006: Python <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/24">#24</a></span></li>
         <li><span class="dot ok"></span><span><b>10</b> PRD <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/27">#27</a></span></li>
+        <li><span class="dot warn"></span><span><b>11</b> Architecture, ADRs 0007–0011 and PRD rev 2 <a class="mono" href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/29">#29</a></span></li>
       </ul>
       <p class="muted" style="margin:0;font-size:0.84rem">Comment <b>approved</b> on an issue. Chanakya then sets the status, your name and the date, and closes the issue. CI checks the fields.</p>
     </section>
@@ -311,7 +312,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     </section>
 
     <section class="panel" id="decisions">
-      <h2>Decisions <span class="count">9 made · 6 open</span></h2>
+      <h2>Decisions <span class="count">14 made · 1 open</span></h2>
       <ul class="list">
         <li><span class="dot ok"></span><span><b>Build</b> every agent ourselves <span class="muted mono">ADR 0002</span></span></li>
         <li><span class="dot ok"></span><span>Kuber's code goes in <code>cost-governance/</code>, with the budget slice first <span class="muted mono">ADR 0001 · D9</span></span></li>
@@ -321,7 +322,8 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
         <li><span class="dot ok"></span><span>Use BMAD v6, saving to <code>docs/</code></span></li>
         <li><span class="dot ok"></span><span>Project context (section 10) confirmed, with environments kept in separate resource groups</span></li>
         <li><span class="dot ok"></span><span>Terraform for infrastructure and Python for code <span class="muted mono">ADR 0005, 0006 · D4, D5</span></span></li>
-        <li><span class="dot warn"></span><span><b>Open:</b> D1 framework · D2 tool protocol · D3 hosting · D6 models · D7 approval model · D8 state store</span></li>
+        <li><span class="dot ok"></span><span>Microsoft Agent Framework, MCP and A2A, Container Apps, Cosmos DB, GPT-5 models in <b>South India</b> <span class="muted mono">ADR 0007–0011</span></span></li>
+        <li><span class="dot warn"></span><span><b>Open:</b> D7 approval model (before P4)</span></li>
       </ul>
     </section>
 
@@ -341,7 +343,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
       <h2>Next actions</h2>
       <ol class="next">
         <li>Finish the <a href="#signoffs">sign-off queue</a>: #7 and #8, needed before P2.</li>
-        <li>Architecture: decide D1, D2, D3, D6 and D8.</li>
+        <li>Sign off the <a href="https://github.com/Shaileshchaskar81/explore-azure2027/issues/29">architecture package (#29)</a>, then build the dev environment.</li>
       </ol>
     </section>
 

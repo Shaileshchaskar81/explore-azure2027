@@ -23,3 +23,4 @@ Non-architectural decisions, newest first. Architectural decisions go in `docs/a
 | 2026-12-10 | Signed off: ADR 0005 Terraform (issue #23) and ADR 0006 Python 3.12 (issue #24); both now Accepted | Shailesh Chaskar | Spec sign-off queue items 8 and 9 of 9 |
 | 2026-12-10 | PRD choices: fast draft; success = 30% faster diagnosis plus 80% evals; external tools get synthetic data, summaries and links only (settles R8); top-level `/infra`, `/evals`, `/slo`, `/runbooks`, `/postmortems` folders | Shailesh Chaskar | `docs/prd.md`, sign-off #27 |
 | 2026-12-10 | Signed off: PRD revision 1 (issue #27; status approved). First P0 exit criterion met | Shailesh Chaskar | Spec sign-off queue item 10 |
+| 2026-12-10 | D1 Microsoft Agent Framework, D2 MCP + A2A, D3 Container Apps, D6 South India with GPT-5 family (Global Standard), D8 Cosmos DB serverless. ADRs 0007-0011, architecture and PRD revision 2; sign-off #29 | Shailesh Chaskar | Central India has no pay-as-you-go models |
