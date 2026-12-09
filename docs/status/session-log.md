@@ -124,3 +124,5 @@
 - Story 1.2 drafted and approved with a budget of INR 2200 (the subscription bills in INR; October 2026 spend was about INR 13,700).
 - Terraform written in cost-governance/, plus cost-ci.yml. fmt and validate pass; plan shows 3 to add, 0 to change, 0 to destroy.
 - Nothing applied to Azure yet.
+- Shailesh approved apply. Terraform created rg-sre-cost, ag-sre-cost and budget-sre-monthly; the second plan shows no changes.
+- Test notification sent (service health sample); receipt to be confirmed.
