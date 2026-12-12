@@ -44,3 +44,13 @@ In GitHub, open **Actions**:
 - **Infrastructure destroy (dev)**, type `destroy`, then approve the run.
 
 A rebuilt Key Vault gets a new name. The old one stays soft-deleted for 7 days, at no cost.
+
+## The pilot app
+
+The deploy workflow has one optional input, **pilot_image_tag**: the commit ID of the pilot images to run. Leave it empty and only the base environment is built; the two pilot apps are not created. Set it and both apps run exactly that code.
+
+1. Merge a change under `pilot/`. The **Pilot build** workflow pushes two images to GitHub Container Registry, tagged with the commit ID.
+2. Once, in GitHub (your profile, **Packages**), open `sre-pilot-shop-web` and `sre-pilot-shop-orders`, and under **Package settings** change visibility to **Public**. New packages start private, and Container Apps pulls public images without a password.
+3. Run **Infrastructure deploy (dev)** with that commit ID as `pilot_image_tag`.
+
+The address of `shop-web` appears in the deploy output as `pilot_web_url`. Try `/checkout`.

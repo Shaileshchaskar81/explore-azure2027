@@ -4,6 +4,12 @@ name: Infrastructure deploy (dev)
 
 on:
   workflow_dispatch:
+    inputs:
+      pilot_image_tag:
+        description: "Commit ID of the pilot images to run (empty = do not deploy the pilot apps)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -27,6 +33,7 @@ jobs:
       ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
       ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
       TFSTATE_STORAGE_ACCOUNT: ${{ secrets.TFSTATE_STORAGE_ACCOUNT }}
+      TF_VAR_pilot_image_tag: ${{ inputs.pilot_image_tag }}
     defaults:
       run:
         shell: bash

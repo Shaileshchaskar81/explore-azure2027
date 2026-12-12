@@ -6,3 +6,9 @@
 *.tfplan
 cost-governance/**/*.tfvars
 crash.log
+
+# Python (pilot app)
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

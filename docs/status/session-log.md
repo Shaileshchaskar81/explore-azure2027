@@ -153,3 +153,4 @@
 ## 2026-12-12: Session 18 (P1 start) [Role: SM]
 
 - P0 closed. Created six P1 story issues (#40 to #45) in the existing P1 milestone and on the board. Drafted story 1.4 (pilot app), awaiting approval.
+- Shailesh approved story 1.4 with its three decisions. Wrote the two pilot services, two workflows and the Terraform for the Container Apps environment, Application Insights and the apps. Tests pass; not deployed.
