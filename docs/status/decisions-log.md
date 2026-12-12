@@ -26,7 +26,8 @@ Non-architectural decisions, newest first. Architectural decisions go in `docs/a
 | 2026-12-10 | D1 Microsoft Agent Framework, D2 MCP + A2A, D3 Container Apps, D6 South India with GPT-5 family (Global Standard), D8 Cosmos DB serverless. ADRs 0007-0011, architecture and PRD revision 2; sign-off #29 | Shailesh Chaskar | Central India has no pay-as-you-go models |
 | 2026-12-10 | Signed off: architecture, ADRs 0007-0011 and PRD revision 2 (issue #29) | Shailesh Chaskar | Spec sign-off queue item 11; P0 exit criteria 2 of 4 |
 | 2026-12-12 | Story 1.3 bootstrap applied (rg-sre-tfstate, rg-sre-dev, state storage, pipeline identity); GitHub `dev` environment set up. Issues #14 and #9 closed | Shailesh Chaskar | "apply" |
-| 2026-12-12 | Story 1.3 done: `dev` environment deploys, repeats, destroys and rebuilds from the pipeline. P0 exit criterion met | Shailesh Chaskar | Runs 48971776290, 48976519365, 48976887465, 48977222485 |
+| 2026-12-12 | Story 1.3 done: `dev` environment deploys, repeats, destroys and rebuilds from the pipeline. P0 exit criterion met | Shailesh Chaskar | Four pipeline runs (logs later deleted) |
 | 2026-12-12 | D7 proposed: every fix needs approval, two tiers, 5-minute wait on the riskier tier, nothing runs if unavailable (ADR 0012; sign-off #35) | Shailesh Chaskar | Drafted, not yet approved |
 | 2026-12-12 | Signed off: ADR 0012 approval model (issue #35). P0 exit criteria 4 of 4 | Shailesh Chaskar | Spec sign-off queue item 12 |
 | 2026-12-12 | P0 phase gate passed: PRD, architecture, ADRs D1-D8 and the pipeline-deployed `dev` environment all met with evidence. Phase moves to P1 | Shailesh Chaskar | Merging this PR confirms the phase change |
+| 2026-12-12 | Deleted five public workflow runs whose logs held an encoded tenant and subscription ID; redaction fixed in PR 49 | Shailesh Chaskar | "delete the 5 runs" |
