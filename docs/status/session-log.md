@@ -161,3 +161,4 @@
 - Story 1.4 deployed (second run passes). One connected trace across shop-web and shop-orders confirmed in Log Analytics; both apps scale to 0. Destroy and rebuild left.
 - Story 1.4 done: destroy (11) and rebuild (11) passed, the pilot app answers /checkout again, no IDs in logs. Closed #40.
 - Drafted story 1.5 (fault injection, five faults), awaiting approval.
+- Story 1.5 approved. Wrote the fault module for both services, the laptop command, the answer key and Terraform FAULT=none. Tests pass; not deployed.
