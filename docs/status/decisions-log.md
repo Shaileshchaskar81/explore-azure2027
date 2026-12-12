@@ -26,3 +26,4 @@ Non-architectural decisions, newest first. Architectural decisions go in `docs/a
 | 2026-12-10 | D1 Microsoft Agent Framework, D2 MCP + A2A, D3 Container Apps, D6 South India with GPT-5 family (Global Standard), D8 Cosmos DB serverless. ADRs 0007-0011, architecture and PRD revision 2; sign-off #29 | Shailesh Chaskar | Central India has no pay-as-you-go models |
 | 2026-12-10 | Signed off: architecture, ADRs 0007-0011 and PRD revision 2 (issue #29) | Shailesh Chaskar | Spec sign-off queue item 11; P0 exit criteria 2 of 4 |
 | 2026-12-12 | Story 1.3 bootstrap applied (rg-sre-tfstate, rg-sre-dev, state storage, pipeline identity); GitHub `dev` environment set up. Issues #14 and #9 closed | Shailesh Chaskar | "apply" |
+| 2026-12-12 | Story 1.3 done: `dev` environment deploys, repeats, destroys and rebuilds from the pipeline. P0 exit criterion met | Shailesh Chaskar | Runs 48971776290, 48976519365, 48976887465, 48977222485 |

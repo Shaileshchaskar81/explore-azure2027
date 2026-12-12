@@ -144,3 +144,4 @@
 ## 2026-12-12: Session 17 (story 1.3 bootstrap) [Role: Dev]
 
 - Applied the bootstrap: 9 added, no further changes. Set up the GitHub dev environment. Closed #14 and #9.
+- Ran the pipeline: deploy (7 added), repeat (0 changes), destroy (7), rebuild (7). Story 1.3 done.
