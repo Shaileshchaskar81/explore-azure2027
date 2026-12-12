@@ -148,3 +148,4 @@
 - Story 1.3 closed (#15). Drafted ADR 0012, the D7 approval model, with sign-off issue #35.
 - Shailesh signed off ADR 0012 (#35). D1-D8 all decided; all four P0 exit criteria met.
 - Ran the P0 phase gate: all four exit criteria met with evidence. P0 closed, P1 started. Closed #13; #16 (chores) stays open.
+- Chores #16 done: uv 0.13.14 installed (user scope), BMAD user_name set in the gitignored personal config. P0 milestone 20 of 20.
