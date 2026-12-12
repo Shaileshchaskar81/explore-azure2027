@@ -31,3 +31,4 @@ Non-architectural decisions, newest first. Architectural decisions go in `docs/a
 | 2026-12-12 | Signed off: ADR 0012 approval model (issue #35). P0 exit criteria 4 of 4 | Shailesh Chaskar | Spec sign-off queue item 12 |
 | 2026-12-12 | P0 phase gate passed: PRD, architecture, ADRs D1-D8 and the pipeline-deployed `dev` environment all met with evidence. Phase moves to P1 | Shailesh Chaskar | Merging this PR confirms the phase change |
 | 2026-12-12 | Deleted five public workflow runs whose logs held an encoded tenant and subscription ID; redaction fixed in PR 49 | Shailesh Chaskar | "delete the 5 runs" |
+| 2026-12-13 | Story 1.4 done: pilot app (shop-web, shop-orders) runs on Container Apps with connected telemetry; rebuilds from the pipeline | Shailesh Chaskar | Destroy 11, rebuild 11, no IDs in logs |
