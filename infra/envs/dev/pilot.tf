@@ -21,6 +21,12 @@ resource "azurerm_container_app_environment" "this" {
   log_analytics_workspace_id = azurerm_log_analytics_workspace.this.id
   infrastructure_subnet_id   = azurerm_subnet.apps.id
   tags                       = local.tags
+
+  # Azure adds a "Consumption" workload profile on its own. Without this, every plan
+  # wants to remove it and the "second plan shows no changes" check fails.
+  lifecycle {
+    ignore_changes = [workload_profile]
+  }
 }
 
 # Back service. Reachable only from inside the environment.
@@ -32,6 +38,11 @@ resource "azurerm_container_app" "orders" {
   container_app_environment_id = azurerm_container_app_environment.this.id
   revision_mode                = "Single"
   tags                         = local.tags
+
+  # Same reason as on the environment: Azure fills this in.
+  lifecycle {
+    ignore_changes = [workload_profile_name]
+  }
 
   secret {
     name  = "appinsights-connection"
@@ -86,6 +97,11 @@ resource "azurerm_container_app" "web" {
   revision_mode                = "Single"
   tags                         = local.tags
 
+  # Same reason as on the environment: Azure fills this in.
+  lifecycle {
+    ignore_changes = [workload_profile_name]
+  }
+
   secret {
     name  = "appinsights-connection"
     value = azurerm_application_insights.this.connection_string
@@ -112,6 +128,11 @@ resource "azurerm_container_app" "web" {
       env {
         name  = "ORDERS_URL"
         value = "https://${azurerm_container_app.orders[0].ingress[0].fqdn}"
+      }
+      # shop-orders scales to zero, and waking it takes about 30 seconds.
+      env {
+        name  = "ORDERS_TIMEOUT_SECONDS"
+        value = "45"
       }
 
       liveness_probe {
