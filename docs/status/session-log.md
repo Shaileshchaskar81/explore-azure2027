@@ -149,3 +149,7 @@
 - Shailesh signed off ADR 0012 (#35). D1-D8 all decided; all four P0 exit criteria met.
 - Ran the P0 phase gate: all four exit criteria met with evidence. P0 closed, P1 started. Closed #13; #16 (chores) stays open.
 - Chores #16 done: uv 0.13.14 installed (user scope), BMAD user_name set in the gitignored personal config. P0 milestone 20 of 20.
+
+## 2026-12-12: Session 18 (P1 start) [Role: SM]
+
+- P0 closed. Created six P1 story issues (#40 to #45) in the existing P1 milestone and on the board. Drafted story 1.4 (pilot app), awaiting approval.
