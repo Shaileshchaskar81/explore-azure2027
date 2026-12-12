@@ -158,3 +158,4 @@
 - Found that public pipeline logs contained one base64-encoded ID string holding the tenant and subscription IDs (5 runs). Fixed the redaction script; deleting the old run logs awaits Shailesh's approval. Story 1.4 plan: 4 to add, 0 to change, 0 to destroy.
 - Merged the redaction fix and deleted the five affected runs. Scan of remaining run logs found no encoded ID.
 - Story 1.4 first deploy: 4 added; repeat-plan check failed on Azure's default workload profile. Fixing with ignore_changes and a 45 s orders timeout (cold start).
+- Story 1.4 deployed (second run passes). One connected trace across shop-web and shop-orders confirmed in Log Analytics; both apps scale to 0. Destroy and rebuild left.
