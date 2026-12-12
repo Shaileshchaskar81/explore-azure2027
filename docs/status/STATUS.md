@@ -10,4 +10,4 @@
 
 **Risks:** Team of one, so large scope and self-approval (R7, R1). Unsafe fixes (R2) and prompt injection (R3) come with later phases. Models may process text outside India, acceptable only while all data is synthetic (R8). One subscription for all environments (R5).
 
-**Asks:** Merge the P0 gate pull request, then approve the first P1 story when it is drafted. Install `uv` and set the BMAD user name (#16) when convenient.
+**Asks:** Approve the first P1 story when it is drafted.

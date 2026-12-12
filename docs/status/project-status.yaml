@@ -1,7 +1,7 @@
 project: azure-sre-multi-agent-platform
 updated: 2026-12-12
 current_phase: P1
-overall_health: green          # P0 gate passed 2026-12-12; open: ADR 0003 and 0004 unsigned (needed before P2), chores #16
+overall_health: green          # P0 gate passed 2026-12-12; open: ADR 0003 and 0004 unsigned (needed before P2)
 phases:
   - id: P0
     name: Foundations
