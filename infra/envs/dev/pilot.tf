@@ -1,0 +1,134 @@
+# The pilot app (story 1.4): two sample services the platform will investigate.
+
+locals {
+  deploy_pilot = var.pilot_image_tag != ""
+}
+
+resource "azurerm_application_insights" "this" {
+  name                = "appi-sre-dev"
+  resource_group_name = data.azurerm_resource_group.this.name
+  location            = local.location
+  workspace_id        = azurerm_log_analytics_workspace.this.id
+  application_type    = "web"
+  tags                = local.tags
+}
+
+# Consumption plan only: no machines to pay for while idle (ADR 0009).
+resource "azurerm_container_app_environment" "this" {
+  name                       = "cae-sre-dev"
+  resource_group_name        = data.azurerm_resource_group.this.name
+  location                   = local.location
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.this.id
+  infrastructure_subnet_id   = azurerm_subnet.apps.id
+  tags                       = local.tags
+}
+
+# Back service. Reachable only from inside the environment.
+resource "azurerm_container_app" "orders" {
+  count = local.deploy_pilot ? 1 : 0
+
+  name                         = "ca-shop-orders-dev"
+  resource_group_name          = data.azurerm_resource_group.this.name
+  container_app_environment_id = azurerm_container_app_environment.this.id
+  revision_mode                = "Single"
+  tags                         = local.tags
+
+  secret {
+    name  = "appinsights-connection"
+    value = azurerm_application_insights.this.connection_string
+  }
+
+  template {
+    min_replicas = 0
+    max_replicas = 2
+
+    container {
+      name   = "shop-orders"
+      image  = "${var.pilot_image_prefix}shop-orders:${var.pilot_image_tag}"
+      cpu    = 0.25
+      memory = "0.5Gi"
+
+      env {
+        name        = "APPLICATIONINSIGHTS_CONNECTION_STRING"
+        secret_name = "appinsights-connection"
+      }
+      env {
+        name  = "OTEL_SERVICE_NAME"
+        value = "shop-orders"
+      }
+
+      liveness_probe {
+        transport = "HTTP"
+        path      = "/healthz"
+        port      = 8000
+      }
+    }
+  }
+
+  ingress {
+    external_enabled = false
+    target_port      = 8000
+
+    traffic_weight {
+      latest_revision = true
+      percentage      = 100
+    }
+  }
+}
+
+# Front service. Public, made-up data only, capped at two copies (story 1.4, decision 1).
+resource "azurerm_container_app" "web" {
+  count = local.deploy_pilot ? 1 : 0
+
+  name                         = "ca-shop-web-dev"
+  resource_group_name          = data.azurerm_resource_group.this.name
+  container_app_environment_id = azurerm_container_app_environment.this.id
+  revision_mode                = "Single"
+  tags                         = local.tags
+
+  secret {
+    name  = "appinsights-connection"
+    value = azurerm_application_insights.this.connection_string
+  }
+
+  template {
+    min_replicas = 0
+    max_replicas = 2
+
+    container {
+      name   = "shop-web"
+      image  = "${var.pilot_image_prefix}shop-web:${var.pilot_image_tag}"
+      cpu    = 0.25
+      memory = "0.5Gi"
+
+      env {
+        name        = "APPLICATIONINSIGHTS_CONNECTION_STRING"
+        secret_name = "appinsights-connection"
+      }
+      env {
+        name  = "OTEL_SERVICE_NAME"
+        value = "shop-web"
+      }
+      env {
+        name  = "ORDERS_URL"
+        value = "https://${azurerm_container_app.orders[0].ingress[0].fqdn}"
+      }
+
+      liveness_probe {
+        transport = "HTTP"
+        path      = "/healthz"
+        port      = 8000
+      }
+    }
+  }
+
+  ingress {
+    external_enabled = true
+    target_port      = 8000
+
+    traffic_weight {
+      latest_revision = true
+      percentage      = 100
+    }
+  }
+}

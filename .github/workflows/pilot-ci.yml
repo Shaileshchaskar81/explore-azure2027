@@ -1,0 +1,32 @@
+name: Pilot CI
+
+# Lint and unit-test the pilot services. No Azure credentials.
+
+on:
+  pull_request:
+    paths: ["pilot/**", ".github/workflows/pilot-*.yml"]
+  push:
+    branches: [main]
+    paths: ["pilot/**", ".github/workflows/pilot-*.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Lint and test (${{ matrix.service }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [shop-web, shop-orders]
+    defaults:
+      run:
+        working-directory: pilot/${{ matrix.service }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen --python 3.12
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
