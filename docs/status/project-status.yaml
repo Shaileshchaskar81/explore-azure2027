@@ -130,7 +130,7 @@ open_decisions:
   - { id: D4, question: "IaC language: Bicep vs. Terraform", status: decided, outcome: "Terraform", adr: "docs/adr/0005-iac-terraform.md", issue: 11 }
   - { id: D5, question: "Language/runtime: Python vs. .NET", status: decided, outcome: "Python 3.12", adr: "docs/adr/0006-language-python.md", issue: 12 }
   - { id: D6, question: "Model choice per agent", status: decided, outcome: "South India; gpt-5.4-mini, gpt-5.4-nano, text-embedding-3-small (Global Standard)", adr: "docs/adr/0010-region-and-models.md" }
-  - { id: D7, question: "Approval model: none / single / dual approval per action class", status: open, adr: "" }
+  - { id: D7, question: "Approval model: none / single / dual approval per action class", status: proposed, outcome: "Every fix needs approval; two tiers (single, or single plus 5-minute wait); sign-off #35", adr: "docs/adr/0012-approval-model.md" }
   - { id: D8, question: "Memory/state store: Cosmos DB vs. other", status: decided, outcome: "Cosmos DB serverless", adr: "docs/adr/0011-state-store-cosmos-db.md" }
   - { id: D9, question: "Kuber cost-governance agent (.claude/agents/kuber-cost-governance.md): separate repo vs. a subfolder here (e.g. cost-governance/); adapt from separate nonprod/prod subscriptions to one Pay-As-You-Go subscription with RG separation; pull a minimal budget-alert slice into P0 (closes R4)", status: decided, adr: "docs/adr/0001-kuber-cost-governance-placement.md", decided: 2026-11-29 }
   - { id: A3, question: "Build vs. buy vs. extend (Azure SRE Agent / vendor AIOps); raised as RAID A3 and brief open question 8", status: decided, adr: "docs/adr/0002-build-vs-buy-vs-extend.md", decided: 2026-11-29, outcome: "Build all agents; AgentOps capstone (AI-103, AI-500; capstone A/B/C mapped to P1-P2/P3-P4/P5-P6). Learning goals are PRD requirements. Leans D1/D2/D4 but does not decide them" }
@@ -157,6 +157,7 @@ signoffs:                       # SDD sign-off queue (priority order); see promp
   - { order: 9, doc: docs/adr/0006-language-python.md, issue: 24, status: signed_off, on: 2026-12-10 }
   - { order: 10, doc: docs/prd.md, issue: 27, status: signed_off, on: 2026-12-10 }
   - { order: 11, doc: "docs/architecture.md, ADRs 0007-0011, PRD revision 2", issue: 29, status: signed_off, on: 2026-12-10 }
+  - { order: 12, doc: docs/adr/0012-approval-model.md, issue: 35, status: awaiting }
 github:
   milestones: "P0 Foundations ... P6 Production readiness"
   p0_issues: "#2-#16 (7 sign-offs, R8 decision #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16)"

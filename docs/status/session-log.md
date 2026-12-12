@@ -145,3 +145,4 @@
 
 - Applied the bootstrap: 9 added, no further changes. Set up the GitHub dev environment. Closed #14 and #9.
 - Ran the pipeline: deploy (7 added), repeat (0 changes), destroy (7), rebuild (7). Story 1.3 done.
+- Story 1.3 closed (#15). Drafted ADR 0012, the D7 approval model, with sign-off issue #35.
