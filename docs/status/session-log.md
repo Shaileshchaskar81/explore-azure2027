@@ -155,3 +155,4 @@
 - P0 closed. Created six P1 story issues (#40 to #45) in the existing P1 milestone and on the board. Drafted story 1.4 (pilot app), awaiting approval.
 - Shailesh approved story 1.4 with its three decisions. Wrote the two pilot services, two workflows and the Terraform for the Container Apps environment, Application Insights and the apps. Tests pass; not deployed.
 - PR #47 merged; images built and public. Added a plan-only workflow (Infrastructure plan (dev)) so the plan can be reviewed before apply.
+- Found that public pipeline logs contained one base64-encoded ID string holding the tenant and subscription IDs (5 runs). Fixed the redaction script; deleting the old run logs awaits Shailesh's approval. Story 1.4 plan: 4 to add, 0 to change, 0 to destroy.
