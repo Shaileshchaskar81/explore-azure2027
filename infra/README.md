@@ -40,6 +40,7 @@ Create an environment named `dev` with:
 
 In GitHub, open **Actions**:
 
+- **Infrastructure plan (dev)**, then **Run workflow**, then approve the run. It only shows what a deploy would change.
 - **Infrastructure deploy (dev)**, then **Run workflow**, then approve the run.
 - **Infrastructure destroy (dev)**, type `destroy`, then approve the run.
 
