@@ -166,6 +166,6 @@ github:
   p0_issues: "#2-#16 (7 sign-offs, R8 decision #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16)"
   project_board: "SRE Capstone (project 2) https://github.com/users/Shaileshchaskar81/projects/2: fields Status, Phase, Epic, Work type, Agent, Priority; 15 P0 items; views to be added in the UI"
 next_actions:
-  - "Shailesh: merge the story 1.4 code PR, then make the two GHCR packages public once (see infra/README.md); then Vishwakarma shows the deploy plan (#40)"
+  - "Shailesh: run Infrastructure destroy (dev), then Infrastructure deploy (dev) with the same pilot_image_tag, to finish story 1.4 (#40)"
   - "Shailesh: sign off ADR 0003 (#7) and ADR 0004 (#8) before P2"
   - "Close #9 once the PRD (NFR-6: synthetic data, summaries only) is signed off"
