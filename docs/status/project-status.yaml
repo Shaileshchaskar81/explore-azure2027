@@ -18,7 +18,7 @@ phases:
         evidence: "ADRs 0005-0012 all Accepted; D7 signed off on #35, 2026-12-12"
       - text: "dev environment deployed from pipeline (RG, VNet, Key Vault, Log Analytics, managed identities via IaC)"
         met: true
-        evidence: "story 1.3: deploy 7 added, repeat 0 changes, destroy 7, rebuild 7, runs 48971776290 to 48977222485, 2026-12-12; rg-sre-dev holds 5 resources"
+        evidence: "story 1.3: deploy 7 added, repeat 0 changes, destroy 7, rebuild 7, (run logs later deleted), 2026-12-12; rg-sre-dev holds 5 resources"
   - id: P1
     name: Commander + 1 specialist (read-only)
     status: in_progress
