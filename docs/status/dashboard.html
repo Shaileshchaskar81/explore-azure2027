@@ -82,6 +82,7 @@ header { display: grid; gap: 14px; padding-bottom: 18px; border-bottom: 1px soli
   border: 1px solid var(--line); background: var(--panel); color: var(--fg); white-space: nowrap;
 }
 .chip.amber { border-color: #e8b33966; color: var(--warn); background: #e8b33914; }
+.chip.green { border-color: #4cc38a66; color: #4cc38a; background: #4cc38a14; }
 .chip.accent { border-color: #f2a54166; color: var(--accent); background: var(--accent-soft); }
 
 /* KPI strip */
@@ -98,6 +99,8 @@ header { display: grid; gap: 14px; padding-bottom: 18px; border-bottom: 1px soli
 .ph .bar { height: 8px; border-radius: 4px; background: var(--panel-2); border: 1px solid var(--line); }
 .ph.now .bar { background: linear-gradient(90deg, var(--accent) 22%, var(--panel-2) 22%); border-color: #f2a54166; }
 .ph .id { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.ph.done .bar { background: #4cc38a; border-color: #4cc38a66; }
+.ph.done .id { color: #4cc38a; }
 .ph.now .id { color: var(--accent); }
 .ph .nm { font-size: 0.82rem; line-height: 1.3; }
 .ph .cap { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
@@ -167,7 +170,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
 <nav class="toc" aria-label="Sections">
   <span class="toc-title">On this page</span>
   <ol>
-    <li><a href="#overview">Overview <span class="k">P0</span></a></li>
+    <li><a href="#overview">Overview <span class="k">P1</span></a></li>
     <li><a href="#numbers">Key numbers <span class="k">6</span></a></li>
     <li><a href="#phases">Phase plan <span class="k">P0–P6</span></a></li>
     <li><a href="#achieved">Achieved today</a></li>
@@ -180,7 +183,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     <li><a href="#next-actions">Next actions <span class="k">2</span></a></li>
     <li><a href="#glossary">Glossary</a></li>
   </ol>
-  <span class="toc-foot">Updated 10 Dec 2026</span>
+  <span class="toc-foot">Updated 12 Dec 2026</span>
 </nav>
 <div class="wrap">
   <header id="overview">
@@ -191,9 +194,9 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
         <p class="subtitle">Nine named agents that observe, investigate and safely fix Azure workloads. Built end to end as a learning capstone for AI-103 and AI-500.</p>
       </div>
       <div class="chips">
-        <span class="chip">Updated 10 Dec 2026</span>
-        <span class="chip accent">Phase P0 · Foundations</span>
-        <span class="chip amber">Health: Amber</span>
+        <span class="chip">Updated 12 Dec 2026</span>
+        <span class="chip accent">Phase P1 · Commander + Observability</span>
+        <span class="chip green">Health: Green</span>
       </div>
     </div>
   </header>
@@ -202,16 +205,16 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     <div class="kpi"><span class="n">4<small>/4</small></span><span class="l">P0 exit criteria met</span></div>
     <div class="kpi"><span class="n">16</span><span class="l">Documents written today</span></div>
     <div class="kpi"><span class="n">10<small>/12</small></span><span class="l">Spec sign-offs done (<a href="#signoffs">queue</a>)</span></div>
-    <div class="kpi"><span class="n">1</span><span class="l">Architecture decisions still open (of D1–D8)</span></div>
+    <div class="kpi"><span class="n">0</span><span class="l">Architecture decisions still open (of D1–D8)</span></div>
     <div class="kpi"><span class="n">$25</span><span class="l">Monthly Azure budget</span></div>
-    <div class="kpi"><span class="n">15</span><span class="l">Open P0 issues: <a href="https://github.com/Shaileshchaskar81/explore-azure2027/milestone/1">milestone</a> · <a href="https://github.com/users/Shaileshchaskar81/projects/2">board</a></span></div>
+    <div class="kpi"><span class="n">1</span><span class="l">Open P0 issues: <a href="https://github.com/Shaileshchaskar81/explore-azure2027/milestone/1">milestone</a> · <a href="https://github.com/users/Shaileshchaskar81/projects/2">board</a></span></div>
   </section>
 
   <section class="track" id="phases" aria-label="Phase plan">
-    <h2>Phase plan <span class="count">P0 in progress · each phase ends with a demo</span></h2>
+    <h2>Phase plan <span class="count">P0 done · P1 next · each phase ends with a demo</span></h2>
     <div class="phases">
-      <div class="ph now"><div class="bar"></div><span class="id">P0</span><span class="nm">Foundations</span><span class="cap">setup</span></div>
-      <div class="ph"><div class="bar"></div><span class="id">P1</span><span class="nm">Commander + Observability</span><span class="cap">Capstone A</span></div>
+      <div class="ph done"><div class="bar"></div><span class="id">P0</span><span class="nm">Foundations</span><span class="cap">setup</span></div>
+      <div class="ph now"><div class="bar"></div><span class="id">P1</span><span class="nm">Commander + Observability</span><span class="cap">Capstone A</span></div>
       <div class="ph"><div class="bar"></div><span class="id">P2</span><span class="nm">Knowledge + ChatOps</span><span class="cap">Capstone A</span></div>
       <div class="ph"><div class="bar"></div><span class="id">P3</span><span class="nm">Incident loop</span><span class="cap">Capstone B</span></div>
       <div class="ph"><div class="bar"></div><span class="id">P4</span><span class="nm">Guarded automation</span><span class="cap">Capstone B</span></div>
@@ -236,7 +239,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
     </section>
 
     <section class="panel" id="exit-criteria">
-      <h2>P0 exit criteria <span class="count">4 of 4 met</span></h2>
+      <h2>P0 exit criteria <span class="count">4 of 4 met · gate passed 12 Dec</span></h2>
       <ul class="list criteria">
         <li><span class="dot ok"></span><span>PRD approved <span class="state">· revision 2 signed off</span></span></li>
         <li><span class="dot ok"></span><span>Architecture approved <span class="state">· signed off 10 Dec</span></span></li>
@@ -345,7 +348,7 @@ abbr[title] { text-decoration: underline dotted var(--muted); text-underline-off
       <h2>Next actions</h2>
       <ol class="next">
         <li>Finish the <a href="#signoffs">sign-off queue</a>: #7 and #8, needed before P2.</li>
-        <li>Run the P0 phase gate, then start P1.</li>
+        <li>Start P1: approve the first story (Arjun and one read-only specialist).</li>
       </ol>
     </section>
 

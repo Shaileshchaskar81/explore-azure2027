@@ -147,3 +147,4 @@
 - Ran the pipeline: deploy (7 added), repeat (0 changes), destroy (7), rebuild (7). Story 1.3 done.
 - Story 1.3 closed (#15). Drafted ADR 0012, the D7 approval model, with sign-off issue #35.
 - Shailesh signed off ADR 0012 (#35). D1-D8 all decided; all four P0 exit criteria met.
+- Ran the P0 phase gate: all four exit criteria met with evidence. P0 closed, P1 started. Closed #13; #16 (chores) stays open.
