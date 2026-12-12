@@ -160,3 +160,4 @@
 - Story 1.4 first deploy: 4 added; repeat-plan check failed on Azure's default workload profile. Fixing with ignore_changes and a 45 s orders timeout (cold start).
 - Story 1.4 deployed (second run passes). One connected trace across shop-web and shop-orders confirmed in Log Analytics; both apps scale to 0. Destroy and rebuild left.
 - Story 1.4 done: destroy (11) and rebuild (11) passed, the pilot app answers /checkout again, no IDs in logs. Closed #40.
+- Drafted story 1.5 (fault injection, five faults), awaiting approval.
