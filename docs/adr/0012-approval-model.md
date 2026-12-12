@@ -1,10 +1,11 @@
 # ADR 0012: Approval model for remediation
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-12
 - **Decision:** D7
 - **Deciders:** Shailesh Chaskar (product owner)
-- **Sign-off:** awaiting sign-off, issue [#35](https://github.com/Shaileshchaskar81/explore-azure2027/issues/35)
+- **Sign-off:** signed off, issue [#35](https://github.com/Shaileshchaskar81/explore-azure2027/issues/35)
+- **Signed off by / on:** Shailesh Chaskar, 2026-12-12
 
 ## Context
 
