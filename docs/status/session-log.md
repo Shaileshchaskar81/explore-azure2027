@@ -140,3 +140,7 @@
 - Checked Azure (read-only): Central India cannot host the models. Shailesh chose D1, D3, D6, D8 (D2 follows ADR 0002). Drafted architecture and ADRs 0007-0011; opened #29.
 - Shailesh signed off #29. Drafted story 1.3 (dev environment).
 - Story 1.3 approved. Upgraded Terraform to 1.17.3, wrote `infra/` and three workflows. Bootstrap plan: 9 to add. Not applied.
+
+## 2026-12-12: Session 17 (story 1.3 bootstrap) [Role: Dev]
+
+- Applied the bootstrap: 9 added, no further changes. Set up the GitHub dev environment. Closed #14 and #9.
