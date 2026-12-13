@@ -269,3 +269,37 @@ def test_entra_token_refuses_a_token_signed_with_another_key():
     )
     with pytest.raises(AuthError):
         checker().check(forged)
+
+
+def test_audit_records_trace_tokens_outcome_and_stop_reason():
+    async def runner(question, start, end):
+        return ArjunResult(
+            trace_id="f" * 32,
+            problem_found=False,
+            summary="s",
+            input_tokens=700,
+            output_tokens=300,
+            stopped_reason="token_limit",
+        )
+
+    app, store = make(runner)
+    c = TestClient(app)
+    post(c)
+    post(c, token=STRANGER)
+    done, refused = store.audit
+    assert (done["outcome"], done["trace_id"], done["tokens"], done["stopped_reason"]) == (
+        "done",
+        "f" * 32,
+        1000,
+        "token_limit",
+    )
+    assert (refused["outcome"], refused["trace_id"], refused["tokens"]) == ("refused", "", 0)
+
+
+def test_audit_marks_a_failed_run_as_failed():
+    async def broken(question, start, end):
+        raise RuntimeError("boom")
+
+    app, store = make(broken)
+    post(TestClient(app))
+    assert store.audit[0]["outcome"] == "failed" and store.audit[0]["status"] == 502
