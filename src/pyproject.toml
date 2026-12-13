@@ -1,0 +1,22 @@
+[project]
+name = "sre-platform"
+version = "0.1.0"
+description = "Azure AI-powered SRE platform: agents and their tools"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "agent-framework-core==1.27.0",
+    "agent-framework-openai==1.18.2",
+    "azure-identity>=1.19",
+    "azure-monitor-query>=2.0.0",
+    "pyyaml>=6",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "../evals/tests"]
+pythonpath = [".", ".."]

@@ -15,3 +15,9 @@ variable "github_environment" {
   type        = string
   default     = "dev"
 }
+
+variable "developer_object_id" {
+  description = "Object ID of the person who runs the agents from a laptop. Set it with TF_VAR_developer_object_id when applying. It is never committed."
+  type        = string
+  default     = ""
+}

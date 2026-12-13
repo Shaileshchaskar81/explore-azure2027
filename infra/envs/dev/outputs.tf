@@ -18,3 +18,13 @@ output "pilot_web_url" {
 output "application_insights_name" {
   value = azurerm_application_insights.this.name
 }
+
+output "ai_endpoint" {
+  description = "Address of the AI account. Hidden in logs; read it with az."
+  value       = azurerm_cognitive_account.ai.endpoint
+  sensitive   = true
+}
+
+output "ai_model_deployment" {
+  value = azurerm_cognitive_deployment.mini.name
+}
