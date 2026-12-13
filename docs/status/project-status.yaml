@@ -100,6 +100,7 @@ epics:
       - { id: "1.3", title: "dev environment deployed from the pipeline", issue: 15, status: done, owner: "Shailesh Chaskar", evidence: "bootstrap 9 added; pipeline deploy 7 added, repeat 0 changes, destroy 7, rebuild 7 (2026-12-12)" }
       - { id: "1.4", title: "Pilot app on Container Apps with telemetry", issue: 40, status: done, owner: "Shailesh Chaskar", evidence: "deploy 4 added, repeat clean, one trace across both services, scale to 0, destroy 11 and rebuild 11 (2026-12-13)" }
       - { id: "1.5", title: "Fault injection, five faults", issue: 41, status: done, owner: "Shailesh Chaskar", evidence: "five faults tested, each visible in telemetry; deploy resets a fault, repeat plan clean (2026-12-13)" }
+      - { id: "1.6", title: "Park and unpark the Container Apps environment", issue: 83, status: in_progress, owner: "Shailesh Chaskar", notes: "environment costs about INR 33 a day idle; code in PR 80, waiting for approval" }
   - { id: E2,  title: "Agent runtime: AI Foundry, Commander orchestration, agent-to-agent protocol", phase: P1, status: not_started, stories: [{ id: "2.1", title: "Arjun plans, delegates and cites", issue: 43, status: done }] }
   - { id: E3,  title: "Observability Agent", phase: P1, status: not_started, stories: [{ id: "3.1", title: "Sanjaya queries telemetry", issue: 42, status: in_progress }] }
   - { id: E4,  title: "Knowledge/RAG Agent and ingestion pipeline", phase: P2, status: not_started, stories: [] }
@@ -166,6 +167,7 @@ github:
   p0_issues: "#2-#16 (7 sign-offs, R8 decision #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16)"
   project_board: "SRE Capstone (project 2) https://github.com/users/Shaileshchaskar81/projects/2: fields Status, Phase, Epic, Work type, Agent, Priority; 15 P0 items; views to be added in the UI"
 next_actions:
+  - "Story 1.6 (#83): approve and merge PR 80, then park the environment once the eval recordings are verified (saves about INR 33 a day)"
   - "Build story 12.1 (#45): approved 2026-12-13. First the Terraform plan (365-day retention, pipeline roles, model speed); then the collector, the 18 new questions and the gate. Split out: #75 Prompt Shields (P2), #76 improvement round (P1)"
   - "Story 5.1 is done. Follow-ups still open: #62 live fault test and cost, #63 eval stability, #64 harness gaps, #65 laptop chores"
   - "Story 3.1 stays In progress: eval 5, 7, 6, 6 of 8 (about 79%), no live fault run yet, cost in rupees not worked out"
