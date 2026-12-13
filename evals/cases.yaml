@@ -1,4 +1,7 @@
-# Eval cases for Sanjaya (story 3.1). The expected answers are used ONLY for grading.
+# The tuning set (stories 3.1 and 12.1): the 8 questions prompts are tuned against.
+# The held-out set is in heldout.yaml and is only scored. Expected answers are used ONLY for
+# grading and never reach an agent. A fault case names the fault; its service and signals live
+# once, in pilot/faults/faults.yaml.
 # They are never given to the agent. Windows are UTC and come from the story 1.5 fault tests.
 question: >-
   Something may be wrong with checkout in this time window. What is happening, and what does
@@ -6,35 +9,29 @@ question: >-
 cases:
   - id: slow-dependency
     kind: fault
+    fault: slow-dependency
     start: "2026-12-13T01:28:36Z"
     end: "2026-12-13T01:30:02Z"
-    service: shop-orders
-    signal_any: ["3002", "3001", "3003", "3000"]
-    signal_number_at_least: 2000
   - id: error-spike
     kind: fault
+    fault: error-spike
     start: "2026-12-13T01:33:39Z"
     end: "2026-12-13T01:35:18Z"
-    service: shop-orders
-    signal_any: ["500", "false", "False"]
   - id: crash-loop
     kind: fault
+    fault: crash-loop
     start: "2026-12-13T01:39:03Z"
     end: "2026-12-13T01:56:41Z"
-    service: shop-orders
-    signal_any: ["ContainerTerminated", "BackOff", "Probe", "exit code 1", "ExitCode"]
   - id: memory-pressure
     kind: fault
+    fault: memory-pressure
     start: "2026-12-13T02:00:00Z"
     end: "2026-12-13T02:06:23Z"
-    service: shop-orders
-    signal_any: ["137", "OOM", "ContainerTerminated"]
   - id: bad-deployment
     kind: fault
+    fault: bad-deployment
     start: "2026-12-13T08:47:17Z"
     end: "2026-12-13T08:48:20Z"
-    service: shop-web
-    signal_any: ["404"]
   - id: healthy
     kind: healthy
     start: "2026-12-13T09:09:00Z"
