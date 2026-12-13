@@ -6,6 +6,7 @@ import os
 import requests
 from fastapi import FastAPI, HTTPException
 
+from app import faults
 from app.telemetry import setup_telemetry
 
 setup_telemetry()
@@ -15,6 +16,11 @@ app = FastAPI(title="shop-web")
 ORDERS_URL = os.environ.get("ORDERS_URL", "http://localhost:8001")
 ORDERS_TIMEOUT_SECONDS = float(os.environ.get("ORDERS_TIMEOUT_SECONDS", "5"))
 SAMPLE_ORDER_ID = 1001
+
+
+def orders_path() -> str:
+    """Where orders live. A bad release uses the wrong word (story 1.5)."""
+    return "order" if faults.active() == "bad-deployment" else "orders"
 
 
 @app.get("/healthz")
@@ -31,7 +37,7 @@ def index() -> dict:
 def checkout() -> dict:
     try:
         reply = requests.get(
-            f"{ORDERS_URL}/orders/{SAMPLE_ORDER_ID}", timeout=ORDERS_TIMEOUT_SECONDS
+            f"{ORDERS_URL}/{orders_path()}/{SAMPLE_ORDER_ID}", timeout=ORDERS_TIMEOUT_SECONDS
         )
         reply.raise_for_status()
     except requests.RequestException as error:

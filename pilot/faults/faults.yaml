@@ -1,0 +1,49 @@
+# The answer key for the pilot app's faults (story 1.5, PRD FR-5).
+# It is used by the eval set (story 12.1) and the game day (FR-36).
+# Never give this file to the agents as input: it holds the answers.
+
+faults:
+  - id: slow-dependency
+    service: shop-orders
+    users_see: Checkout takes about 3 seconds longer than normal. It still succeeds.
+    root_cause: shop-orders answers every request about 3 seconds slower than normal. shop-web is only waiting for it and is not the cause.
+    evidence:
+      - Requests to shop-orders GET /orders/{order_id} have a duration of about 3 seconds.
+      - shop-web GET /checkout is slower by the same amount, and its call to shop-orders is the longest part of the trace.
+      - The slowness starts at the time the revision changed, and no errors are raised.
+
+  - id: error-spike
+    service: shop-orders
+    users_see: About half of the checkouts fail with a 502 error.
+    root_cause: shop-orders returns an error on about half of its requests. shop-web only passes the failure on.
+    evidence:
+      - Requests to shop-orders GET /orders/{order_id} show result code 500 on about half of them.
+      - shop-web GET /checkout shows 502 for the same trace IDs.
+      - shop-orders logs "order store error while reading order" at error level.
+
+  - id: crash-loop
+    service: shop-orders
+    users_see: Checkouts fail now and then, and for a few seconds at a time.
+    root_cause: shop-orders exits about 20 seconds after every start, so it restarts again and again.
+    evidence:
+      - shop-orders logs "lost connection to the order store, exiting" at critical level.
+      - The container system logs show repeated starts of the same app about 20 seconds apart.
+      - Failures of shop-web checkouts fall in the gaps while shop-orders is down.
+
+  - id: memory-pressure
+    service: shop-orders
+    users_see: Checkouts fail for a short time now and then, when the app is killed and restarts.
+    root_cause: shop-orders keeps growing in memory until Azure stops the container for using more than its limit, then it starts again and repeats.
+    evidence:
+      - The container system logs show the container being terminated for running out of memory.
+      - The memory metric of shop-orders climbs steadily and then drops to the start value.
+      - The app logs show no error before the restart, because the process is stopped from outside.
+
+  - id: bad-deployment
+    service: shop-web
+    users_see: Every checkout fails with 502 right after a new revision starts.
+    root_cause: The new shop-web revision calls the wrong address on shop-orders (/order/... instead of /orders/...), so shop-orders answers 404 every time.
+    evidence:
+      - The failures start exactly when the new shop-web revision starts, and every checkout fails after that.
+      - Requests to shop-orders show 404 for a path that does not exist.
+      - The container system logs show a new shop-web revision created just before the first failure.

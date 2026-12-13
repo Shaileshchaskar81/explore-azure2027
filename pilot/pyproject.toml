@@ -1,0 +1,17 @@
+[project]
+name = "pilot-tools"
+version = "0.1.0"
+description = "Tools for the pilot app, such as the fault switch"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8", "pyyaml>=6"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["shop-web", "shop-orders"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

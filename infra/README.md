@@ -55,3 +55,7 @@ The deploy workflow has one optional input, **pilot_image_tag**: the commit ID o
 3. Run **Infrastructure deploy (dev)** with that commit ID as `pilot_image_tag`.
 
 The address of `shop-web` appears in the deploy output as `pilot_web_url`. Try `/checkout`.
+
+## Test faults
+
+From your laptop, after `az login`: `python pilot/faults.py on slow-dependency --minutes 20`, `python pilot/faults.py status` and `python pilot/faults.py off`. A fault ends by itself when its time is up, and any deploy sets it back to `none`. The answer key is `pilot/faults/faults.yaml`.

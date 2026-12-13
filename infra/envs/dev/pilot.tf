@@ -67,6 +67,12 @@ resource "azurerm_container_app" "orders" {
         name  = "OTEL_SERVICE_NAME"
         value = "shop-orders"
       }
+      # Test faults (story 1.5). "none" is normal. pilot/faults.py changes this on a running
+      # app, and the next deploy sets it back.
+      env {
+        name  = "FAULT"
+        value = "none"
+      }
 
       liveness_probe {
         transport = "HTTP"
@@ -124,6 +130,12 @@ resource "azurerm_container_app" "web" {
       env {
         name  = "OTEL_SERVICE_NAME"
         value = "shop-web"
+      }
+      # Test faults (story 1.5). "none" is normal. pilot/faults.py changes this on a running
+      # app, and the next deploy sets it back.
+      env {
+        name  = "FAULT"
+        value = "none"
       }
       env {
         name  = "ORDERS_URL"
