@@ -33,3 +33,4 @@ Non-architectural decisions, newest first. Architectural decisions go in `docs/a
 | 2026-12-12 | Deleted five public workflow runs whose logs held an encoded tenant and subscription ID; redaction fixed in PR 49 | Shailesh Chaskar | "delete the 5 runs" |
 | 2026-12-13 | Story 1.4 done: pilot app (shop-web, shop-orders) runs on Container Apps with connected telemetry; rebuilds from the pipeline | Shailesh Chaskar | Destroy 11, rebuild 11, no IDs in logs |
 | 2026-12-13 | Story 1.5 done: five pilot faults with a written answer key, each shown in telemetry; a deploy resets any fault | Shailesh Chaskar | Fault tests and deploy run |
+| 2026-12-13 | Story 5.1 done: platform API and CLI with Entra sign-in, Cosmos serverless with add-and-read-only roles, audit trail verified | Shailesh Chaskar | Live tests, audit read from Cosmos, deploy and repeat plan |
