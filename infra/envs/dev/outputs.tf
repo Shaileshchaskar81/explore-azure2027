@@ -28,3 +28,12 @@ output "ai_endpoint" {
 output "ai_model_deployment" {
   value = azurerm_cognitive_deployment.mini.name
 }
+
+output "api_url" {
+  description = "Public address of the platform API. Empty when the API is not deployed."
+  value       = local.deploy_api ? "https://${azurerm_container_app.api[0].ingress[0].fqdn}" : ""
+}
+
+output "cosmos_account_name" {
+  value = azurerm_cosmosdb_account.this.name
+}
