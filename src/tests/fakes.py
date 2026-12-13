@@ -1,5 +1,6 @@
 """A fake model and a fake log service, so tests need no Azure and no money."""
 
+import asyncio
 import json
 from collections.abc import Callable
 from typing import Any
@@ -21,6 +22,8 @@ class FakeChatClient(FunctionInvocationLayer, BaseChatClient):
                 if content.type == "function_result":
                     self.seen.append(str(content.result))
         step = self.steps.pop(0)
+        if isinstance(step, dict) and step.get("delay"):
+            await asyncio.sleep(step["delay"])
         if isinstance(step, dict) and "answer" in step:
             return ChatResponse(
                 messages=[
@@ -30,12 +33,15 @@ class FakeChatClient(FunctionInvocationLayer, BaseChatClient):
                     )
                 ]
             )
-        contents = [
-            Content.from_function_call(
-                call_id=f"call{i}", name="query_logs", arguments=json.dumps(call)
+        contents = []
+        for i, call in enumerate(step):
+            call = dict(call)
+            name = call.pop("_tool", "query_logs")
+            contents.append(
+                Content.from_function_call(
+                    call_id=f"call{i}", name=name, arguments=json.dumps(call)
+                )
             )
-            for i, call in enumerate(step)
-        ]
         return ChatResponse(messages=[Message(role="assistant", contents=contents)])
 
 
@@ -49,3 +55,8 @@ class FakeBackend:
     def run(self, workspace_id, query, start, end, timeout_seconds):
         self.calls.append(query)
         return ["AppRoleName", "avg_DurationMs"], self.rows(query)
+
+
+def ask(specialist: str = "sanjaya", question: str = "What is wrong?") -> dict:
+    """One call to Arjun's ask_specialist tool, as a scripted model step item."""
+    return {"_tool": "ask_specialist", "specialist": specialist, "question": question}

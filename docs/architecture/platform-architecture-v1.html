@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Azure AI-Powered SRE Multi-Agent Platform: architecture v1</title>
+<style>
+  :root{
+    --navy:#d6e6ff; --blue:#5aa9ff; --ink:#e4ecf7; --muted:#92a3bd; --line:#2b3d5b; --bg:#101a2c; --card:#17243a; --edge:#2d4062;
+    --built:#2fbf71; --built-bg:#12301f; --wip:#f0a020; --wip-bg:#3a2c0d; --plan:#7f8ea5; --plan-bg:#1c2536;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1800px;background:#0a101c;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);font-size:15px}
+  .head{display:flex;align-items:center;justify-content:space-between;padding:22px 34px 8px}
+  .brand{font-size:30px;font-weight:600;color:var(--blue);letter-spacing:.2px}
+  .brand small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+  .title{text-align:center}
+  .title h1{font-size:34px;color:var(--navy);font-weight:700}
+  .title p{font-size:19px;color:var(--blue);margin-top:4px;letter-spacing:.5px}
+  .tag{font-size:16px;color:var(--blue);text-align:right;line-height:1.3}
+  .legend{display:flex;gap:18px;justify-content:center;font-size:13.5px;color:var(--muted);padding:4px 0 10px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:13px;height:13px;border-radius:4px;display:inline-block}
+  .d-built{background:var(--built)} .d-wip{background:var(--wip)} .d-plan{background:var(--plan)}
+  .wrap{display:grid;grid-template-columns:1fr 372px;gap:18px;padding:0 30px 16px}
+  .layer{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 14px;margin-bottom:12px;position:relative}
+  .layer h2{font-size:18px;color:var(--navy);font-weight:700;margin-bottom:2px}
+  .layer h2 span{font-size:13px;color:var(--muted);font-weight:400;margin-left:6px}
+  .row{display:flex;gap:10px;margin-top:9px}
+  .card{flex:1;background:var(--card);border:1.5px solid var(--edge);border-top:5px solid var(--plan);border-radius:9px;padding:9px 11px;min-width:0;position:relative}
+  .card h3{font-size:15px;color:var(--navy);margin-bottom:2px;padding-right:2px}
+  .card p{font-size:12.5px;color:var(--muted);line-height:1.35}
+  .card ul{list-style:none;margin-top:5px}
+  .card li{font-size:12.3px;color:var(--ink);line-height:1.45;padding-left:11px;position:relative}
+  .card li:before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--plan)}
+  .card.built{border-top-color:var(--built);background:linear-gradient(var(--card) 55%,var(--built-bg))}
+  .card.wip{border-top-color:var(--wip);background:linear-gradient(var(--card) 55%,var(--wip-bg))}
+  .card.plan{border-top-color:var(--plan)}
+  .card.built li:before{background:var(--built)} .card.wip li:before{background:var(--wip)}
+  .chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.4px;border-radius:5px;padding:2px 6px;margin-left:5px;vertical-align:2px;color:#fff;background:var(--plan)}
+  .chip.b{background:var(--built)} .chip.w{background:var(--wip)}
+  .arrow{text-align:center;color:var(--blue);font-size:13px;font-weight:600;height:24px;line-height:24px;margin:-4px 0 4px}
+  .arrow:before,.arrow:after{content:"▼";font-size:11px;margin:0 8px}
+  .commander{background:linear-gradient(90deg,#0b4f9c,#1f86d8);color:#fff;border-radius:10px;padding:12px 18px;text-align:center;margin:10px auto 4px;width:62%;box-shadow:0 3px 8px rgba(11,79,156,.35)}
+  .commander h3{font-size:21px;letter-spacing:.3px}
+  .commander p{font-size:13px;opacity:.95;margin-top:2px}
+  .commander .chip{background:var(--wip);margin-left:8px}
+  .rules{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+  .rule{font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:3px 10px;color:var(--navy)}
+  .grp{flex:1;border:1.5px solid var(--line);border-radius:9px;background:var(--card);padding:8px 10px}
+  .grp h4{font-size:13.5px;color:var(--navy);margin-bottom:5px;padding-bottom:3px;border-bottom:2px solid var(--line)}
+  .items{display:flex;flex-wrap:wrap;gap:6px}
+  .it{font-size:12px;border:1.5px solid var(--edge);border-left:5px solid var(--plan);border-radius:6px;padding:3px 8px;background:var(--card);white-space:nowrap}
+  .it.b{border-left-color:var(--built);background:var(--built-bg)}
+  .it.w{border-left-color:var(--wip);background:var(--wip-bg)}
+  .it em{font-style:normal;font-size:10px;color:var(--muted);margin-left:4px}
+  .flow{display:flex;align-items:stretch;gap:0;margin-top:9px}
+  .step{flex:1;background:var(--card);border:1.5px solid var(--edge);border-top:5px solid var(--plan);border-radius:9px;padding:8px 9px;font-size:12.3px;line-height:1.35;position:relative}
+  .step b{display:block;font-size:13.5px;color:var(--navy);margin-bottom:2px}
+  .step.gate{border-top-color:#b3261e;background:var(--card)3f2}
+  .sep{width:22px;display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:700}
+  /* right column */
+  .side{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:14px 14px 8px}
+  .side h2{font-size:20px;color:var(--navy);margin-bottom:8px}
+  .st{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px;position:relative;padding-bottom:12px}
+  .st:not(:last-child):after{content:"";position:absolute;left:17px;top:38px;bottom:-1px;border-left:2px solid #2f4d78}
+  .num{flex:0 0 36px;height:36px;border-radius:50%;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;background:var(--blue)}
+  .st .t{background:#132038;border:1.5px solid var(--edge);border-radius:9px;padding:6px 9px;flex:1}
+  .st .t b{display:block;font-size:14px;color:var(--navy)}
+  .st .t span{font-size:12.2px;color:var(--muted);line-height:1.35;display:block}
+  .st .t i{font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:var(--plan);border-radius:5px;padding:1px 6px;float:right}
+  .st .t i.b{background:var(--built)} .st .t i.w{background:var(--wip)}
+  .n1{background:#0f6cbd}.n2{background:#12a3b4}.n3{background:#7b4fbf}.n4{background:#2f9e44}.n5{background:#e8780a}.n6{background:#d03a8a}.n7{background:#3b5bdb}
+  /* roadmap */
+  .road{margin:0 30px 14px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+  .road h2{font-size:18px;color:var(--navy);margin-bottom:8px}
+  .road h2 span{font-size:13px;color:var(--muted);font-weight:400;margin-left:6px}
+  .ph{display:flex;gap:8px}
+  .p{flex:1;background:var(--card);border:1.5px solid var(--edge);border-top:6px solid var(--plan);border-radius:9px;padding:7px 9px;font-size:12.2px;line-height:1.35}
+  .p b{display:block;font-size:14px;color:var(--navy)}
+  .p.done{border-top-color:var(--built);background:var(--built-bg)}
+  .p.now{border-top-color:var(--wip);background:var(--wip-bg)}
+  .p small{display:block;color:var(--muted);margin-top:3px;font-size:11.5px}
+  .foot{background:#060b14;border-top:1px solid var(--line);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:13px 34px;font-size:15px}
+  .foot b{font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="brand">Azure<small>South India · synthetic data only</small></div>
+  <div class="title">
+    <h1>Azure AI-Powered SRE Multi-Agent Platform</h1>
+    <p>Observe &nbsp;|&nbsp; Understand &nbsp;|&nbsp; Automate &nbsp;|&nbsp; Ensure Reliability &nbsp;·&nbsp; architecture v1</p>
+  </div>
+  <div class="tag">Spec first, built in phases.<br>Every claim cites its evidence.</div>
+</div>
+<div class="legend">
+  <span><i class="dot d-built"></i>Built and working</span>
+  <span><i class="dot d-wip"></i>In progress</span>
+  <span><i class="dot d-plan"></i>Planned (phase shown: P1 to P6)</span>
+  <span>Status on 13 December 2026 · P0 done, P1 under way</span>
+</div>
+
+<div class="wrap">
+<div>
+
+  <!-- CHANNELS -->
+  <div class="layer">
+    <h2>User channels <span>every channel goes through one front door (AD-1); no agent logic in a channel</span></h2>
+    <div class="row">
+      <div class="card plan"><h3>Command-line tool <span class="chip">P1</span></h3><p>Ask a question, read an investigation. Story 5.1</p></div>
+      <div class="card plan"><h3>Slack bot <span class="chip">P2</span></h3><p>Web Chat too; Teams-ready later (ADR 0003)</p></div>
+      <div class="card plan"><h3>Editor chat <span class="chip">P2</span></h3><p>Claude Code and Copilot Chat through a read-only MCP server (ADR 0004)</p></div>
+      <div class="card plan"><h3>Azure Monitor alerts <span class="chip">P3</span></h3><p>An alert starts an investigation by itself</p></div>
+      <div class="card plan"><h3>Grafana, M365 Copilot <span class="chip">P5</span></h3><p>Later channels; Copilot needs a licence</p></div>
+    </div>
+  </div>
+  <div class="arrow">Questions · Alerts · Investigations</div>
+
+  <!-- API -->
+  <div class="layer" style="padding-bottom:10px">
+    <h2>Platform API <span class="chip">P1</span><span>Entra ID sign-in · creates the trace ID · audit trail · token budget per investigation · only summaries and links leave the platform (AD-10)</span></h2>
+  </div>
+  <div class="arrow">Task + trace ID</div>
+
+  <!-- FOUNDRY / AGENTS -->
+  <div class="layer">
+    <h2>Agent layer <span>Microsoft Agent Framework (Python 3.12) · Azure AI Foundry · GPT-5 family in South India (ADR 0007, 0010)</span></h2>
+    <div class="commander">
+      <h3>ARJUN · Commander agent <span class="chip">IN PROGRESS · story 2.1</span></h3>
+      <p>Plan · Delegate (at most 3 asks) · Combine · Cite · Say what is missing · Stop at the token limit</p>
+    </div>
+    <div class="rules">
+      <span class="rule">Only Arjun calls specialists (AD-2)</span>
+      <span class="rule">One contract: statement + citations + confidence (AD-3)</span>
+      <span class="rule">No claim without a citation (AD-4)</span>
+      <span class="rule">Outside text is data, never orders (AD-9)</span>
+      <span class="rule">In-process now, A2A from P3</span>
+    </div>
+    <div class="arrow" style="margin-top:6px">Delegate · read-only until P4</div>
+    <div class="row" style="margin-top:0">
+      <div class="card built"><h3>Sanjaya <span class="chip b">BUILT</span></h3><p>Observability</p>
+        <ul><li>Read-only KQL on Log Analytics and App Insights</li><li>Guarded: listed tables, one statement, 24 h, 200 rows</li><li>Shows the exact query it ran</li><li>Eval 5, 7, 6, 6 of 8 (about 79%)</li></ul></div>
+      <div class="card plan"><h3>Vyasa <span class="chip">P2</span></h3><p>Knowledge</p>
+        <ul><li>Runbooks and past root-cause reports</li><li>Azure AI Search</li><li>Returns passages with a source link</li></ul></div>
+      <div class="card plan"><h3>Bheem <span class="chip">P3</span></h3><p>Incident response</p>
+        <ul><li>Alert to draft report</li><li>ServiceNow record, PagerDuty page, Slack summary</li><li>Proposes fixes; never runs them</li></ul></div>
+      <div class="card plan"><h3>Vishwakarma <span class="chip">P3</span></h3><p>Cloud platform</p>
+        <ul><li>Azure Resource Graph, read-only</li><li>Affected resources, health, recent changes</li></ul></div>
+      <div class="card plan"><h3>Dhruv <span class="chip">P5</span></h3><p>Reliability</p>
+        <ul><li>SLOs and error budgets from /slo</li><li>Risky-deployment warnings</li></ul></div>
+      <div class="card plan"><h3>Kavach <span class="chip">P5</span></h3><p>Security</p>
+        <ul><li>Posture and identity changes, read-only</li></ul></div>
+      <div class="card plan"><h3>Kuber <span class="chip">P5</span></h3><p>Cost</p>
+        <ul><li>Anomalies, idle resources, rightsizing</li></ul></div>
+    </div>
+  </div>
+  <div class="arrow">Use tools · query data</div>
+
+  <!-- TOOLS -->
+  <div class="layer">
+    <h2>Tools <span>MCP-shaped, read-only until P4 (ADR 0008). A tool used by one agent starts as a plain function with the same input and output.</span></h2>
+    <div class="row">
+      <div class="card built"><h3>Telemetry query tool <span class="chip b">BUILT</span></h3><p>Guard plus Log Analytics client; the first tool</p></div>
+      <div class="card plan"><h3>Runbook search <span class="chip">P2</span></h3><p>AI Search over /runbooks and /postmortems</p></div>
+      <div class="card plan"><h3>MCP server <span class="chip">P2</span></h3><p>ask_sre, get_incident, get_slo_status. Nothing on it can change anything</p></div>
+      <div class="card plan"><h3>Resource Graph, ServiceNow, PagerDuty <span class="chip">P3</span></h3><p>Read tools, then record and page</p></div>
+      <div class="card plan"><h3>Remediation actions <span class="chip">P4</span></h3><p>Restart, scale, roll back, behind the approval gate</p></div>
+    </div>
+  </div>
+  <div class="arrow">Data and platform</div>
+
+  <!-- DATA / PLATFORM -->
+  <div class="layer">
+    <h2>Data and platform <span>Container Apps (scale to zero) · Cosmos DB serverless · Key Vault · identities, not keys (AD-8)</span></h2>
+    <div class="row">
+      <div class="grp"><h4>Observability stack</h4><div class="items">
+        <span class="it b">Application Insights</span><span class="it b">Log Analytics<em>cap 0.15 GB/day</em></span><span class="it b">OpenTelemetry traces<em>2.1 adds one trace ID</em></span><span class="it">Grafana<em>P5</em></span></div></div>
+      <div class="grp"><h4>Pilot app (the thing we investigate)</h4><div class="items">
+        <span class="it b">shop-web</span><span class="it b">shop-orders</span><span class="it b">5 injectable faults</span><span class="it b">answer key</span></div></div>
+      <div class="grp"><h4>Platform</h4><div class="items">
+        <span class="it b">Container Apps env</span><span class="it b">GPT-5.4-mini<em>10K tokens/min</em></span><span class="it b">Key Vault</span><span class="it b">Agent identities</span><span class="it">Cosmos DB<em>P1 to P3</em></span><span class="it">AI Search<em>P2</em></span></div></div>
+    </div>
+    <div class="row">
+      <div class="grp"><h4>Security and governance</h4><div class="items">
+        <span class="it b">Entra ID</span><span class="it b">Least-privilege roles</span><span class="it b">Budget alert INR 2200</span><span class="it b">Secret scanning</span><span class="it b">Log redaction</span></div></div>
+      <div class="grp"><h4>External systems</h4><div class="items">
+        <span class="it">Slack<em>P2</em></span><span class="it">PagerDuty<em>P3</em></span><span class="it">ServiceNow<em>P3</em></span><span class="it">GitHub<em>runbooks</em></span></div></div>
+      <div class="grp"><h4>Delivery</h4><div class="items">
+        <span class="it b">Terraform</span><span class="it b">GitHub Actions + OIDC</span><span class="it b">Images in GHCR</span><span class="it b">dev env</span><span class="it">test<em>P3</em></span><span class="it">prod<em>P6</em></span></div></div>
+    </div>
+  </div>
+  <div class="arrow" style="color:#ff7b72">From P4 only · nothing runs without a human</div>
+
+  <!-- AUTOMATION -->
+  <div class="layer" style="background:var(--card)8f7;border-color:#efc3bf">
+    <h2>Guarded automation <span class="chip">P4</span><span>approval model, ADR 0012: every fix needs a recorded approval; nothing runs on its own</span></h2>
+    <div class="flow">
+      <div class="step"><b>Proposal</b>What will change, why, how to undo it. Tier 1: one resource in dev or test. Tier 2: rollback, prod or several resources.</div>
+      <div class="sep">▶</div>
+      <div class="step gate"><b>Human approval</b>Signed-in person only, never an agent. One exact proposal, 30-minute expiry. Tier 2 adds a 5-minute wait you can cancel.</div>
+      <div class="sep">▶</div>
+      <div class="step"><b>Remediation service</b>Re-checks the approval, the kill switch and the limits itself. Restart, scale or roll back.</div>
+      <div class="sep">▶</div>
+      <div class="step"><b>Verify</b>Check the service recovered and the SLO. Roll back if not.</div>
+      <div class="sep">▶</div>
+      <div class="step"><b>Audit and close</b>Who approved what, when, and the result. Update the record, notify Slack.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- RIGHT COLUMN -->
+<div class="side">
+  <h2>End-to-end flow</h2>
+  <div class="st"><div class="num n1">1</div><div class="t"><i>P1</i><b>Question or alert</b><span>CLI now; Slack and editor chat in P2; alerts in P3</span></div></div>
+  <div class="st"><div class="num n2">2</div><div class="t"><i>P1</i><b>Platform API</b><span>Signs the user in, creates one trace ID, sets the token budget</span></div></div>
+  <div class="st"><div class="num n3">3</div><div class="t"><i class="w">NOW</i><b>Arjun plans and delegates</b><span>Chooses a specialist, asks at most 3 times, treats replies as data</span></div></div>
+  <div class="st"><div class="num n4">4</div><div class="t"><i class="b">BUILT</i><b>Specialists investigate</b><span>Sanjaya runs guarded read-only queries; Vyasa joins in P2</span></div></div>
+  <div class="st"><div class="num n5">5</div><div class="t"><i class="w">NOW</i><b>Cited answer</b><span>Findings with queries behind them. Gaps and disagreements are stated, never guessed</span></div></div>
+  <div class="st"><div class="num n6">6</div><div class="t"><i>P3</i><b>Record and page</b><span>Draft root-cause report, PagerDuty, Slack summary</span></div></div>
+  <div class="st"><div class="num n7">7</div><div class="t"><i>P4</i><b>Approve, fix, verify</b><span>Human approval, guarded action, recovery check, audit trail</span></div></div>
+  <h2 style="margin-top:6px;font-size:16px">Measured, not assumed</h2>
+  <div class="t" style="background:#132038;border:1.5px solid var(--edge);border-radius:9px;padding:7px 10px;font-size:12.3px;line-height:1.45;color:var(--ink)">
+    Scored evals with plain-code graders and injected faults as the answer key. Injection attacks are in the set. The CI gate at 20+ questions and 80% comes with story 12.1.
+  </div>
+</div>
+</div>
+
+<div class="road">
+  <h2>Implementation plan <span>what each phase delivers and the test that proves it</span></h2>
+  <div class="ph">
+    <div class="p done"><b>P0 · Foundations</b>Specs signed off, budget alert, dev environment from the pipeline<small>Done 12 Dec</small></div>
+    <div class="p now"><b>P1 · Read-only investigator</b>Pilot app and faults (done), Sanjaya (built), Arjun, API and CLI, evals<small>Under way · exit: cited answer to "why is X slow?", 20+ questions at 80%</small></div>
+    <div class="p"><b>P2 · Knowledge and chat</b>Vyasa, Slack bot, MCP server<small>Exit: cited runbook answers in Slack and the editor, one trace ID</small></div>
+    <div class="p"><b>P3 · Incident loop</b>Bheem, Vishwakarma, ServiceNow, PagerDuty, A2A<small>Exit: an alert makes a draft report, a page and a Slack message</small></div>
+    <div class="p"><b>P4 · Guarded automation</b>Approval, remediation, kill switch, game day<small>Exit: full loop in test with audit trail and a tested rollback</small></div>
+    <div class="p"><b>P5 · Breadth</b>Dhruv, Kavach, Kuber, Grafana<small>Exit: all seven specialists pass their evals in test</small></div>
+    <div class="p"><b>P6 · Production</b>Hardening, go-live checklist, pilot in prod<small>Exit: checklist signed, pilot in use</small></div>
+  </div>
+</div>
+
+<div class="foot">
+  <div><b>Secure</b> &nbsp;|&nbsp; Governed &nbsp;|&nbsp; Cheap by design &nbsp;|&nbsp; Spec first</div>
+  <div><b>Built on Microsoft Azure</b> · South India · Terraform · Python 3.12</div>
+  <div>From insight to impact: AI agents that cite their evidence</div>
+</div>
+
+</body>
+</html>
