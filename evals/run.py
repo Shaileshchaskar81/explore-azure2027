@@ -54,16 +54,21 @@ def main() -> int:
         raise SystemExit(f"Fill in the time window for: {', '.join(todo)}")
     cfg = settings()
     client, real_backend = make_client(cfg), make_backend()
-    passed = tokens_in = tokens_out = 0
-    for case in cases:
-        result = asyncio.run(run_case(case, question, client, cfg, real_backend))
-        g = grade(case, result)
-        passed += g.passed
-        tokens_in += result.input_tokens
-        tokens_out += result.output_tokens
-        print(f"{'PASS' if g.passed else 'FAIL'}  {g.case_id:<26} {g.reason}")
-    print(f"\n{passed} of {len(cases)} passed. Tokens: {tokens_in} in, {tokens_out} out.")
-    return 0 if passed == len(cases) else 1
+
+    async def run_all() -> int:
+        # One event loop for every case, because the model client is shared.
+        passed = tokens_in = tokens_out = 0
+        for case in cases:
+            result = await run_case(case, question, client, cfg, real_backend)
+            g = grade(case, result)
+            passed += g.passed
+            tokens_in += result.input_tokens
+            tokens_out += result.output_tokens
+            print(f"{'PASS' if g.passed else 'FAIL'}  {g.case_id:<26} {g.reason}", flush=True)
+        print(f"\n{passed} of {len(cases)} passed. Tokens: {tokens_in} in, {tokens_out} out.")
+        return 0 if passed == len(cases) else 1
+
+    return asyncio.run(run_all())
 
 
 if __name__ == "__main__":

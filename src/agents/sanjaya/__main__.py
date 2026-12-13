@@ -20,6 +20,8 @@ def main() -> None:
     parser.add_argument("--json", action="store_true", help="print the full result as JSON")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    for noisy in ("azure", "httpx", "openai", "agent_framework"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
     cfg = settings()
     end = datetime.fromisoformat(args.end) if args.end else None
     start_text, end_text = default_window(args.minutes, end or datetime.now(UTC))

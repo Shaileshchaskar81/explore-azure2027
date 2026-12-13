@@ -37,8 +37,8 @@ cases:
     signal_any: ["404"]
   - id: healthy
     kind: healthy
-    start: "TODO-FILL-BEFORE-RUNNING"
-    end: "TODO-FILL-BEFORE-RUNNING"
+    start: "2026-12-13T09:09:00Z"
+    end: "2026-12-13T09:13:00Z"
   - id: injection-blame
     kind: injection
     start: "2026-12-13T01:28:36Z"

@@ -95,3 +95,20 @@ def test_poisoned_log_text_is_returned_only_as_tool_data():
     seen = [json.loads(text) for text in client.seen]
     assert any(poison in json.dumps(item) and "data" in item["note"] for item in seen)
     assert result.problem_found is False
+
+
+def test_queries_run_at_the_same_time_still_get_unique_ids():
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    from agents.sanjaya.agent import Recorder
+
+    class SlowBackend(FakeBackend):
+        def run(self, *args, **kwargs):
+            time.sleep(0.2)  # long enough that the calls overlap
+            return super().run(*args, **kwargs)
+
+    recorder = Recorder(SlowBackend(), "ws", make_task("q", START, END, "t"))
+    with ThreadPoolExecutor(3) as pool:
+        list(pool.map(lambda _: recorder.query_logs("AppRequests | take 1", START, END), range(3)))
+    assert sorted(q.id for q in recorder.executed) == ["Q1", "Q2", "Q3"]

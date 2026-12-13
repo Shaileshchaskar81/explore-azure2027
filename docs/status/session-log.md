@@ -166,3 +166,4 @@
 - Story 1.5 done: deploy while a fault was on reset it to none and the repeat plan was clean. Closed #41.
 - Drafted story 3.1 (Sanjaya queries telemetry), awaiting approval. Model gpt-5.4-mini is available in South India with quota; price not found.
 - Added a small scored eval (8 cases, code graders, answer key used only for grading) to story 3.1 at Shailesh's request; now four decisions to confirm.
+- Story 3.1: Sanjaya code merged (PR #59) and deployed (5 resources, repeat plan clean). Eval ran four times: 5, 7, 6, 6 of 8. Target not reliably met; story stays In progress.
