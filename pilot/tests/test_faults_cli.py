@@ -88,3 +88,4 @@ def test_the_answer_key_matches_the_command():
     for item in key:
         for field in ("users_see", "root_cause", "evidence"):
             assert item[field], f"{item['id']} has no {field}"
+        assert item["grading"]["signal_any"], f"{item['id']} has no grading signals"
