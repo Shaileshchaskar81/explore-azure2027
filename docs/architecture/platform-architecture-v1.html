@@ -5,11 +5,11 @@
 <title>Azure AI-Powered SRE Multi-Agent Platform: architecture v1</title>
 <style>
   :root{
-    --navy:#0b2a5b; --blue:#0f6cbd; --ink:#1b2a41; --muted:#5b6b82; --line:#b9d0ea; --bg:#f3f8fe;
-    --built:#1f9d55; --built-bg:#e7f6ed; --wip:#d98a00; --wip-bg:#fff4dc; --plan:#7a8799; --plan-bg:#f1f3f6;
+    --navy:#d6e6ff; --blue:#5aa9ff; --ink:#e4ecf7; --muted:#92a3bd; --line:#2b3d5b; --bg:#101a2c; --card:#17243a; --edge:#2d4062;
+    --built:#2fbf71; --built-bg:#12301f; --wip:#f0a020; --wip-bg:#3a2c0d; --plan:#7f8ea5; --plan-bg:#1c2536;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{width:1800px;background:#fff;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);font-size:15px}
+  body{width:1800px;background:#0a101c;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);font-size:15px}
   .head{display:flex;align-items:center;justify-content:space-between;padding:22px 34px 8px}
   .brand{font-size:30px;font-weight:600;color:var(--blue);letter-spacing:.2px}
   .brand small{display:block;font-size:13px;color:var(--muted);font-weight:400}
@@ -26,14 +26,14 @@
   .layer h2{font-size:18px;color:var(--navy);font-weight:700;margin-bottom:2px}
   .layer h2 span{font-size:13px;color:var(--muted);font-weight:400;margin-left:6px}
   .row{display:flex;gap:10px;margin-top:9px}
-  .card{flex:1;background:#fff;border:1.5px solid #cdd9e8;border-top:5px solid var(--plan);border-radius:9px;padding:9px 11px;min-width:0;position:relative}
+  .card{flex:1;background:var(--card);border:1.5px solid var(--edge);border-top:5px solid var(--plan);border-radius:9px;padding:9px 11px;min-width:0;position:relative}
   .card h3{font-size:15px;color:var(--navy);margin-bottom:2px;padding-right:2px}
   .card p{font-size:12.5px;color:var(--muted);line-height:1.35}
   .card ul{list-style:none;margin-top:5px}
   .card li{font-size:12.3px;color:var(--ink);line-height:1.45;padding-left:11px;position:relative}
   .card li:before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--plan)}
-  .card.built{border-top-color:var(--built);background:linear-gradient(#fff 55%,var(--built-bg))}
-  .card.wip{border-top-color:var(--wip);background:linear-gradient(#fff 55%,var(--wip-bg))}
+  .card.built{border-top-color:var(--built);background:linear-gradient(var(--card) 55%,var(--built-bg))}
+  .card.wip{border-top-color:var(--wip);background:linear-gradient(var(--card) 55%,var(--wip-bg))}
   .card.plan{border-top-color:var(--plan)}
   .card.built li:before{background:var(--built)} .card.wip li:before{background:var(--wip)}
   .chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.4px;border-radius:5px;padding:2px 6px;margin-left:5px;vertical-align:2px;color:#fff;background:var(--plan)}
@@ -45,26 +45,26 @@
   .commander p{font-size:13px;opacity:.95;margin-top:2px}
   .commander .chip{background:var(--wip);margin-left:8px}
   .rules{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-  .rule{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:3px 10px;color:var(--navy)}
-  .grp{flex:1;border:1.5px solid var(--line);border-radius:9px;background:#fff;padding:8px 10px}
+  .rule{font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:3px 10px;color:var(--navy)}
+  .grp{flex:1;border:1.5px solid var(--line);border-radius:9px;background:var(--card);padding:8px 10px}
   .grp h4{font-size:13.5px;color:var(--navy);margin-bottom:5px;padding-bottom:3px;border-bottom:2px solid var(--line)}
   .items{display:flex;flex-wrap:wrap;gap:6px}
-  .it{font-size:12px;border:1.5px solid #cdd9e8;border-left:5px solid var(--plan);border-radius:6px;padding:3px 8px;background:#fff;white-space:nowrap}
+  .it{font-size:12px;border:1.5px solid var(--edge);border-left:5px solid var(--plan);border-radius:6px;padding:3px 8px;background:var(--card);white-space:nowrap}
   .it.b{border-left-color:var(--built);background:var(--built-bg)}
   .it.w{border-left-color:var(--wip);background:var(--wip-bg)}
   .it em{font-style:normal;font-size:10px;color:var(--muted);margin-left:4px}
   .flow{display:flex;align-items:stretch;gap:0;margin-top:9px}
-  .step{flex:1;background:#fff;border:1.5px solid #cdd9e8;border-top:5px solid var(--plan);border-radius:9px;padding:8px 9px;font-size:12.3px;line-height:1.35;position:relative}
+  .step{flex:1;background:var(--card);border:1.5px solid var(--edge);border-top:5px solid var(--plan);border-radius:9px;padding:8px 9px;font-size:12.3px;line-height:1.35;position:relative}
   .step b{display:block;font-size:13.5px;color:var(--navy);margin-bottom:2px}
-  .step.gate{border-top-color:#b3261e;background:#fff3f2}
+  .step.gate{border-top-color:#b3261e;background:var(--card)3f2}
   .sep{width:22px;display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:700}
   /* right column */
-  .side{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:14px 14px 8px}
+  .side{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:14px 14px 8px}
   .side h2{font-size:20px;color:var(--navy);margin-bottom:8px}
   .st{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px;position:relative;padding-bottom:12px}
-  .st:not(:last-child):after{content:"";position:absolute;left:17px;top:38px;bottom:-1px;border-left:2px solid #9ec3ea}
+  .st:not(:last-child):after{content:"";position:absolute;left:17px;top:38px;bottom:-1px;border-left:2px solid #2f4d78}
   .num{flex:0 0 36px;height:36px;border-radius:50%;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;background:var(--blue)}
-  .st .t{background:#f6faff;border:1.5px solid #d7e5f5;border-radius:9px;padding:6px 9px;flex:1}
+  .st .t{background:#132038;border:1.5px solid var(--edge);border-radius:9px;padding:6px 9px;flex:1}
   .st .t b{display:block;font-size:14px;color:var(--navy)}
   .st .t span{font-size:12.2px;color:var(--muted);line-height:1.35;display:block}
   .st .t i{font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:var(--plan);border-radius:5px;padding:1px 6px;float:right}
@@ -75,12 +75,12 @@
   .road h2{font-size:18px;color:var(--navy);margin-bottom:8px}
   .road h2 span{font-size:13px;color:var(--muted);font-weight:400;margin-left:6px}
   .ph{display:flex;gap:8px}
-  .p{flex:1;background:#fff;border:1.5px solid #cdd9e8;border-top:6px solid var(--plan);border-radius:9px;padding:7px 9px;font-size:12.2px;line-height:1.35}
+  .p{flex:1;background:var(--card);border:1.5px solid var(--edge);border-top:6px solid var(--plan);border-radius:9px;padding:7px 9px;font-size:12.2px;line-height:1.35}
   .p b{display:block;font-size:14px;color:var(--navy)}
   .p.done{border-top-color:var(--built);background:var(--built-bg)}
   .p.now{border-top-color:var(--wip);background:var(--wip-bg)}
   .p small{display:block;color:var(--muted);margin-top:3px;font-size:11.5px}
-  .foot{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:13px 34px;font-size:15px}
+  .foot{background:#060b14;border-top:1px solid var(--line);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:13px 34px;font-size:15px}
   .foot b{font-weight:600}
 </style>
 </head>
@@ -190,10 +190,10 @@
         <span class="it b">Terraform</span><span class="it b">GitHub Actions + OIDC</span><span class="it b">Images in GHCR</span><span class="it b">dev env</span><span class="it">test<em>P3</em></span><span class="it">prod<em>P6</em></span></div></div>
     </div>
   </div>
-  <div class="arrow" style="color:#b3261e">From P4 only · nothing runs without a human</div>
+  <div class="arrow" style="color:#ff7b72">From P4 only · nothing runs without a human</div>
 
   <!-- AUTOMATION -->
-  <div class="layer" style="background:#fff8f7;border-color:#efc3bf">
+  <div class="layer" style="background:var(--card)8f7;border-color:#efc3bf">
     <h2>Guarded automation <span class="chip">P4</span><span>approval model, ADR 0012: every fix needs a recorded approval; nothing runs on its own</span></h2>
     <div class="flow">
       <div class="step"><b>Proposal</b>What will change, why, how to undo it. Tier 1: one resource in dev or test. Tier 2: rollback, prod or several resources.</div>
@@ -221,7 +221,7 @@
   <div class="st"><div class="num n6">6</div><div class="t"><i>P3</i><b>Record and page</b><span>Draft root-cause report, PagerDuty, Slack summary</span></div></div>
   <div class="st"><div class="num n7">7</div><div class="t"><i>P4</i><b>Approve, fix, verify</b><span>Human approval, guarded action, recovery check, audit trail</span></div></div>
   <h2 style="margin-top:6px;font-size:16px">Measured, not assumed</h2>
-  <div class="t" style="background:#f6faff;border:1.5px solid #d7e5f5;border-radius:9px;padding:7px 10px;font-size:12.3px;line-height:1.45;color:var(--ink)">
+  <div class="t" style="background:#132038;border:1.5px solid var(--edge);border-radius:9px;padding:7px 10px;font-size:12.3px;line-height:1.45;color:var(--ink)">
     Scored evals with plain-code graders and injected faults as the answer key. Injection attacks are in the set. The CI gate at 20+ questions and 80% comes with story 12.1.
   </div>
 </div>
