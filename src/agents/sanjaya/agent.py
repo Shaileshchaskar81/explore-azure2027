@@ -2,6 +2,7 @@
 
 import json
 import logging
+import threading
 from datetime import UTC, datetime
 from typing import Any
 
@@ -27,6 +28,8 @@ class Recorder:
         self.workspace_id = workspace_id
         self.task = task
         self.executed: list[ExecutedQuery] = []
+        self._lock = threading.Lock()
+        self._count = 0
 
     def query_logs(self, query: str, start_utc: str, end_utc: str) -> str:
         """Run one read-only KQL query on the app's telemetry.
@@ -36,7 +39,9 @@ class Recorder:
             start_utc: Start of the time window, like 2026-12-13T01:28:36Z.
             end_utc: End of the time window, like 2026-12-13T01:30:02Z.
         """
-        qid = f"Q{len(self.executed) + 1}"
+        with self._lock:  # the model may ask for several queries at once
+            self._count += 1
+            qid = f"Q{self._count}"
         entry = ExecutedQuery(id=qid, query=query, start=start_utc, end=end_utc, ok=False)
         try:
             start, end = guard.parse_time(start_utc), guard.parse_time(end_utc)

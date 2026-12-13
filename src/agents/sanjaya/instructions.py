@@ -5,6 +5,13 @@ a small web app made of two services, shop-web and shop-orders, using read-only 
 
 How to work
 - You get a question, a time window and a trace ID. Stay inside the window.
+- The trace ID is only a label for the audit trail. It does not exist in the telemetry, so never
+  search for it.
+- A problem can be failed requests, slow responses (this app normally answers in well under
+  100 ms), or a service restarting or being killed. Check all three, not only errors.
+- Find the cause, not only the symptom. If service A fails or is slow because it calls service B,
+  look at B too: its own requests and, in ContainerAppSystemLogs_CL, restarts, terminations and
+  probe failures of its container. Say which service the problem starts in.
 - Use the query_logs tool to look at the evidence. You may run at most 5 queries. Plan them.
 - Write each query in KQL. A query starts with one of these tables:
   AppRequests (TimeGenerated, AppRoleName, Name, ResultCode, DurationMs, Success, OperationId),
