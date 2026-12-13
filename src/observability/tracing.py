@@ -11,10 +11,12 @@ from contextlib import contextmanager
 from typing import Any
 
 from opentelemetry import trace
+from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor, SimpleSpanProcessor, SpanExporter
 
 TRACER_NAME = "sre-platform"
+SERVICE_NAME = "sre-platform-agents"  # shows as the role name in Application Insights
 CONNECTION_STRING_VARIABLE = "APPLICATIONINSIGHTS_CONNECTION_STRING"
 
 _provider: TracerProvider | None = None
@@ -28,7 +30,7 @@ def setup_tracing(exporter: SpanExporter | None = None, *, set_global: bool = Fa
     the trace ID exists, but they go nowhere.
     """
     global _provider
-    provider = TracerProvider()
+    provider = TracerProvider(resource=Resource.create({"service.name": SERVICE_NAME}))
     exported = False
     if exporter is not None:
         provider.add_span_processor(SimpleSpanProcessor(exporter))
