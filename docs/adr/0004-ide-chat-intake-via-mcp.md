@@ -1,11 +1,11 @@
 # ADR 0004: IDE chat intake through the platform's MCP server
 
-- **Status:** Proposed (decision made by Shailesh on 2026-11-29; this document still needs his sign-off)
+- **Status:** Accepted
 - **Date:** 2026-11-29
 - **Decision:** D12 (IDE chat intake channel; part of E5)
 - **Deciders:** Shailesh Chaskar (product owner)
-- **Sign-off:** pending, issue [#8](https://github.com/Shaileshchaskar81/explore-azure2027/issues/8)
-- **Signed off by / on:** not yet signed off
+- **Sign-off:** signed off, issue [#8](https://github.com/Shaileshchaskar81/explore-azure2027/issues/8)
+- **Signed off by / on:** Shailesh Chaskar, 2026-12-09
 
 ## Context
 

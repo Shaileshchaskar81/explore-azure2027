@@ -1,7 +1,7 @@
 project: azure-sre-multi-agent-platform
 updated: 2026-12-12
 current_phase: P1
-overall_health: green          # P0 gate passed 2026-12-12; open: ADR 0003 and 0004 unsigned (needed before P2)
+overall_health: green          # P0 gate passed 2026-12-12; all 12 sign-offs done
 phases:
   - id: P0
     name: Foundations
@@ -100,7 +100,7 @@ epics:
       - { id: "1.3", title: "dev environment deployed from the pipeline", issue: 15, status: done, owner: "Shailesh Chaskar", evidence: "bootstrap 9 added; pipeline deploy 7 added, repeat 0 changes, destroy 7, rebuild 7 (2026-12-12)" }
       - { id: "1.4", title: "Pilot app on Container Apps with telemetry", issue: 40, status: done, owner: "Shailesh Chaskar", evidence: "deploy 4 added, repeat clean, one trace across both services, scale to 0, destroy 11 and rebuild 11 (2026-12-13)" }
       - { id: "1.5", title: "Fault injection, five faults", issue: 41, status: done, owner: "Shailesh Chaskar", evidence: "five faults tested, each visible in telemetry; deploy resets a fault, repeat plan clean (2026-12-13)" }
-  - { id: E2,  title: "Agent runtime: AI Foundry, Commander orchestration, agent-to-agent protocol", phase: P1, status: not_started, stories: [{ id: "2.1", title: "Arjun plans, delegates and cites", issue: 43, status: drafted }] }
+  - { id: E2,  title: "Agent runtime: AI Foundry, Commander orchestration, agent-to-agent protocol", phase: P1, status: not_started, stories: [{ id: "2.1", title: "Arjun plans, delegates and cites", issue: 43, status: in_progress }] }
   - { id: E3,  title: "Observability Agent", phase: P1, status: not_started, stories: [{ id: "3.1", title: "Sanjaya queries telemetry", issue: 42, status: in_progress }] }
   - { id: E4,  title: "Knowledge/RAG Agent and ingestion pipeline", phase: P2, status: not_started, stories: [] }
   - { id: E5,  title: "Channels: API/CLI, ChatOps bot (Azure Bot Service: Slack first, Web Chat fallback, Teams-ready), IDE chat via platform MCP server (Copilot Chat, Claude Code), PagerDuty, ServiceNow, Grafana, Copilot M365, Portal", phase: "P1-P5", status: not_started, stories: [{ id: "5.1", title: "API and CLI", issue: 44, status: backlog }] }
@@ -153,8 +153,8 @@ signoffs:                       # SDD sign-off queue (priority order); see promp
   - { order: 3, doc: docs/adr/0001-kuber-cost-governance-placement.md, issue: 4, status: signed_off, on: 2026-12-02 }
   - { order: 4, doc: docs/brief.md, issue: 5, status: signed_off, on: 2026-12-02 }
   - { order: 5, doc: prompts/kuber-cost-governance-v2.prompt.md, issue: 6, status: signed_off, on: 2026-12-02 }
-  - { order: 6, doc: docs/adr/0003-paging-and-chatops-channels.md, issue: 7, status: pending }
-  - { order: 7, doc: docs/adr/0004-ide-chat-intake-via-mcp.md, issue: 8, status: pending }
+  - { order: 6, doc: docs/adr/0003-paging-and-chatops-channels.md, issue: 7, status: signed_off, on: 2026-12-09 }
+  - { order: 7, doc: docs/adr/0004-ide-chat-intake-via-mcp.md, issue: 8, status: signed_off, on: 2026-12-09 }
   - { order: 8, doc: docs/adr/0005-iac-terraform.md, issue: 23, status: signed_off, on: 2026-12-10 }
   - { order: 9, doc: docs/adr/0006-language-python.md, issue: 24, status: signed_off, on: 2026-12-10 }
   - { order: 10, doc: docs/prd.md, issue: 27, status: signed_off, on: 2026-12-10 }
@@ -166,7 +166,6 @@ github:
   p0_issues: "#2-#16 (7 sign-offs, R8 decision #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16)"
   project_board: "SRE Capstone (project 2) https://github.com/users/Shaileshchaskar81/projects/2: fields Status, Phase, Epic, Work type, Agent, Priority; 15 P0 items; views to be added in the UI"
 next_actions:
-  - "Shailesh: approve story 2.1 (Arjun) and its four decisions (#43)"
+  - "Build story 2.1 (Arjun): approved 2026-12-13 with its four decisions as written (#43)"
   - "Story 3.1 stays In progress: eval 5, 7, 6, 6 of 8 (about 79%), no live fault run yet, cost in rupees not worked out"
-  - "Shailesh: sign off ADR 0003 (#7) and ADR 0004 (#8) before P2"
   - "Close #9 once the PRD (NFR-6: synthetic data, summaries only) is signed off"
