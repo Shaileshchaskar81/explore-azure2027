@@ -8,6 +8,8 @@ dependencies = [
     "agent-framework-openai==1.18.2",
     "azure-identity>=1.19",
     "azure-monitor-query>=2.0.0",
+    "azure-monitor-opentelemetry-exporter==1.0.0b61",
+    "opentelemetry-sdk~=1.45.2",
     "pyyaml>=6",
 ]
 

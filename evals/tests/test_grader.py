@@ -1,4 +1,5 @@
-from agents.sanjaya.contract import Citation, ExecutedQuery, Finding, SanjayaResult
+from agents.contract import Citation, Finding
+from agents.sanjaya.contract import ExecutedQuery, SanjayaResult
 from evals.grader import grade
 
 SLOW = {

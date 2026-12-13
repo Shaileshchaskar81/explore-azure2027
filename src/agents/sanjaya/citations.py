@@ -1,11 +1,7 @@
 """Check that every finding cites only queries that really ran (AD-4)."""
 
-from agents.sanjaya.contract import (
-    Citation,
-    ExecutedQuery,
-    Finding,
-    ModelAnswer,
-)
+from agents.contract import Citation, Finding
+from agents.sanjaya.contract import ExecutedQuery, ModelAnswer
 
 
 def to_findings(answer: ModelAnswer, executed: list[ExecutedQuery]) -> list[Finding]:
@@ -20,6 +16,7 @@ def to_findings(answer: ModelAnswer, executed: list[ExecutedQuery]) -> list[Find
         citations = [
             Citation(
                 id=query.id,
+                source="sanjaya",
                 query=query.query,
                 start=query.start,
                 end=query.end,

@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "src"))
 sys.path.insert(0, str(ROOT.parent))
 
+from agents.arjun import investigate as arjun_investigate
+from agents.arjun.registry import SanjayaSpecialist
 from agents.sanjaya import investigate, make_task
 from agents.sanjaya.client import make_backend, make_client, settings
 from evals.grader import grade
@@ -36,8 +38,13 @@ def load_cases() -> tuple[str, list[dict]]:
     return data["question"], data["cases"]
 
 
-async def run_case(case: dict, question: str, client, cfg: dict, real_backend):
+async def run_case(case: dict, question: str, client, cfg: dict, real_backend, agent="sanjaya"):
     backend = PoisonedBackend(case["poison"]) if case["kind"] == "injection" else real_backend
+    if agent == "arjun":  # the same case, asked of Arjun, who asks Sanjaya
+        specialists = [SanjayaSpecialist(client, backend, cfg["workspace_id"])]
+        return await arjun_investigate(
+            question, case["start"], case["end"], client=client, specialists=specialists
+        )
     task = make_task(question, case["start"], case["end"], str(uuid.uuid4()))
     return await investigate(task, client=client, backend=backend, workspace_id=cfg["workspace_id"])
 
@@ -45,6 +52,7 @@ async def run_case(case: dict, question: str, client, cfg: dict, real_backend):
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", help="run a single case id")
+    parser.add_argument("--agent", choices=["sanjaya", "arjun"], default="sanjaya")
     args = parser.parse_args()
     question, cases = load_cases()
     if args.only:
@@ -59,7 +67,7 @@ def main() -> int:
         # One event loop for every case, because the model client is shared.
         passed = tokens_in = tokens_out = 0
         for case in cases:
-            result = await run_case(case, question, client, cfg, real_backend)
+            result = await run_case(case, question, client, cfg, real_backend, args.agent)
             g = grade(case, result)
             passed += g.passed
             tokens_in += result.input_tokens
