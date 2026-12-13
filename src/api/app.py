@@ -78,7 +78,9 @@ def create_app(settings: Settings, checker: TokenChecker, store: Store, runner: 
         request.state.caller = "anonymous"
         request.state.investigation_id = "none"
         request.state.reason = ""
+        request.state.detail = {}  # trace ID, tokens, outcome and stop reason, once known
         response = await call_next(request)
+        detail = request.state.detail
         record = {
             "id": str(uuid.uuid4()),
             "type": "audit",
@@ -89,6 +91,10 @@ def create_app(settings: Settings, checker: TokenChecker, store: Store, runner: 
             "status": response.status_code,
             "caller": request.state.caller,
             "reason": request.state.reason,
+            "outcome": detail.get("outcome", "ok" if response.status_code < 400 else "refused"),
+            "trace_id": detail.get("trace_id", ""),
+            "tokens": detail.get("tokens", 0),
+            "stopped_reason": detail.get("stopped_reason", ""),
         }
         try:
             store.add_audit(record)
@@ -163,9 +169,16 @@ def create_app(settings: Settings, checker: TokenChecker, store: Store, runner: 
             async with busy:
                 result = await asyncio.wait_for(runner(question, start, end), RUN_TIMEOUT_SECONDS)
             doc.update(status="done", result=result_view(result), trace_id=result.trace_id)
+            request.state.detail = {
+                "outcome": "done",
+                "trace_id": result.trace_id,
+                "tokens": result.input_tokens + result.output_tokens,
+                "stopped_reason": result.stopped_reason,
+            }
         except Exception as problem:  # noqa: BLE001 - keep the failure, never the details
             log.error("investigation failed: %s", type(problem).__name__)
             request.state.reason = "run_failed"
+            request.state.detail = {"outcome": "failed"}
             doc.update(status="failed", error="The investigation could not finish.")
         finally:
             if token is not None:
