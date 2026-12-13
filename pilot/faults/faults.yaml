@@ -26,18 +26,20 @@ faults:
     users_see: Checkouts fail now and then, and for a few seconds at a time.
     root_cause: shop-orders exits about 20 seconds after every start, so it restarts again and again.
     evidence:
-      - shop-orders logs "lost connection to the order store, exiting" at critical level.
-      - The container system logs show repeated starts of the same app about 20 seconds apart.
-      - Failures of shop-web checkouts fall in the gaps while shop-orders is down.
+      - The container system logs show shop-orders terminated with exit code 1, started again, and terminated again. Azure waits longer between restarts each time.
+      - Probe failures are logged while the app is down.
+      - Failed shop-web checkouts (502) fall in the gaps while shop-orders is down, and the others succeed.
+      - The app does not log why it stopped, because the process ends before its logs are sent.
 
   - id: memory-pressure
     service: shop-orders
     users_see: Checkouts fail for a short time now and then, when the app is killed and restarts.
     root_cause: shop-orders keeps growing in memory until Azure stops the container for using more than its limit, then it starts again and repeats.
     evidence:
-      - The container system logs show the container being terminated for running out of memory.
-      - The memory metric of shop-orders climbs steadily and then drops to the start value.
+      - The container system logs show shop-orders terminated with exit code 137, which means it was killed from outside, about every two minutes.
+      - Each kill is followed by a new start, and the cycle repeats until the fault ends.
       - The app logs show no error before the restart, because the process is stopped from outside.
+      - Only a few checkouts fail, because most fall between the kills.
 
   - id: bad-deployment
     service: shop-web
