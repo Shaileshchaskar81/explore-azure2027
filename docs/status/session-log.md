@@ -164,3 +164,4 @@
 - Story 1.5 approved. Wrote the fault module for both services, the laptop command, the answer key and Terraform FAULT=none. Tests pass; not deployed.
 - Story 1.5 deployed (repeat plan clean) and all five faults tested; each shows its symptom in the telemetry. Corrected two evidence lines in the answer key. Left: a deploy while a fault is on (AC 6).
 - Story 1.5 done: deploy while a fault was on reset it to none and the repeat plan was clean. Closed #41.
+- Drafted story 3.1 (Sanjaya queries telemetry), awaiting approval. Model gpt-5.4-mini is available in South India with quota; price not found.
