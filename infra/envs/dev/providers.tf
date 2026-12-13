@@ -6,6 +6,11 @@ provider "azurerm" {
       purge_soft_delete_on_destroy    = false
       recover_soft_deleted_key_vaults = false
     }
+
+    cognitive_account {
+      # The pipeline cannot purge deleted AI accounts, so a rebuilt account gets a new name.
+      purge_soft_delete_on_destroy = false
+    }
   }
 
   resource_provider_registrations = "none"

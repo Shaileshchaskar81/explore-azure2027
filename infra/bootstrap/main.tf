@@ -84,3 +84,54 @@ resource "azurerm_role_assignment" "github_state" {
   principal_id         = azurerm_user_assigned_identity.github.principal_id
   principal_type       = "ServicePrincipal"
 }
+
+# Story 3.1. The pipeline may hand out roles inside rg-sre-dev, but only these four, and
+# it cannot make anyone an owner. The condition applies to both creating and deleting.
+locals {
+  assignable_role_ids = {
+    log_analytics_reader = "73c42c96-874c-492b-b04d-ab87d138a893"
+    monitoring_reader    = "43d0d8ad-25c7-4714-9337-8ba259a9fe05"
+    openai_user          = "5e0bd9bd-7b93-4f28-af87-19fc36ad61bd"
+    vault_data_reader    = "4633458b-17de-408a-b874-0445c86b69e6"
+  }
+  assignable_role_list = join(", ", values(local.assignable_role_ids))
+}
+
+resource "azurerm_role_assignment" "github_dev_rbac" {
+  scope                = azurerm_resource_group.dev.id
+  role_definition_name = "Role Based Access Control Administrator"
+  principal_id         = azurerm_user_assigned_identity.github.principal_id
+  principal_type       = "ServicePrincipal"
+  condition_version    = "2.0"
+  condition            = <<-EOT
+    (
+     (
+      !(ActionMatches{'Microsoft.Authorization/roleAssignments/write'})
+     )
+     OR
+     (
+      @Request[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {${local.assignable_role_list}}
+     )
+    )
+    AND
+    (
+     (
+      !(ActionMatches{'Microsoft.Authorization/roleAssignments/delete'})
+     )
+     OR
+     (
+      @Resource[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {${local.assignable_role_list}}
+     )
+    )
+  EOT
+}
+
+# Lets the developer run the agents from a laptop. Skipped when no object ID is given.
+resource "azurerm_role_assignment" "developer_openai_user" {
+  count = var.developer_object_id == "" ? 0 : 1
+
+  scope                = azurerm_resource_group.dev.id
+  role_definition_name = "Cognitive Services OpenAI User"
+  principal_id         = var.developer_object_id
+  principal_type       = "User"
+}

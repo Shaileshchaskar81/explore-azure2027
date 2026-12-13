@@ -1,0 +1,2 @@
+# False positive: the value is Microsoft's public built-in role ID, not a secret.
+a2d5e52f47ef89b956dc367d7f212f97e166a8e6:infra/bootstrap/main.tf:generic-api-key:95
