@@ -105,7 +105,7 @@ resource "azurerm_container_app" "api" {
 
   name                         = "ca-sre-api-dev"
   resource_group_name          = data.azurerm_resource_group.this.name
-  container_app_environment_id = azurerm_container_app_environment.this.id
+  container_app_environment_id = azurerm_container_app_environment.this[0].id
   revision_mode                = "Single"
   tags                         = local.tags
 
