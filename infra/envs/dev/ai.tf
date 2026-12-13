@@ -19,7 +19,7 @@ resource "azurerm_cognitive_account" "ai" {
   local_auth_enabled = false
 }
 
-# 10 means 10,000 tokens a minute. The cost comes from use only, nothing while idle.
+# 30 means 30,000 tokens a minute (story 12.1: a 26 question run would take 25 minutes at 10). The cost comes from use only, nothing while idle.
 resource "azurerm_cognitive_deployment" "mini" {
   name                 = "gpt-5-4-mini"
   cognitive_account_id = azurerm_cognitive_account.ai.id
@@ -32,7 +32,7 @@ resource "azurerm_cognitive_deployment" "mini" {
 
   sku {
     name     = "GlobalStandard"
-    capacity = 10
+    capacity = 30
   }
 }
 
@@ -48,5 +48,23 @@ resource "azurerm_role_assignment" "agents_use_model" {
   scope                = azurerm_cognitive_account.ai.id
   role_definition_name = "Cognitive Services OpenAI User"
   principal_id         = azurerm_user_assigned_identity.service["agents"].principal_id
+  principal_type       = "ServicePrincipal"
+}
+
+# The eval gate (story 12.1) runs in the pipeline, as the pipeline identity. It needs to read the
+# logs and call the model, nothing else. These two roles are among the four the bootstrap lets the
+# pipeline hand out, and only inside this resource group. The principal is whoever applies this,
+# which is the pipeline identity when it runs from GitHub Actions.
+resource "azurerm_role_assignment" "pipeline_read_logs" {
+  scope                = azurerm_log_analytics_workspace.this.id
+  role_definition_name = "Log Analytics Reader"
+  principal_id         = data.azurerm_client_config.current.object_id
+  principal_type       = "ServicePrincipal"
+}
+
+resource "azurerm_role_assignment" "pipeline_use_model" {
+  scope                = azurerm_cognitive_account.ai.id
+  role_definition_name = "Cognitive Services OpenAI User"
+  principal_id         = data.azurerm_client_config.current.object_id
   principal_type       = "ServicePrincipal"
 }

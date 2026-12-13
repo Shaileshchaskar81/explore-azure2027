@@ -47,3 +47,9 @@ variable "sre_allowed_oid" {
   default     = ""
   sensitive   = true
 }
+
+variable "log_retention_days" {
+  description = "How long Log Analytics keeps data. 365 so the recorded eval windows stay queryable (story 12.1)."
+  type        = number
+  default     = 365
+}
