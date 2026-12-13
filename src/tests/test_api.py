@@ -303,3 +303,13 @@ def test_audit_marks_a_failed_run_as_failed():
     app, store = make(broken)
     post(TestClient(app))
     assert store.audit[0]["outcome"] == "failed" and store.audit[0]["status"] == 502
+
+
+def test_the_health_probe_is_not_audited_but_everything_else_is():
+    app, store = make()
+    c = TestClient(app)
+    for _ in range(3):
+        c.get("/healthz")
+    assert store.audit == []
+    c.get("/investigations")
+    assert len(store.audit) == 1 and store.audit[0]["status"] == 401

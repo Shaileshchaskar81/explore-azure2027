@@ -80,6 +80,8 @@ def create_app(settings: Settings, checker: TokenChecker, store: Store, runner: 
         request.state.reason = ""
         request.state.detail = {}  # trace ID, tokens, outcome and stop reason, once known
         response = await call_next(request)
+        if request.url.path == "/healthz":
+            return response  # the platform's own probe: no caller, no data, one every 10 seconds
         detail = request.state.detail
         record = {
             "id": str(uuid.uuid4()),
