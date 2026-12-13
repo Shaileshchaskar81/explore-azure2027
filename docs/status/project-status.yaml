@@ -166,6 +166,6 @@ github:
   p0_issues: "#2-#16 (7 sign-offs, R8 decision #9, story 1.2 #10, D4 #11, D5 #12, other ADRs #13, PRD #14, dev environment #15, chores #16)"
   project_board: "SRE Capstone (project 2) https://github.com/users/Shaileshchaskar81/projects/2: fields Status, Phase, Epic, Work type, Agent, Priority; 15 P0 items; views to be added in the UI"
 next_actions:
-  - "Shailesh: approve story 5.1 (API and command-line tool) and its five decisions (#44)"
+  - "Build story 5.1 (API and CLI): approved 2026-12-13 with its five decisions as written (#44)"
   - "Story 3.1 stays In progress: eval 5, 7, 6, 6 of 8 (about 79%), no live fault run yet, cost in rupees not worked out"
   - "Close #9 once the PRD (NFR-6: synthetic data, summaries only) is signed off"

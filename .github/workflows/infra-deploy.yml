@@ -10,6 +10,11 @@ on:
         required: false
         default: ""
         type: string
+      api_image_tag:
+        description: "Commit ID of the platform API image to run (empty = do not deploy the API)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -34,6 +39,9 @@ jobs:
       ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
       TFSTATE_STORAGE_ACCOUNT: ${{ secrets.TFSTATE_STORAGE_ACCOUNT }}
       TF_VAR_pilot_image_tag: ${{ inputs.pilot_image_tag }}
+      TF_VAR_api_image_tag: ${{ inputs.api_image_tag }}
+      TF_VAR_sre_api_audience: ${{ secrets.SRE_API_AUDIENCE }}
+      TF_VAR_sre_allowed_oid: ${{ secrets.SRE_ALLOWED_OID }}
     defaults:
       run:
         shell: bash
