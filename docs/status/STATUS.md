@@ -6,7 +6,7 @@
 
 **Key decisions:** Terraform, Python 3.12, Microsoft Agent Framework, MCP for tools and A2A between agents, Container Apps, Cosmos DB, GPT-5 models in South India (synthetic data only), and an approval model where every fix needs a human approval (two tiers, nothing runs if the approver is away).
 
-**Next:** Draft and approve the first P1 story: Arjun answers "why is service X slow?" with cited evidence from one read-only specialist. Sign off ADR 0003 (#7) and ADR 0004 (#8) before P2.
+**Next:** Draft and approve the first P1 story: Arjun answers "why is service X slow?" with cited evidence from one read-only specialist. ADR 0003 and ADR 0004 were signed off on 9 December, so all 12 sign-offs are done.
 
 **Risks:** Team of one, so large scope and self-approval (R7, R1). Unsafe fixes (R2) and prompt injection (R3) come with later phases. Models may process text outside India, acceptable only while all data is synthetic (R8). One subscription for all environments (R5).
 

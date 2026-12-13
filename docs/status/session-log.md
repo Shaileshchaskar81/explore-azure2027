@@ -168,3 +168,4 @@
 - Added a small scored eval (8 cases, code graders, answer key used only for grading) to story 3.1 at Shailesh's request; now four decisions to confirm.
 - Story 3.1: Sanjaya code merged (PR #59) and deployed (5 resources, repeat plan clean). Eval ran four times: 5, 7, 6, 6 of 8. Target not reliably met; story stays In progress.
 - Story 3.1 PR #60 merged; Shailesh chose to move on to Arjun at the eval's 79%. Drafted story 2.1 (Arjun).
+- Story 2.1 approved. Found ADR 0003 and 0004 had been signed off on 2026-12-09 (#7, #8 closed); corrected ADRs and status files. Board Status set for all items; follow-up issues #62-#65 created.
