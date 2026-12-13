@@ -171,3 +171,4 @@
 - Story 2.1 approved. Found ADR 0003 and 0004 had been signed off on 2026-12-09 (#7, #8 closed); corrected ADRs and status files. Board Status set for all items; follow-up issues #62-#65 created.
 - Story 2.1 done: three real Arjun runs (24-32 s), one trace ID across both agents in log-sre-dev, eval through Arjun 5 and 6 of 8. About 180,000 tokens used. Service name fixed.
 - PR #68 merged; closed #43. Drafted story 5.1 (API and CLI with sign-in, first hosting in Azure). Opened #69 for the deferred Foundry Agent Service project.
+- Story 5.1 done: API and CLI live in Azure (warm 13 s, cold 40 s), audit read from Cosmos; two audit flaws found and fixed (PRs 72, 73). Read-only audit role created for Shailesh.
