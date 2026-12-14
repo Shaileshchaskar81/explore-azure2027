@@ -21,3 +21,9 @@ variable "developer_object_id" {
   type        = string
   default     = ""
 }
+
+variable "eval_environment" {
+  description = "GitHub environment the eval gate runs in (story 12.1). Unlike dev, it accepts pull requests, and needs your approval every time."
+  type        = string
+  default     = "eval"
+}
