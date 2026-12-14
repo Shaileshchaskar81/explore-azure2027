@@ -173,3 +173,4 @@
 - PR #68 merged; closed #43. Drafted story 5.1 (API and CLI with sign-in, first hosting in Azure). Opened #69 for the deferred Foundry Agent Service project.
 - Story 5.1 done: API and CLI live in Azure (warm 13 s, cold 40 s), audit read from Cosmos; two audit flaws found and fixed (PRs 72, 73). Read-only audit role created for Shailesh.
 - PR #74 merged; closed #44. Drafted story 12.1 (26 eval questions, CI gate, ratchet threshold, 365-day log retention). Opened #75 (Prompt Shields, P2) and #76 (improvement round, P1).
+- Found from the Azure bill that the Container Apps environment costs about INR 33 a day even when idle (load balancer and public IP). Shailesh approved a way to park it: the environment exists only while an image tag is set (ADR 0009 update, risk R9).
