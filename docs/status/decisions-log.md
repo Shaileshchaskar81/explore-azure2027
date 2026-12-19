@@ -34,3 +34,4 @@ Non-architectural decisions, newest first. Architectural decisions go in `docs/a
 | 2026-12-13 | Story 1.4 done: pilot app (shop-web, shop-orders) runs on Container Apps with connected telemetry; rebuilds from the pipeline | Shailesh Chaskar | Destroy 11, rebuild 11, no IDs in logs |
 | 2026-12-13 | Story 1.5 done: five pilot faults with a written answer key, each shown in telemetry; a deploy resets any fault | Shailesh Chaskar | Fault tests and deploy run |
 | 2026-12-13 | Story 5.1 done: platform API and CLI with Entra sign-in, Cosmos serverless with add-and-read-only roles, audit trail verified | Shailesh Chaskar | Live tests, audit read from Cosmos, deploy and repeat plan |
+- 19 December 2026: eval pass mark set to 0.50, the lower of two baseline runs (13 of 26). It only goes up. The gate catches wrecking changes, not small regressions, because run-to-run noise is about 15 points.

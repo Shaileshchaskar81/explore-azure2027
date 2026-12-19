@@ -173,3 +173,4 @@
 - PR #68 merged; closed #43. Drafted story 5.1 (API and CLI with sign-in, first hosting in Azure). Opened #69 for the deferred Foundry Agent Service project.
 - Story 5.1 done: API and CLI live in Azure (warm 13 s, cold 40 s), audit read from Cosmos; two audit flaws found and fixed (PRs 72, 73). Read-only audit role created for Shailesh.
 - PR #74 merged; closed #44. Drafted story 12.1 (26 eval questions, CI gate, ratchet threshold, 365-day log retention). Opened #75 (Prompt Shields, P2) and #76 (improvement round, P1).
+- 19 December 2026: story 12.1 done. Bootstrap applied (github-eval credential), eval environment set up with Shailesh as reviewer, 13 held-out windows verified, two baseline gate runs (13 and 17 of 26), three throwaway attempts: two prompt edits passed the gate because the model ignored them, removing Arjun's tool failed it (9 of 26). 888,898 tokens in total. P1 80 percent target not met; gate noise is about 15 points.
