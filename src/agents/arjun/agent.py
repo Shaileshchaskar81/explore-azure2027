@@ -202,7 +202,7 @@ async def investigate(
             client,
             build_instructions(specialists, max_asks),
             name="arjun",
-            tools=[tool(inv.ask_specialist, name="ask_specialist", max_invocations=max_asks * 3)],
+            tools=[],  # THROWAWAY GATE TEST, never merge: Arjun cannot ask any specialist
         )
         prompt = f"Question: {question}\nTime window: {start} to {end} (UTC)"
         answer: ModelAnswer | None = None
