@@ -2,6 +2,11 @@
 
 locals {
   deploy_pilot = var.pilot_image_tag != ""
+  # The Container Apps environment has a standing cost of its own: Azure puts a load balancer and a
+  # public IP behind a network-attached environment, about INR 33 a day even with every app at zero
+  # copies. So it exists only while some app is wanted. A deploy with every image tag empty "parks"
+  # the platform: the apps and the environment go, everything that holds data stays (ADR 0009).
+  deploy_apps = local.deploy_pilot || local.deploy_api
 }
 
 resource "azurerm_application_insights" "this" {
@@ -14,7 +19,16 @@ resource "azurerm_application_insights" "this" {
 }
 
 # Consumption plan only: no machines to pay for while idle (ADR 0009).
+# The environment became conditional, so its address gained an index. This keeps Terraform from
+# destroying and rebuilding it just because of that.
+moved {
+  from = azurerm_container_app_environment.this
+  to   = azurerm_container_app_environment.this[0]
+}
+
 resource "azurerm_container_app_environment" "this" {
+  count = local.deploy_apps ? 1 : 0
+
   name                       = "cae-sre-dev"
   resource_group_name        = data.azurerm_resource_group.this.name
   location                   = local.location
@@ -35,7 +49,7 @@ resource "azurerm_container_app" "orders" {
 
   name                         = "ca-shop-orders-dev"
   resource_group_name          = data.azurerm_resource_group.this.name
-  container_app_environment_id = azurerm_container_app_environment.this.id
+  container_app_environment_id = azurerm_container_app_environment.this[0].id
   revision_mode                = "Single"
   tags                         = local.tags
 
@@ -99,7 +113,7 @@ resource "azurerm_container_app" "web" {
 
   name                         = "ca-shop-web-dev"
   resource_group_name          = data.azurerm_resource_group.this.name
-  container_app_environment_id = azurerm_container_app_environment.this.id
+  container_app_environment_id = azurerm_container_app_environment.this[0].id
   revision_mode                = "Single"
   tags                         = local.tags
 
