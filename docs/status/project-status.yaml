@@ -111,7 +111,7 @@ epics:
   - { id: E9,  title: "Reliability Agent (SLOs, error budgets, deployment guardrails)", phase: P5, status: not_started, stories: [] }
   - { id: E10, title: "Security & Compliance Agent", phase: P5, status: not_started, stories: [] }
   - { id: E11, title: "FinOps Agent", phase: P5, status: not_started, stories: [] }
-  - { id: E12, title: "Agent quality: evals, tracing, guardrails, content safety", phase: "P1-P6", status: not_started, stories: [{ id: "12.1", title: "Eval set of 26 questions and a CI gate", issue: 45, status: in_progress }, { id: "12.2", title: "Prompt Shields and content filter", issue: 75, status: backlog }, { id: "12.3", title: "Agent improvement round", issue: 76, status: backlog }] }
+  - { id: E12, title: "Agent quality: evals, tracing, guardrails, content safety", phase: "P1-P6", status: not_started, stories: [{ id: "12.1", title: "Eval set of 26 questions and a CI gate", issue: 45, status: done }, { id: "12.2", title: "Prompt Shields and content filter", issue: 75, status: backlog }, { id: "12.3", title: "Agent improvement round", issue: 76, status: backlog }] }
   - { id: E13, title: "Security, governance and audit", phase: "P0-P6", status: not_started, stories: [] }
   - { id: E14, title: "Production readiness and rollout", phase: P6, status: not_started, stories: [] }
 planning_artifacts:
