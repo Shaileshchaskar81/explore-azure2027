@@ -57,3 +57,5 @@ An Azure multi-agent platform that helps on-call engineers investigate incidents
 ## When you are unsure
 
 Stop and ask. A short question costs less than a wrong apply, a leaked ID or a rewritten spec.
+
+TEST ONLY: see `docs/does-not-exist.md` for details.
