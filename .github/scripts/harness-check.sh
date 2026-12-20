@@ -2,6 +2,10 @@
 # Harness checks (story 13.1): two rules from AGENTS.md, turned into checks that fail a pull request.
 #   1. No Terraform state, plan or variable file may be tracked by git.
 #   2. Every repo path that AGENTS.md names in backticks must exist, so the file does not go stale.
+# Limits (on purpose, to keep the check simple): a path counts only if it is in backticks and starts with
+# one of the top-level folders listed below, so add a new top-level folder to that list. A token that is only
+# a folder name, such as `src/`, passes while the folder exists. A plan file is caught by its .tfplan ending,
+# or by the plain name tfplan; a plan saved under any other name is not.
 # Run it from anywhere inside the repo: bash .github/scripts/harness-check.sh
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 2
@@ -9,7 +13,7 @@ cd "$(git rev-parse --show-toplevel)" || exit 2
 fail=0
 
 # 1. Tracked state, plan and variable files (they can hold IDs and secrets).
-bad=$(git ls-files | grep -E '\.(tfstate|tfstate\.[A-Za-z0-9._-]+|tfplan|tfvars|tfvars\.json)$' || true)
+bad=$(git ls-files | grep -E '(^|/)tfplan$|\.(tfstate|tfstate\.[A-Za-z0-9._-]+|tfplan|tfvars|tfvars\.json)$' || true)
 if [ -n "$bad" ]; then
   echo "FAIL: these files must not be tracked (AGENTS.md hard rule 2):"
   echo "$bad" | sed 's/^/  /'

@@ -10,7 +10,7 @@
 - [ ] The checks for this area ran locally (see "Checks to run before a PR" in `AGENTS.md`).
 - [ ] The issue, milestone and board status are updated.
 - [ ] Nothing was applied or deleted in Azure without Shailesh's "apply" in this session.
-- [ ] An AI review (`/code-review`) was run and its findings are written on this pull request.
+- [ ] An AI review (`/code-review`) was run and its findings are written on this pull request. (The boxes are ticked by hand, so the review comment is the evidence.)
 
 ## Out of scope
 

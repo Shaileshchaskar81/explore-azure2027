@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: The shared Claude Code settings file is valid JSON
+        run: python3 -m json.tool .claude/settings.json > /dev/null
       - name: No state, plan or tfvars file tracked, and AGENTS.md paths exist
         run: bash .github/scripts/harness-check.sh
       - name: Redaction test (made-up values only)
