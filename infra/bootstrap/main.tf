@@ -71,6 +71,17 @@ resource "azurerm_federated_identity_credential" "github" {
   subject                   = "${var.github_subject_prefix}:environment:${var.github_environment}"
 }
 
+# The eval gate (story 12.1) runs on pull requests, which the dev environment refuses on
+# purpose (it deploys from main only). So the gate has its own environment, with its own
+# sign-in. It can do exactly what the pipeline identity can, and a person must approve each run.
+resource "azurerm_federated_identity_credential" "github_eval" {
+  name                      = "github-${var.eval_environment}"
+  user_assigned_identity_id = azurerm_user_assigned_identity.github.id
+  audience                  = ["api://AzureADTokenExchange"]
+  issuer                    = "https://token.actions.githubusercontent.com"
+  subject                   = "${var.github_subject_prefix}:environment:${var.eval_environment}"
+}
+
 resource "azurerm_role_assignment" "github_dev" {
   scope                = azurerm_resource_group.dev.id
   role_definition_name = "Contributor"

@@ -1,0 +1,105 @@
+name: Eval gate
+
+# Runs the 26 eval questions through Arjun and the real model, and fails the check if the
+# pass rate is under evals/threshold.yaml or any injection question fails (story 12.1).
+#
+# It waits for your approval in the `eval` environment, so no tokens are spent without it.
+# A pull request that touches none of the paths below still gets a passing "Eval gate" check,
+# so unrelated changes are not blocked. Pull requests from forks are skipped, because the
+# workflow would come from the fork. Only approve a run if you have read the change.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Is the gate needed?
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: decide
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "${{ github.event.pull_request.head.repo.full_name }}" != "${{ github.repository }}" ]; then
+            echo "Fork pull request: the gate is skipped." ; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          base="${{ github.event.pull_request.base.sha }}"
+          if git diff --name-only "$base" "${{ github.sha }}" | grep -E '^(src/agents/|src/tools/|src/observability/|evals/|pilot/faults/|\.github/workflows/eval-gate\.yml)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nothing the agents depend on changed." ; echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  gate:
+    name: Run the eval questions
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    environment: eval # needs your approval; its own sign-in to Azure
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      SANJAYA_AI_ENDPOINT: ${{ secrets.EVAL_AI_ENDPOINT }}
+      SANJAYA_MODEL: ${{ secrets.EVAL_MODEL }}
+      SANJAYA_WORKSPACE_ID: ${{ secrets.EVAL_WORKSPACE_ID }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Run the eval questions
+        run: |
+          uv run python ../evals/run.py --agent arjun --json ../eval-result.json 2>&1 | ../infra/redact.sh | tee ../eval-output.txt
+          exit "${PIPESTATUS[0]}"
+      - name: Write the summary
+        if: always()
+        run: |
+          {
+            echo "## Eval gate"
+            echo
+            sed -n '/^| Question/,$p' ../eval-output.txt | ../infra/redact.sh
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-result
+          path: eval-result.json
+          retention-days: 30
+
+  result:
+    name: Eval gate
+    if: always()
+    needs: [changes, gate]
+    runs-on: ubuntu-latest
+    steps:
+      - name: One check that always reports
+        run: |
+          if [ "${{ needs.changes.result }}" != "success" ]; then echo "Could not decide whether the gate is needed."; exit 1; fi
+          case "${{ needs.gate.result }}" in
+            success) echo "The eval questions passed." ;;
+            skipped) echo "The gate was not needed for this change." ;;
+            *) echo "The eval gate failed or was cancelled."; exit 1 ;;
+          esac

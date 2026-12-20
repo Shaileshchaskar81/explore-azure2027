@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       pilot_image_tag:
-        description: "Commit ID of the pilot images to run (empty = do not deploy the pilot apps)"
+        description: "Commit ID of the pilot images to run (empty = no pilot apps. With the API tag empty too, the whole Container Apps environment is removed: PARKED)"
         required: false
         default: ""
         type: string
