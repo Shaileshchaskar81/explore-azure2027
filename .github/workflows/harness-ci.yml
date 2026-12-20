@@ -1,0 +1,23 @@
+name: Harness checks
+
+# Story 13.1: the working rules from AGENTS.md, checked on every pull request.
+# No Azure credentials and no deployment.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    name: Harness checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No state, plan or tfvars file tracked, and AGENTS.md paths exist
+        run: bash .github/scripts/harness-check.sh
+      - name: Redaction test (made-up values only)
+        run: bash infra/tests/redact_test.sh
