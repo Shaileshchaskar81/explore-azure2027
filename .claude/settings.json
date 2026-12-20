@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(terraform apply*)",
+      "Bash(terraform destroy*)",
+      "Bash(*terraform.exe* apply*)",
+      "Bash(*terraform.exe* destroy*)",
+      "Bash(* -chdir=* apply*)",
+      "Bash(* -chdir=* destroy*)",
+      "Bash(az * delete*)",
+      "Bash(gh pr merge*)",
+      "Bash(gh run delete*)",
+      "PowerShell(terraform apply*)",
+      "PowerShell(terraform destroy*)",
+      "PowerShell(*terraform.exe* apply*)",
+      "PowerShell(*terraform.exe* destroy*)",
+      "PowerShell(* -chdir=* apply*)",
+      "PowerShell(* -chdir=* destroy*)",
+      "PowerShell(az * delete*)",
+      "PowerShell(gh pr merge*)",
+      "PowerShell(gh run delete*)"
+    ]
+  }
+}

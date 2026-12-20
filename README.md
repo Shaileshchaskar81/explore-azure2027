@@ -63,6 +63,15 @@ The project uses the [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD)
 
 Chanakya never makes changes in Azure, merges a PR or touches production without explicit approval. It also never marks work done without evidence.
 
+## How we work with AI agents
+
+AI agents such as Claude Code work in this repo under written rules. Read [AGENTS.md](AGENTS.md) first. [CLAUDE.md](CLAUDE.md) points Claude Code to the same file. A rule written down is only advice, so the ones that matter most are also checked:
+
+- **Permission prompts.** [.claude/settings.json](.claude/settings.json) makes Claude Code ask before `terraform apply`, `terraform destroy`, `az ... delete`, `gh pr merge` and `gh run delete`. The list is short on purpose: it covers the commands that `AGENTS.md` rules 1 and 7 name, not every command that could change something. The real protection against a mistaken apply is still the approval gate on the `dev` environment in GitHub.
+- **Harness checks.** The `Harness checks` workflow fails a pull request if a Terraform state, plan or `*.tfvars` file is tracked, or if `AGENTS.md` names a path that does not exist. It also runs a test of `infra/redact.sh` that uses made-up IDs.
+- **Pull request template.** [.github/pull_request_template.md](.github/pull_request_template.md) gives every reviewer, human or AI, the same checklist.
+- **A human decides.** Shailesh approves every merge and every change in Azure. Agents show a plan first and never print IDs, emails or secrets.
+
 ## Repository layout
 
 ```
